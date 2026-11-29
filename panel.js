@@ -1055,7 +1055,7 @@ $("chooseSaveDir").onclick = async () => {
     return;
   }
   try {
-    const directory = await window.showDirectoryPicker({ mode: "readwrite", id: "collector-output" });
+    const directory = await window.showDirectoryPicker({ mode: "readwrite", id: "generator-output" });
     selectedSaveDirectory = directory;
     $("saveDirName").textContent = directory.name;
     $("tip").textContent = "保存到指定目录下的商品编号文件夹；勾选“子文件夹”时，按图片类别建立“主图、详情图、SKU图”子文件夹，视频单独存放；不勾选则直接存入商品编号文件夹。来源URL.html 和商品资料.txt 均直接保存在商品编号文件夹内，不另建子文件夹。刷新页面后请重新选择保存位置。";
@@ -5146,7 +5146,7 @@ async function computeDeviceFingerprint() {
       ctx.textBaseline = "top";
       ctx.font = "14px Arial, sans-serif";
       ctx.fillStyle = "#4a3563";
-      ctx.fillText("XM-Collector-FP-2026", 4, 8);
+      ctx.fillText("XM-Generator-FP-2026", 4, 8);
       parts.push(cv2.toDataURL().slice(-64));
     }
   } catch {}
@@ -5205,7 +5205,7 @@ async function syncUnifiedHubAccount(st) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "sync",
-        app_id: "collector",
+        app_id: "generator",
         email: String(st.accountName).trim().toLowerCase(),
         plan: st.plan || "trial",
         usedCount: st.usedCount || 0,
@@ -10392,7 +10392,7 @@ function buildRealQrSvg(text, fgColor = "#166534", sizePx = 148) {
   }
   setMod(N - 8, 8, 1);
 
-  const utf8 = Array.from(new TextEncoder().encode(String(text || "https://xiaomie.tools/collector"))).slice(0, 42);
+  const utf8 = Array.from(new TextEncoder().encode(String(text || "https://xiaomie.tools/generator"))).slice(0, 42);
   const bits = [];
   const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
   pushBits(0b0100, 4);
@@ -11611,7 +11611,7 @@ window.addEventListener("load", async () => {
         const res = await fetch(`${base}${path}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ app_id: "collector", ...payload }),
+          body: JSON.stringify({ app_id: "generator", ...payload }),
         });
         const data = await res.json().catch(() => null);
         if (res.ok && data && data.ok) return data;

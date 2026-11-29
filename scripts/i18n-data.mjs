@@ -17,9 +17,9 @@ export const LANGUAGES = [
 
 export const TRANSLATIONS = {
   "zh-CN": {
-    title: "小咩魔法采集 v1.0.8 — 全网商品与图文智能采集 Chrome/Edge 扩展 | 1688/亚马逊/独立站一键采集",
+    title: "小咩商品详情卖点生成器 v1.0.8 — 全网商品与图文智能采集 Chrome/Edge 扩展 | 1688/亚马逊/独立站一键采集",
     description: "全网通用商品与图文素材智能采集插件：AI智能筛图、防卡死本地长图OCR、四级箱规参数补查、B2B/ToC独家卖点与故事生成、纯正单语种输出。支持1688、淘宝、亚马逊、速卖通、Shopify及博客图文，免费试用20款。",
-    keywords: "小咩魔法采集,商品采集插件,1688采集工具,亚马逊选品采集,长图OCR插件,箱规参数提取,跨境电商采集,Chrome扩展",
+    keywords: "小咩商品详情卖点生成器,商品采集插件,1688采集工具,亚马逊选品采集,长图OCR插件,箱规参数提取,跨境电商采集,Chrome扩展",
     nav: { features: "核心卖点", compare: "效果对比", pricing: "授权方案", install: "安装指南", faq: "常见问题", cta: "免费下载 v1.0.8" },
     hero: {
       badge: "v1.0.8 正式版 · Chrome & Edge (Manifest V3) · 免费试用 20 款",
@@ -35,8 +35,8 @@ export const TRANSLATIONS = {
       { num: "0 卡顿", label: "本地 WASM SIMD 长图 OCR" },
       { num: "100% 纯净", label: "单语种输出绝不中英混杂" }
     ],
-    featuresTitle: "为什么专业卖家都在换用「小咩魔法采集」？",
-    featuresSub: "普通采集器只能抓几张零散图片，小咩魔法采集直接帮你完成「抓图 + 筛图 + 识字 + 查箱规 + 写卖点 + 归档」。",
+    featuresTitle: "为什么专业卖家都在换用「小咩商品详情卖点生成器」？",
+    featuresSub: "普通采集器只能抓几张零散图片，小咩商品详情卖点生成器直接帮你完成「抓图 + 筛图 + 识字 + 查箱规 + 写卖点 + 归档」。",
     features: [
       { icon: "💡", title: "采集并提炼「独特卖点」与「独特故事」", desc: "自动抓取并提炼商品核心卖点，一键切换「B2B 外贸批发」或「ToC 真实种草」风格生成独家品牌故事，支持纯正单一语言输出，彻底杜绝中英混杂。" },
       { icon: "📦", title: "全网找箱规 · 四级参数补查漏斗", desc: "针对 FBA 与外贸痛点，全网跨区块自动核验 5 项必填核心参数，并通过四级漏斗深挖装箱数、外箱尺寸、毛净重等箱规参数，告别反复问工厂。" },
@@ -45,8 +45,8 @@ export const TRANSLATIONS = {
       { icon: "🚀", title: "多链接批量操作 + 防风控限速归档", desc: "支持粘贴多条链接或导入 TXT 批量队列采集，自动跳过已采链接，内置分/时/天频率保护；每个商品按编号自动创建独立本地文件夹归档。" },
       { icon: "🛒", title: "全网通用采集 · 电商/博客自动切换", desc: "支持 1688、淘宝、天猫、亚马逊、速卖通、Shopify 独立站；打开博客或评测文章时自动切换纯净图文模式，只抓正文与高清素材。" }
     ],
-    compareTitle: "传统人工 / 普通采集插件 vs 小咩魔法采集",
-    compareHeaders: ["对比维度", "传统人工 / 普通插件", "小咩魔法采集 v1.0.8"],
+    compareTitle: "传统人工 / 普通采集插件 vs 小咩商品详情卖点生成器",
+    compareHeaders: ["对比维度", "传统人工 / 普通插件", "小咩商品详情卖点生成器 v1.0.8"],
     compareRows: [
       ["长图里的参数文字", "人工肉眼看图手敲，极易出错", "内置防卡死本地 WASM OCR 自动提取"],
       ["杂图与广告图过滤", "全部打包下载，手动一张张删", "AI 智能筛图 + 像素阈值，仅留纯净商品图"],
@@ -97,13 +97,13 @@ export const TRANSLATIONS = {
     ],
     faqTitle: "常见问题与 AI 检索问答 (FAQ)",
     faqs: [
-      { q: "小咩魔法采集支持哪些电商平台和网页？", a: "支持 1688、淘宝、天猫、亚马逊 (Amazon)、速卖通 (AliExpress)、Shopify 等独立站，以及任意博客、新闻评测等非电商图文网页，插件会自动识别页面类型。" },
+      { q: "小咩商品详情卖点生成器支持哪些电商平台和网页？", a: "支持 1688、淘宝、天猫、亚马逊 (Amazon)、速卖通 (AliExpress)、Shopify 等独立站，以及任意博客、新闻评测等非电商图文网页，插件会自动识别页面类型。" },
       { q: "为什么说它的长图 OCR「防卡死」？", a: "插件内置了基于 Tesseract WASM SIMD 的本地离线 OCR 引擎，针对电商超长详情图做了分片与内存控制优化，不会像普通网页脚本那样把浏览器标签页卡死。" },
       { q: "什么是「四级箱规参数补查漏斗」？", a: "做亚马逊 FBA 或 B2B 外贸时，单品尺寸、装箱数、外箱尺寸、毛净重经常藏在详情页不同位置或长图里。四级漏斗会依次从页面结构、规格表、详情文本和 OCR 结果中逐层补全。" },
       { q: "免费试用 20 个产品用完后怎么付费？支持海外付款吗？", a: "扩展内集成了官方双币种收银台：中国大陆用户支持微信支付与支付宝；海外买家支持 Airwallex、Visa、MasterCard、Amex、Apple Pay 与 Google Pay（$69 / $139 USD），付款后屏幕秒出激活码。" },
       { q: "升级 VIP 或 SVIP 后，还需要额外付平台月费吗？", a: "不需要。VIP 为 100 款一次性额度（可叠加），SVIP 为终身买断不限量；激活后系统开放底部 API 配置区，您可填入自己的 API Key，无任何隐藏订阅费。" }
     ],
-    footer: "© 2026 小咩魔法采集 (Xiaomie Magic Collector) · 专为全球跨境电商与选品团队打造"
+    footer: "© 2026 小咩商品详情卖点生成器 (Xiaomie Detail Generator) · 专为全球跨境电商与选品团队打造"
   },
 
   "zh-TW": {
@@ -162,11 +162,11 @@ export const TRANSLATIONS = {
       { q: "台灣或海外買家如何付款開通？", a: "擴充功能內建雙幣種收銀台，支援 Airwallex、Visa、MasterCard、Amex、Apple Pay 與 Google Pay（$69 / $139 USD），付款後立即取得 License Key。" },
       { q: "什麼是單一語言純淨輸出？", a: "可設定工作台與匯出文件統一使用中文或英文，避免翻譯後出現中英夾雜，省去整理資料的時間。" }
     ],
-    footer: "© 2026 小咩魔法採集 (Xiaomie Magic Collector) · All Rights Reserved"
+    footer: "© 2026 小咩魔法採集 (Xiaomie Detail Generator) · All Rights Reserved"
   },
 
   "en": {
-    title: "Xiaomie Magic Collector v1.0.8 — AI Product & Media Scraper Extension for 1688, Amazon, Shopify",
+    title: "Xiaomie Detail Generator v1.0.8 — AI Product & Media Scraper Extension for 1688, Amazon, Shopify",
     description: "Universal Chrome & Edge extension for e-commerce sourcing: AI image filtering, anti-freeze local long-image OCR, 4-level carton spec lookup funnel, B2B/ToC copy & story generator, and pure single-language output. Try 20 products free.",
     keywords: "1688 product scraper, ecommerce image downloader, chrome extension product collector, long image OCR extension, carton spec extractor, Amazon FBA sourcing tool, dropshipping product scraper",
     nav: { features: "Features", compare: "Comparison", pricing: "Pricing", install: "Install", faq: "FAQ", cta: "Download Free v1.0.8" },
@@ -184,7 +184,7 @@ export const TRANSLATIONS = {
       { num: "0 Freeze", label: "Local WASM SIMD Long-Image OCR" },
       { num: "100% Pure", label: "Zero Mixed-Language Output" }
     ],
-    featuresTitle: "Why Serious Sourcing Teams Switch to Xiaomie Magic Collector",
+    featuresTitle: "Why Serious Sourcing Teams Switch to Xiaomie Detail Generator",
     featuresSub: "Ordinary scrapers dump messy image folders. Xiaomie delivers cleaned images, OCR-extracted specs, carton dimensions, and conversion-ready copy in one click.",
     features: [
       { icon: "💡", title: "Extract Unique Selling Points & Generate Brand Stories", desc: "Automatically extracts core USPs and generates unique B2B Wholesale or ToC Authentic product stories in pure English or Chinese with zero mixed-language mess." },
@@ -194,8 +194,8 @@ export const TRANSLATIONS = {
       { icon: "🚀", title: "Batch Multi-URL Queue & Anti-Ban Rate Limiting", desc: "Paste multiple URLs or import .txt files, auto-skip collected links, enforce per-minute/hour/day limits, and archive into auto-numbered local folders." },
       { icon: "🛒", title: "Universal E-Commerce & Content Auto-Detection", desc: "Works on 1688, Taobao, Tmall, Amazon, AliExpress, and Shopify; automatically switches to clean Article & Media mode on blogs and review pages." }
     ],
-    compareTitle: "Manual Sourcing / Basic Scrapers vs. Xiaomie Magic Collector",
-    compareHeaders: ["Capability", "Manual / Basic Scrapers", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "Manual Sourcing / Basic Scrapers vs. Xiaomie Detail Generator",
+    compareHeaders: ["Capability", "Manual / Basic Scrapers", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["Specs inside long images", "Read images manually & type by hand", "Anti-freeze local WASM OCR extracts automatically"],
       ["Ad & clutter image removal", "Download everything, delete manually", "AI Smart Filter + pixel threshold keeps only product shots"],
@@ -218,16 +218,16 @@ export const TRANSLATIONS = {
     ],
     faqTitle: "Frequently Asked Questions (FAQ)",
     faqs: [
-      { q: "Which e-commerce platforms does Xiaomie Magic Collector support?", a: "It works on 1688, Taobao, Tmall, Amazon, AliExpress, Shopify, and virtually any independent store or blog/article page." },
+      { q: "Which e-commerce platforms does Xiaomie Detail Generator support?", a: "It works on 1688, Taobao, Tmall, Amazon, AliExpress, Shopify, and virtually any independent store or blog/article page." },
       { q: "How does the Anti-Freeze Long-Image OCR work?", a: "It runs a local Tesseract WASM SIMD engine inside your browser with chunked memory handling, extracting text from ultra-long supplier detail images without freezing your tab." },
       { q: "What is the 4-Level Carton & Spec Lookup Funnel?", a: "It systematically checks structured DOM fields, spec tables, product descriptions, and OCR text from detail images to recover carton dimensions, weight, and 5 mandatory product specs." },
       { q: "Are there any recurring monthly fees?", a: "No. VIP ($69) is a stackable 100-product pack and SVIP ($139) is a one-time lifetime license. Both unlock the custom API Key field so you control your own API usage." }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · Built for Global E-Commerce & Sourcing Teams"
+    footer: "© 2026 Xiaomie Detail Generator · Built for Global E-Commerce & Sourcing Teams"
   },
 
   "ja": {
-    title: "Xiaomie Magic Collector v1.0.8 — 1688・タオバオ・Amazon対応 AI商品データ＆画像一括収集拡張機能",
+    title: "Xiaomie Detail Generator v1.0.8 — 1688・タオバオ・Amazon対応 AI商品データ＆画像一括収集拡張機能",
     description: "中国輸入（1688/タオバオ）やAmazon/楽天セラー向けのChrome/Edge拡張機能。AI画像選別、フリーズ防止ローカル長尺画像OCR、4段階梱包仕様検索、B2B/ToC訴求文生成をワンクリックで実現。20商品まで無料体験可能。",
     keywords: "1688 画像ダウンロード,タオバオ 商品データ収集,中国輸入 拡張機能,長尺画像 OCR,Amazon セラー ツール,梱包サイズ 抽出",
     nav: { features: "主な機能", compare: "従来との比較", pricing: "料金プラン", install: "導入手順", faq: "よくある質問", cta: "無料版をダウンロード" },
@@ -255,8 +255,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "B2B卸売 / ToC向け 訴求文・ストーリー生成", desc: "B2B卸向け・ToC消費者向けのトーンを切り替え、言語混在のないクリーンな商品資料テキストを自動生成します。" },
       { icon: "⚡", title: "一括URL収集＆アクセス制限対策", desc: "複数URLの貼り付けやTXT読み込みに対応。取得済みURLのスキップや分/時間/日単位のレート制限でアカウントを保護。" }
     ],
-    compareTitle: "手作業・従来ツール vs Xiaomie Magic Collector",
-    compareHeaders: ["比較項目", "手作業・従来ツール", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "手作業・従来ツール vs Xiaomie Detail Generator",
+    compareHeaders: ["比較項目", "手作業・従来ツール", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["縦長画像内のスペック文字", "画像を見ながら手入力", "ローカルWASM OCRで自動テキスト抽出"],
       ["不要なバナー・広告画像", "全保存してから手動削除", "AI選別＋解像度フィルタで商品画像のみ保存"],
@@ -282,11 +282,11 @@ export const TRANSLATIONS = {
       { q: "月額料金はかかりますか？", a: "いいえ、月額制ではありません。VIP（$69）は100商品パック、SVIP（$139）は永久無制限の買い切りライセンスです。" },
       { q: "海外決済には対応していますか？", a: "はい、Airwallex、Visa、MasterCard、Amex、Apple Pay、Google Payに対応しており、決済後すぐにライセンスキーが発行されます。" }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · All Rights Reserved"
+    footer: "© 2026 Xiaomie Detail Generator · All Rights Reserved"
   },
 
   "ko": {
-    title: "Xiaomie Magic Collector v1.0.8 — 1688·타오바오·아마존 AI 상품 이미지 및 상세페이지 수집 확장프로그램",
+    title: "Xiaomie Detail Generator v1.0.8 — 1688·타오바오·아마존 AI 상품 이미지 및 상세페이지 수집 확장프로그램",
     description: "쿠팡·스마트스토어·아마존 셀러를 위한 올인원 소싱 확장프로그램: AI 이미지 필터링, 멈춤 없는 로컬 긴 이미지 OCR, 4단계 박스 규격(패킹) 조회, B2B/ToC 셀링포인트 자동 생성. 20개 상품 무료 체험.",
     keywords: "1688 이미지 다운로드,타오바오 상세페이지 수집,중국 구매대행 크롬 확장프로그램,긴 이미지 OCR,쿠팡 소싱 툴,박스 규격 추출",
     nav: { features: "핵심 기능", compare: "비교", pricing: "요금제", install: "설치 방법", faq: "자주 묻는 질문", cta: "무료 다운로드 v1.0.8" },
@@ -314,8 +314,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "B2B 도매 / ToC 리뷰 스타일 카피 & 스토리 생성", desc: "B2B 도매 또는 ToC 구매 전환용 문구 스타일을 선택해 한·영 혼용 없는 순수 단일 언어로 상품 자료를 생성합니다." },
       { icon: "⚡", title: "대량 URL 수집 & 차단 방지 속도 제한", desc: "여러 링크 붙여넣기 및 TXT 파일 가져오기를 지원하며, 수집 완료 링크 건너뛰기와 분/시간/일 단위 속도 제어로 계정을 보호합니다." }
     ],
-    compareTitle: "수작업 / 일반 수집기 vs Xiaomie Magic Collector",
-    compareHeaders: ["비교 항목", "수작업 / 일반 수집기", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "수작업 / 일반 수집기 vs Xiaomie Detail Generator",
+    compareHeaders: ["비교 항목", "수작업 / 일반 수집기", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["긴 상세 이미지 속 스펙", "이미지를 보며 수동 타이핑", "멈춤 없는 로컬 WASM OCR 자동 추출"],
       ["광고·잡다한 이미지 제거", "전체 다운로드 후 일일이 삭제", "AI 스마트 필터 + 최소 해상도 설정으로 자동 정제"],
@@ -341,11 +341,11 @@ export const TRANSLATIONS = {
       { q: "매월 정기 결제가 발생하나요?", a: "아니요. VIP($69)는 100개 크레딧 팩이며 SVIP($139)는 평생 무제한 라이선스입니다. 추가 구독료가 전혀 없습니다." },
       { q: "해외 결제가 가능한가요?", a: "네, Airwallex, Visa, MasterCard, Amex, Apple Pay, Google Pay를 지원하며 결제 즉시 라이선스 키가 발급됩니다." }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · All Rights Reserved"
+    footer: "© 2026 Xiaomie Detail Generator · All Rights Reserved"
   },
 
   "es": {
-    title: "Xiaomie Magic Collector v1.0.8 — Extractor IA de Productos, Imágenes y Especificaciones para 1688, Amazon y Shopify",
+    title: "Xiaomie Detail Generator v1.0.8 — Extractor IA de Productos, Imágenes y Especificaciones para 1688, Amazon y Shopify",
     description: "Extensión para Chrome y Edge diseñada para vendedores de Mercado Libre, Amazon y Shopify: filtrado IA de imágenes, OCR local anti-bloqueo para imágenes largas, búsqueda de medidas de caja en 4 niveles y generador de copy B2B/ToC. 20 productos gratis.",
     keywords: "extractor productos 1688, descargar imagenes amazon shopify, extension chrome dropshipping, OCR imagenes largas, medidas de caja FBA, herramienta sourcing china",
     nav: { features: "Funciones", compare: "Comparativa", pricing: "Precios", install: "Instalación", faq: "FAQ", cta: "Descargar Gratis v1.0.8" },
@@ -363,7 +363,7 @@ export const TRANSLATIONS = {
       { num: "0 Bloqueos", label: "OCR Local WASM SIMD" },
       { num: "100% Puro", label: "Salida en un Solo Idioma" }
     ],
-    featuresTitle: "¿Por qué los vendedores profesionales eligen Xiaomie Magic Collector?",
+    featuresTitle: "¿Por qué los vendedores profesionales eligen Xiaomie Detail Generator?",
     featuresSub: "No solo descarga fotos: limpia imágenes, extrae texto de infografías largas con OCR, completa datos de empaque y redacta argumentos de venta.",
     features: [
       { icon: "🛒", title: "Extractor Universal con Detección Inteligente", desc: "Compatible con 1688, Taobao, Tmall, Amazon, AliExpress, Shopify y blogs. Cambia automáticamente a modo artículo cuando navegas noticias o reseñas." },
@@ -373,8 +373,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "Generador de Copy e Historias B2B y ToC", desc: "Elige tono Mayorista B2B o Recomendación ToC con salida estrictamente en inglés o chino puro, sin mezclas de idiomas." },
       { icon: "⚡", title: "Cola por Lotes, Control de Velocidad y Carpetas", desc: "Importa listas TXT, omite enlaces ya capturados, controla límites por minuto/hora/día y guarda cada producto en carpetas numeradas." }
     ],
-    compareTitle: "Trabajo Manual / Extractores Básicos vs. Xiaomie Magic Collector",
-    compareHeaders: ["Criterio", "Manual / Extractores Básicos", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "Trabajo Manual / Extractores Básicos vs. Xiaomie Detail Generator",
+    compareHeaders: ["Criterio", "Manual / Extractores Básicos", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["Texto dentro de imágenes largas", "Leer y transcribir a mano", "OCR local WASM anti-bloqueo automático"],
       ["Eliminación de banners", "Descargar todo y borrar a mano", "Filtro IA + tamaño mínimo de píxeles"],
@@ -400,11 +400,11 @@ export const TRANSLATIONS = {
       { q: "¿Tiene pagos mensuales?", a: "No. VIP ($69) es un paquete de 100 productos acumulables y SVIP ($139) es un pago único de por vida." },
       { q: "¿Cómo se paga desde fuera de China?", a: "Con Airwallex, Visa, MasterCard, Amex, Apple Pay o Google Pay directamente desde el checkout integrado." }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · Todos los derechos reservados"
+    footer: "© 2026 Xiaomie Detail Generator · Todos los derechos reservados"
   },
 
   "de": {
-    title: "Xiaomie Magic Collector v1.0.8 — KI-Produkt- & Medien-Scraper für 1688, Amazon & Shopify",
+    title: "Xiaomie Detail Generator v1.0.8 — KI-Produkt- & Medien-Scraper für 1688, Amazon & Shopify",
     description: "Chrome- & Edge-Erweiterung für Amazon FBA, Otto & Shopify-Händler: KI-Bildfilterung, absturzsichere lokale Langbild-OCR, 4-Stufen-Kartonmaß-Suche und B2B/ToC-Textgenerierung. 20 Produkte kostenlos testen.",
     keywords: "1688 Produkt Scraper, Amazon FBA Tool Chrome, Langbild OCR Erweiterung, Kartonmaße extrahieren, Shopify Produkt Import",
     nav: { features: "Funktionen", compare: "Vergleich", pricing: "Preise", install: "Installation", faq: "FAQ", cta: "Gratis laden v1.0.8" },
@@ -422,7 +422,7 @@ export const TRANSLATIONS = {
       { num: "0 Freeze", label: "Lokale WASM SIMD OCR" },
       { num: "100 % Rein", label: "Keine Sprachmischung" }
     ],
-    featuresTitle: "Warum Einkaufsteams auf Xiaomie Magic Collector setzen",
+    featuresTitle: "Warum Einkaufsteams auf Xiaomie Detail Generator setzen",
     featuresSub: "Statt unsortierter Bilder erhalten Sie gefilterte Medien, OCR-Spezifikationen, Kartonmaße und fertige Verkaufstexte.",
     features: [
       { icon: "🛒", title: "Universeller Scraper mit Seitenerkennung", desc: "Unterstützt 1688, Taobao, Amazon, AliExpress, Shopify und erkennt automatisch reine Artikel- oder Blogseiten." },
@@ -432,8 +432,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "B2B-Großhandel & ToC-Copy-Generator", desc: "Erzeugt Verkaufsargumente und Storys wahlweise im B2B- oder ToC-Stil in sauberer Einzelsprache." },
       { icon: "⚡", title: "Stapelverarbeitung & Rate-Limit-Schutz", desc: "Mehrere URLs per TXT importieren, Duplikate überspringen und automatisch nummerierte lokale Ordner anlegen." }
     ],
-    compareTitle: "Manuell / Standard-Scraper vs. Xiaomie Magic Collector",
-    compareHeaders: ["Kriterium", "Manuell / Standard-Scraper", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "Manuell / Standard-Scraper vs. Xiaomie Detail Generator",
+    compareHeaders: ["Kriterium", "Manuell / Standard-Scraper", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["Text in langen Detailbildern", "Mühsam abtippen", "Lokale WASM OCR extrahiert automatisch"],
       ["Werbebanner entfernen", "Alles laden & manuell löschen", "KI-Filter + Mindestauflösung"],
@@ -459,11 +459,11 @@ export const TRANSLATIONS = {
       { q: "Gibt es monatliche Folgekosten?", a: "Nein. VIP ($69) und SVIP ($139) sind Einmalzahlungen ohne Abo." },
       { q: "Wie funktioniert die Bezahlung?", a: "Weltweit per Airwallex, Visa, MasterCard, Amex, Apple Pay oder Google Pay mit sofortiger Lizenzschlüssel-Anzeige." }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · Alle Rechte vorbehalten"
+    footer: "© 2026 Xiaomie Detail Generator · Alle Rechte vorbehalten"
   },
 
   "fr": {
-    title: "Xiaomie Magic Collector v1.0.8 — Extracteur IA Produits, Images & OCR pour 1688, Amazon et Shopify",
+    title: "Xiaomie Detail Generator v1.0.8 — Extracteur IA Produits, Images & OCR pour 1688, Amazon et Shopify",
     description: "Extension Chrome & Edge pour vendeurs Amazon, Cdiscount et Shopify : filtrage d'images par IA, OCR local anti-gel pour images longues, recherche de dimensions carton sur 4 niveaux et génération de textes B2B/ToC. 20 produits gratuits.",
     keywords: "extracteur 1688, scraper produit amazon shopify, extension chrome ecommerce, OCR image longue, dimensions carton FBA",
     nav: { features: "Fonctionnalités", compare: "Comparatif", pricing: "Tarifs", install: "Installation", faq: "FAQ", cta: "Télécharger v1.0.8" },
@@ -481,7 +481,7 @@ export const TRANSLATIONS = {
       { num: "0 Gel", label: "OCR Local WASM SIMD" },
       { num: "100 % Pur", label: "Zéro Mélange de Langues" }
     ],
-    featuresTitle: "Pourquoi les équipes sourcing adoptent Xiaomie Magic Collector",
+    featuresTitle: "Pourquoi les équipes sourcing adoptent Xiaomie Detail Generator",
     featuresSub: "Bien plus qu'un simple téléchargeur d'images : tri IA, OCR sur visuels longs, colisage et arguments de vente prêts à l'emploi.",
     features: [
       { icon: "🛒", title: "Collecte Universelle & Détection de Page", desc: "Fonctionne sur 1688, Taobao, Amazon, AliExpress, Shopify et bascule en mode article pur sur les blogs." },
@@ -491,8 +491,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "Rédaction B2B Grossiste & ToC Authentique", desc: "Génère arguments uniques et storytelling dans une seule langue propre, sans mélange chinois/anglais." },
       { icon: "⚡", title: "File par Lots & Dossiers Numérotés", desc: "Importez vos URLs par TXT, ignorez les doublons, régulez la cadence et archivez automatiquement chaque produit." }
     ],
-    compareTitle: "Méthode Manuelle / Scrapers Basiques vs. Xiaomie Magic Collector",
-    compareHeaders: ["Critère", "Manuel / Scrapers Basiques", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "Méthode Manuelle / Scrapers Basiques vs. Xiaomie Detail Generator",
+    compareHeaders: ["Critère", "Manuel / Scrapers Basiques", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["Textes dans images longues", "Saisie manuelle fastidieuse", "OCR local WASM automatique sans gel"],
       ["Tri des bannières pub", "Tout télécharger puis trier à la main", "Filtre IA + seuil de résolution"],
@@ -518,11 +518,11 @@ export const TRANSLATIONS = {
       { q: "Y a-t-il un abonnement mensuel ?", a: "Non. VIP ($69) est un pack de 100 produits et SVIP ($139) est une licence à vie." },
       { q: "Quels moyens de paiement sont acceptés ?", a: "Airwallex, Visa, MasterCard, Amex, Apple Pay et Google Pay avec livraison instantanée de la clé." }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · Tous droits réservés"
+    footer: "© 2026 Xiaomie Detail Generator · Tous droits réservés"
   },
 
   "vi": {
-    title: "Xiaomie Magic Collector v1.0.8 — Tiện ích AI Lấy Dữ Liệu & Ảnh 1688, Taobao, Amazon, Shopee",
+    title: "Xiaomie Detail Generator v1.0.8 — Tiện ích AI Lấy Dữ Liệu & Ảnh 1688, Taobao, Amazon, Shopee",
     description: "Tiện ích Chrome & Edge dành cho nhà bán hàng Shopee, TikTok Shop, Lazada & Dropshipping: lọc ảnh bằng AI, OCR ảnh dài chống đơ trình duyệt, tra cứu quy cách thùng 4 cấp và tạo nội dung bán hàng B2B/ToC. Dùng thử miễn phí 20 sản phẩm.",
     keywords: "tải ảnh 1688, lấy dữ liệu sản phẩm taobao, extension lấy ảnh shopee tiktok, OCR ảnh dài 1688, tra cứu quy cách thùng hàng",
     nav: { features: "Tính năng", compare: "So sánh", pricing: "Bảng giá", install: "Cài đặt", faq: "Hỏi đáp", cta: "Tải miễn phí v1.0.8" },
@@ -540,7 +540,7 @@ export const TRANSLATIONS = {
       { num: "0 Lag", label: "OCR ảnh dài WASM SIMD cục bộ" },
       { num: "100% Sạch", label: "Xuất đơn ngữ không lẫn tạp" }
     ],
-    featuresTitle: "Tại sao các shop nhập hàng chuyên nghiệp chọn Xiaomie Magic Collector?",
+    featuresTitle: "Tại sao các shop nhập hàng chuyên nghiệp chọn Xiaomie Detail Generator?",
     featuresSub: "Không chỉ tải ảnh thô, Xiaomie tự động lọc ảnh sạch, đọc chữ trong ảnh dài bằng OCR, tìm quy cách đóng thùng và viết nội dung bán hàng.",
     features: [
       { icon: "🛒", title: "Thu thập đa sàn · Tự nhận diện loại trang", desc: "Hỗ trợ 1688, Taobao, Tmall, Amazon, AliExpress, Shopify. Tự động chuyển sang chế độ bài viết sạch khi bạn mở blog hoặc trang tin." },
@@ -550,8 +550,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "Viết USP & Câu chuyện B2B / ToC chuẩn chỉnh", desc: "Chuyển đổi linh hoạt giọng văn Bán sỉ B2B hoặc Review ToC, xuất hoàn toàn 1 ngôn ngữ sạch sẽ không bị trộn chữ." },
       { icon: "⚡", title: "Chạy hàng loạt & Giới hạn tốc độ chống khóa", desc: "Dán nhiều link hoặc nhập file TXT, tự bỏ qua link đã lấy, kiểm soát tần suất và tự tạo thư mục đánh số thứ tự." }
     ],
-    compareTitle: "Làm thủ công / Tool thường vs. Xiaomie Magic Collector",
-    compareHeaders: ["Tiêu chí", "Thủ công / Tool thường", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "Làm thủ công / Tool thường vs. Xiaomie Detail Generator",
+    compareHeaders: ["Tiêu chí", "Thủ công / Tool thường", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["Chữ thông số trong ảnh dài", "Nhìn ảnh và gõ lại bằng tay", "OCR WASM cục bộ tự động trích xuất không lag"],
       ["Lọc ảnh quảng cáo rác", "Tải hết về rồi xóa từng ảnh", "AI lọc ảnh + ngưỡng pixel giữ lại ảnh sạch"],
@@ -577,11 +577,11 @@ export const TRANSLATIONS = {
       { q: "Có phải đóng phí gia hạn hàng tháng không?", a: "Không. VIP ($69) là gói 100 sản phẩm cộng dồn và SVIP ($139) là bản quyền trọn đời thanh toán 1 lần." },
       { q: "Thanh toán quốc tế bằng cách nào?", a: "Hỗ trợ Airwallex, thẻ Visa, MasterCard, Amex, Apple Pay và Google Pay, nhận mã kích hoạt ngay lập tức." }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · All Rights Reserved"
+    footer: "© 2026 Xiaomie Detail Generator · All Rights Reserved"
   },
 
   "th": {
-    title: "Xiaomie Magic Collector v1.0.8 — ส่วนขยาย AI ดูดข้อมูลสินค้าและรูปภาพจาก 1688, Taobao, Amazon, Shopify",
+    title: "Xiaomie Detail Generator v1.0.8 — ส่วนขยาย AI ดูดข้อมูลสินค้าและรูปภาพจาก 1688, Taobao, Amazon, Shopify",
     description: "ส่วนขยาย Chrome & Edge สำหรับผู้ขาย Shopee, Lazada, TikTok Shop และนำเข้าสินค้าจากจีน: คัดกรองรูปด้วย AI, OCR ภาพยาวแบบไม่ค้าง, ค้นหาขนาดกล่อง 4 ระดับ และสร้างจุดขาย B2B/ToC ทดลองใช้ฟรี 20 รายการ",
     keywords: "ดูดรูป 1688, ดึงข้อมูลสินค้า taobao, ส่วนขยาย chrome ขายของออนไลน์, OCR ภาพยาว, ขนาดกล่องสินค้าจีน",
     nav: { features: "ฟีเจอร์เด่น", compare: "เปรียบเทียบ", pricing: "แพ็กเกจ", install: "วิธีติดตั้ง", faq: "คำถามที่พบบ่อย", cta: "ดาวน์โหลดฟรี v1.0.8" },
@@ -599,7 +599,7 @@ export const TRANSLATIONS = {
       { num: "ไม่ค้าง", label: "OCR ภาพยาว WASM SIMD ในเครื่อง" },
       { num: "สะอาด 100%", label: "ส่งออกภาษาเดียวไม่ปนกัน" }
     ],
-    featuresTitle: "ทำไมทีมจัดซื้อและผู้ขายมืออาชีพถึงเลือก Xiaomie Magic Collector?",
+    featuresTitle: "ทำไมทีมจัดซื้อและผู้ขายมืออาชีพถึงเลือก Xiaomie Detail Generator?",
     featuresSub: "ไม่ได้แค่เซฟรูป แต่ช่วยคัดรูปเสีย อ่านสเปกจากภาพยาว หาขนาดลัง และเขียนจุดขายให้ครบในคลิกเดียว",
     features: [
       { icon: "🛒", title: "ดูดข้อมูลได้ทุกเว็บ · แยกประเภทหน้าอัตโนมัติ", desc: "รองรับ 1688, Taobao, Tmall, Amazon, AliExpress, Shopify และสลับเป็นโหมดบทความสะอาดเมื่อเปิดหน้าบล็อกหรือรีวิว" },
@@ -609,8 +609,8 @@ export const TRANSLATIONS = {
       { icon: "💡", title: "สร้างจุดขายและเรื่องราว B2B / ToC", desc: "เลือกสไตล์ขายส่ง B2B หรือรีวิว ToC ได้ทันที พร้อมส่งออกภาษาเดียวล้วนไม่มีภาษาปนกัน" },
       { icon: "⚡", title: "คิวดูดข้อมูลจำนวนมาก & ป้องกันการบล็อก", desc: "วางหลายลิงก์หรือนำเข้าไฟล์ TXT ข้ามลิงก์ซ้ำ ควบคุมความเร็ว และสร้างโฟลเดอร์เรียงเลขสินค้าอัตโนมัติ" }
     ],
-    compareTitle: "ทำมือ / ปลั๊กอินทั่วไป vs. Xiaomie Magic Collector",
-    compareHeaders: ["หัวข้อ", "ทำมือ / ปลั๊กอินทั่วไป", "Xiaomie Magic Collector v1.0.8"],
+    compareTitle: "ทำมือ / ปลั๊กอินทั่วไป vs. Xiaomie Detail Generator",
+    compareHeaders: ["หัวข้อ", "ทำมือ / ปลั๊กอินทั่วไป", "Xiaomie Detail Generator v1.0.8"],
     compareRows: [
       ["ข้อความในภาพยาว", "ต้องอ่านและพิมพ์เองทีละบรรทัด", "OCR WASM ในเครื่องดึงข้อความอัตโนมัติ"],
       ["การลบรูปโฆษณา", "โหลดทั้งหมดแล้วมานั่งลบเอง", "AI คัดกรอง + ตั้งขนาดพิกเซลขั้นต่ำ"],
@@ -636,7 +636,7 @@ export const TRANSLATIONS = {
       { q: "ต้องจ่ายรายเดือนไหม?", a: "ไม่ต้องครับ VIP ($69) เป็นแพ็กเกจ 100 ชิ้น และ SVIP ($139) เป็นสิทธิ์ใช้งานตลอดชีพ" },
       { q: "ชำระเงินจากต่างประเทศอย่างไร?", a: "รองรับ Airwallex, Visa, MasterCard, Amex, Apple Pay และ Google Pay รับรหัสใช้งานทันทีหลังชำระเงิน" }
     ],
-    footer: "© 2026 Xiaomie Magic Collector · All Rights Reserved"
+    footer: "© 2026 Xiaomie Detail Generator · All Rights Reserved"
   }
 };
 

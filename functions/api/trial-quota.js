@@ -95,7 +95,7 @@ export async function onRequestPost(context) {
   }
 
   const localUsed = Math.max(0, Math.min(20, parseInt(body.usedCount, 10) || 0));
-  const secret = String(env.OTP_SECRET || env.TRIAL_QUOTA_SECRET || "xm-magic-collector-trial-guard-2026");
+  const secret = String(env.OTP_SECRET || env.TRIAL_QUOTA_SECRET || "xm-detail-generator-trial-guard-2026");
 
   // 1) 读取浏览器持久 HttpOnly Cookie 中的试用计数（卸载插件不会清除站点 Cookie）
   const cookieUsed = await readSignedCookieUsed(request, secret, deviceFp);

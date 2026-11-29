@@ -12,8 +12,8 @@ function json(data, status = 200) {
 }
 
 const PLANS = {
-  pack100: { amount: 69, currency: "USD", title: "Xiaomie Magic Collector VIP (100 Products)" },
-  lifetime: { amount: 139, currency: "USD", title: "Xiaomie Magic Collector SVIP (Lifetime Unlimited)" },
+  pack100: { amount: 69, currency: "USD", title: "Xiaomie Detail Generator VIP (100 Products)" },
+  lifetime: { amount: 139, currency: "USD", title: "Xiaomie Detail Generator SVIP (Lifetime Unlimited)" },
 };
 
 export async function onRequestOptions() {

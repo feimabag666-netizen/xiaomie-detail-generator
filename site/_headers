@@ -3,5 +3,5 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 
-/collector/assets/*
+/generator/assets/*
   Cache-Control: public, max-age=86400

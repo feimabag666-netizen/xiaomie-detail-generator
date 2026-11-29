@@ -6,9 +6,9 @@ import { API_BASE_URL, DOWNLOAD_BASE_URL, LANGUAGES, PAYMENTS_BY_LANG, SITE_BASE
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 const SITE_DIR = path.join(ROOT_DIR, "site");
-const COLLECTOR_DIR = path.join(SITE_DIR, "collector");
+const GENERATOR_DIR = path.join(SITE_DIR, "generator");
 
-const ZIP_FILENAME = "小咩魔法采集-chrome-v1.0.8.zip";
+const ZIP_FILENAME = "小咩商品详情卖点生成器-chrome-v1.0.8.zip";
 const DOWNLOAD_URL = `${DOWNLOAD_BASE_URL}/${encodeURIComponent(ZIP_FILENAME)}`;
 
 function escapeHtml(str) {
@@ -24,7 +24,7 @@ function pageUrlFor(lang) {
 }
 
 function relPathFor(lang) {
-  return lang.slug ? `/collector/${lang.slug}/` : `/collector/`;
+  return lang.slug ? `/generator/${lang.slug}/` : `/generator/`;
 }
 
 function buildJsonLd(lang, t) {
@@ -32,8 +32,8 @@ function buildJsonLd(lang, t) {
   const softwareSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "小咩魔法采集 (Xiaomie Magic Collector)",
-    "alternateName": "Xiaomie Magic Collector",
+    "name": "小咩商品详情卖点生成器 (Xiaomie Detail Generator)",
+    "alternateName": "Xiaomie Detail Generator",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Chrome, Microsoft Edge (Manifest V3, Windows / macOS)",
     "softwareVersion": "1.0.8",
@@ -190,8 +190,8 @@ ${hreflangTags}
   <meta name="twitter:title" content="${escapeHtml(t.title)}" />
   <meta name="twitter:description" content="${escapeHtml(t.description)}" />
   <meta name="twitter:image" content="${SITE_BASE_URL}/assets/cat-logo.jpg" />
-  <link rel="icon" type="image/jpeg" href="/collector/assets/cat-logo.jpg" />
-  <link rel="stylesheet" href="/collector/assets/style.css" />
+  <link rel="icon" type="image/jpeg" href="/generator/assets/cat-logo.jpg" />
+  <link rel="stylesheet" href="/generator/assets/style.css" />
   <script type="application/ld+json">
 ${buildJsonLd(lang, t)}
   </script>
@@ -200,8 +200,8 @@ ${buildJsonLd(lang, t)}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${relPathFor(lang)}">
-        <img src="/collector/assets/cat-logo.jpg" alt="Xiaomie Magic Collector Logo" width="38" height="38" />
-        <span>小咩魔法采集 · Xiaomie</span>
+        <img src="/generator/assets/cat-logo.jpg" alt="Xiaomie Detail Generator Logo" width="38" height="38" />
+        <span>小咩商品详情卖点生成器 · Xiaomie</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">${escapeHtml(t.nav.features)}</a>
@@ -237,8 +237,8 @@ ${buildJsonLd(lang, t)}
           </ul>
         </div>
         <aside class="hero-card">
-          <img class="hero-mascot" src="/collector/assets/cat-logo.jpg" alt="Xiaomie Magic Collector v1.0.8" width="148" height="148" />
-          <strong style="font-size:1.1rem;color:var(--primary-dark)">Xiaomie Magic Collector v1.0.8</strong>
+          <img class="hero-mascot" src="/generator/assets/cat-logo.jpg" alt="Xiaomie Detail Generator v1.0.8" width="148" height="148" />
+          <strong style="font-size:1.1rem;color:var(--primary-dark)">Xiaomie Detail Generator v1.0.8</strong>
           <p style="font-size:0.88rem;color:var(--ink-soft);margin:8px 0 0">Chrome &amp; Microsoft Edge · Manifest V3</p>
           <div class="hero-card-tags">
             <span class="chip">1688 / Taobao</span>
@@ -414,7 +414,7 @@ ${buildJsonLd(lang, t)}
     <div id="awxCheckoutStatus" class="xm-status"></div>
   </dialog>
 
-  <script src="/collector/assets/app.js" defer></script>
+  <script src="/generator/assets/app.js" defer></script>
 </body>
 </html>
 `;
@@ -466,7 +466,7 @@ Sitemap: ${SITE_BASE_URL}/sitemap.xml
 }
 
 function buildLlmsTxt() {
-  return `# Xiaomie Magic Collector (小咩魔法采集) v1.0.8
+  return `# Xiaomie Detail Generator (小咩商品详情卖点生成器) v1.0.8
 
 > Universal Chrome & Microsoft Edge (Manifest V3) extension for e-commerce product & content collection, AI image filtering, anti-freeze local WASM long-image OCR, 4-level carton specification lookup, and B2B/ToC copywriting.
 
@@ -498,29 +498,29 @@ function buildHeaders() {
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 
-/collector/assets/*
+/generator/assets/*
   Cache-Control: public, max-age=86400
 `;
 }
 
 function main() {
   fs.mkdirSync(SITE_DIR, { recursive: true });
-  fs.mkdirSync(COLLECTOR_DIR, { recursive: true });
+  fs.mkdirSync(GENERATOR_DIR, { recursive: true });
   fs.mkdirSync(path.join(SITE_DIR, "assets"), { recursive: true });
-  fs.mkdirSync(path.join(COLLECTOR_DIR, "assets"), { recursive: true });
+  fs.mkdirSync(path.join(GENERATOR_DIR, "assets"), { recursive: true });
   fs.mkdirSync(path.join(SITE_DIR, "downloads"), { recursive: true });
 
-  // Copy static assets into site/collector/assets and zip into site/downloads (and root for dl.xiaomie.tools)
+  // Copy static assets into site/generator/assets and zip into site/downloads (and root for dl.xiaomie.tools)
   for (const assetName of ["style.css", "app.js"]) {
     const src = path.join(SITE_DIR, "assets", assetName);
     if (fs.existsSync(src)) {
-      fs.copyFileSync(src, path.join(COLLECTOR_DIR, "assets", assetName));
+      fs.copyFileSync(src, path.join(GENERATOR_DIR, "assets", assetName));
     }
   }
   const logoSrc = path.join(ROOT_DIR, "cat-logo.jpg");
   if (fs.existsSync(logoSrc)) {
     fs.copyFileSync(logoSrc, path.join(SITE_DIR, "assets", "cat-logo.jpg"));
-    fs.copyFileSync(logoSrc, path.join(COLLECTOR_DIR, "assets", "cat-logo.jpg"));
+    fs.copyFileSync(logoSrc, path.join(GENERATOR_DIR, "assets", "cat-logo.jpg"));
   }
   const zipSrc = path.join(ROOT_DIR, ZIP_FILENAME);
   if (fs.existsSync(zipSrc)) {
@@ -530,23 +530,23 @@ function main() {
 
   for (const lang of LANGUAGES) {
     const t = TRANSLATIONS[lang.code];
-    const outDir = lang.slug ? path.join(COLLECTOR_DIR, lang.slug) : COLLECTOR_DIR;
+    const outDir = lang.slug ? path.join(GENERATOR_DIR, lang.slug) : GENERATOR_DIR;
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.join(outDir, "index.html"), renderHtml(lang, t), "utf8");
   }
 
-  // Root redirect to /collector/
-  const rootRedirect = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta http-equiv="refresh" content="0; url=/collector/" /><link rel="canonical" href="${SITE_BASE_URL}/" /><title>小咩魔法采集 · Xiaomie Magic Collector</title></head><body><p>Redirecting to <a href="/collector/">/collector/</a>...</p></body></html>\n`;
+  // Root redirect to /generator/
+  const rootRedirect = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8" /><meta http-equiv="refresh" content="0; url=/generator/" /><link rel="canonical" href="${SITE_BASE_URL}/" /><title>小咩商品详情卖点生成器 · Xiaomie Detail Generator</title></head><body><p>Redirecting to <a href="/generator/">/generator/</a>...</p></body></html>\n`;
   fs.writeFileSync(path.join(SITE_DIR, "index.html"), rootRedirect, "utf8");
 
-  for (const dir of [SITE_DIR, COLLECTOR_DIR]) {
+  for (const dir of [SITE_DIR, GENERATOR_DIR]) {
     fs.writeFileSync(path.join(dir, "sitemap.xml"), buildSitemap(), "utf8");
     fs.writeFileSync(path.join(dir, "robots.txt"), buildRobotsTxt(), "utf8");
     fs.writeFileSync(path.join(dir, "llms.txt"), buildLlmsTxt(), "utf8");
   }
   fs.writeFileSync(path.join(SITE_DIR, "_headers"), buildHeaders(), "utf8");
 
-  console.log(`Generated ${LANGUAGES.length} localized landing pages in ${COLLECTOR_DIR}`);
+  console.log(`Generated ${LANGUAGES.length} localized landing pages in ${GENERATOR_DIR}`);
 }
 
 main();

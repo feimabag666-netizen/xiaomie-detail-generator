@@ -78,7 +78,7 @@ async function sendSmtpEmail({ host, port, user, pass, to, subject, textBody }) 
     await cmd(`RCPT TO:<${to}>`);
     await cmd("DATA");
     const msg = [
-      `From: "Xiaomie Magic Collector" <${user}>`,
+      `From: "Xiaomie Detail Generator" <${user}>`,
       `To: <${to}>`,
       `Reply-To: <info@xiaomie.tools>`,
       `Subject: =?UTF-8?B?${btoa(unescape(encodeURIComponent(subject)))}?=`,
@@ -125,11 +125,11 @@ export async function onRequestPost(context) {
 
     const isZh = lang.startsWith("zh");
     const subject = isZh
-      ? `【小咩魔法采集】您的登录验证码：${code}`
-      : `[Xiaomie Magic Collector] Your Verification Code: ${code}`;
+      ? `【小咩商品详情卖点生成器】您的登录验证码：${code}`
+      : `[Xiaomie Detail Generator] Your Verification Code: ${code}`;
     const textBody = isZh
-      ? `您好！\n\n您正在登录「小咩魔法采集 (Xiaomie Magic Collector)」，验证码为：\n\n  ${code}\n\n验证码 10 分钟内有效，请勿泄露给他人。\n\n官方客服邮箱：info@xiaomie.tools\n官网：https://xiaomie-magic-collector.pages.dev`
-      : `Hello!\n\nYour verification code for Xiaomie Magic Collector is:\n\n  ${code}\n\nThis code expires in 10 minutes. Do not share it with anyone.\n\nSupport: info@xiaomie.tools`;
+      ? `您好！\n\n您正在登录「小咩商品详情卖点生成器 (Xiaomie Detail Generator)」，验证码为：\n\n  ${code}\n\n验证码 10 分钟内有效，请勿泄露给他人。\n\n官方客服邮箱：info@xiaomie.tools\n官网：https://generator.xiaomie.tools`
+      : `Hello!\n\nYour verification code for Xiaomie Detail Generator is:\n\n  ${code}\n\nThis code expires in 10 minutes. Do not share it with anyone.\n\nSupport: info@xiaomie.tools`;
 
     const smtpUser = context.env.PURELYMAIL_NOREPLY_PASSWORD
       ? "noreply@xiaomie.tools"

@@ -1,4 +1,4 @@
-# Xiaomie Magic Collector (小咩魔法采集) v1.0.8
+# Xiaomie Detail Generator (小咩商品详情卖点生成器) v1.0.8
 
 > Universal Chrome & Microsoft Edge (Manifest V3) extension for e-commerce product & content collection, AI image filtering, anti-freeze local WASM long-image OCR, 4-level carton specification lookup, and B2B/ToC copywriting.
 
@@ -27,6 +27,6 @@
 - **VIP 100-Product Pack**: $69 USD / ¥500 CNY — 100 stackable product credits + unlocks custom API Key slot.
 - **SVIP Lifetime Unlimited**: $139 USD / ¥999 CNY — Unlimited lifetime collections across all sites + custom API Key slot.
 - **Accepted Payments**: Airwallex (Visa, MasterCard, Amex, Apple Pay, Google Pay); WeChat Pay & Alipay (reserved, coming soon).
-- **Download Subdomain**: https://collector.xiaomie.tools/%E5%B0%8F%E5%92%A9%E9%AD%94%E6%B3%95%E9%87%87%E9%9B%86-chrome-v1.0.8.zip
+- **Download Subdomain**: https://collector.xiaomie.tools/%E5%B0%8F%E5%92%A9%E5%95%86%E5%93%81%E8%AF%A6%E6%83%85%E5%8D%96%E7%82%B9%E7%94%9F%E6%88%90%E5%99%A8-chrome-v1.0.8.zip
 - **Runtime API Subdomain**: https://api.xiaomie.tools
 - **Official Support Email**: info@xiaomie.tools

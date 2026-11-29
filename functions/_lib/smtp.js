@@ -52,7 +52,7 @@ export async function sendSmtpEmail({ host = "smtp.purelymail.com", port = 465, 
     await cmd(`RCPT TO:<${to}>`);
     await cmd("DATA");
     const msg = [
-      `From: "Xiaomie Magic Collector" <${user}>`,
+      `From: "Xiaomie Detail Generator" <${user}>`,
       `To: <${to}>`,
       `Reply-To: <info@xiaomie.tools>`,
       `Subject: =?UTF-8?B?${btoa(unescape(encodeURIComponent(subject)))}?=`,
@@ -85,7 +85,7 @@ export async function sendEntitlementEmail(env, { to, plan, quotaLimit, paidAmou
   const p = planNames[plan] || planNames.pack100;
   const isAuto = source === "airwallex";
   const subject = isAuto
-    ? `[Xiaomie Magic Collector] Payment Confirmed & ${p.en} Activated / 付款成功，权益已自动开通`
+    ? `[Xiaomie Detail Generator] Payment Confirmed & ${p.en} Activated / 付款成功，权益已自动开通`
     : `【小咩魔法采集】您的「${p.zh}」授权已开通 / Entitlement Activated`;
 
   const lines = [
@@ -104,7 +104,7 @@ export async function sendEntitlementEmail(env, { to, plan, quotaLimit, paidAmou
     `1. 打开 Chrome 浏览器中的「小咩魔法采集」插件。`,
     `2. 使用上述邮箱 (${to}) 登录（Google 登录或邮箱登录均可）；若已登录，刷新插件页面即可自动同步最新权益，无需手动输入激活码。`,
     ``,
-    `Open the Xiaomie Magic Collector Chrome extension and sign in with ${to} (or refresh the panel if already signed in). Your new plan syncs automatically across devices.`,
+    `Open the Xiaomie Detail Generator Chrome extension and sign in with ${to} (or refresh the panel if already signed in). Your new plan syncs automatically across devices.`,
     ``,
     `如有任何疑问，请联系官方客服邮箱：info@xiaomie.tools`,
     `Support: info@xiaomie.tools`,
