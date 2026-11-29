@@ -5197,12 +5197,32 @@ async function syncTrialQuotaWithServer(localUsed = 0, forceNetwork = false) {
   return _initialServerQuotaSyncPromise;
 }
 
+async function syncUnifiedHubAccount(st) {
+  if (!st || !st.loggedIn || !st.accountName || !String(st.accountName).includes("@")) return;
+  try {
+    await fetch("https://api.xiaomie.tools/api/account", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "sync",
+        app_id: "collector",
+        email: String(st.accountName).trim().toLowerCase(),
+        plan: st.plan || "trial",
+        usedCount: st.usedCount || 0,
+        quotaLimit: st.quotaLimit || 20,
+      }),
+      signal: AbortSignal.timeout(3500),
+    });
+  } catch {}
+}
+
 let _initialCloudAcctSyncDone = false;
 async function syncCloudAccountEntitlement(st, forceNetwork = false) {
   if (!st || !st.loggedIn || !st.accountName || !String(st.accountName).includes("@")) return null;
   if (typeof fetch !== "function" || typeof window.__captured !== "undefined") return null;
   if (!forceNetwork && _initialCloudAcctSyncDone) return null;
   _initialCloudAcctSyncDone = true;
+  syncUnifiedHubAccount(st);
   const deviceFp = await computeDeviceFingerprint().catch(() => "");
   for (const base of TRIAL_QUOTA_API_BASES) {
     try {
