@@ -8251,8 +8251,8 @@ async function _makeBannerOcrImages(im) {
               if (hasHorizBg || hasVertBg) val = 0;
             }
           } else {
-            // 浅底/白底上的深色文字高对比二值化（如底部“实力仓库”或顶部黑字说明）
-            if (lum <= 145 && sat <= 85) val = 0;
+            // 浅底/白底上的深色或彩色品牌文字高对比二值化（含红/蓝/金等高饱和品牌角标，不再被 sat<=85 误擦白）
+            if (lum <= 160 || (lum <= 215 && sat >= 85)) val = 0;
           }
           const i = p * 4;
           d[i] = val; d[i + 1] = val; d[i + 2] = val; d[i + 3] = 255;
@@ -9216,11 +9216,21 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
     // 2) 若为商品页或开启参数/AI：双线程 Web Worker OCR -> 三步检索 -> AI并发生成
     const FACTORY_OCR_RE = /(?:工厂占地|占地面积|工厂实拍|源头工厂|实力工厂|生产厂家|箱包厂|自有工厂|工厂直供|工厂直销|厂商直供|源头厂家|实力厂家|实力仓库|自有仓库|大型仓库|成品仓库|现货仓库|发货仓库|仓储中心|物流仓库|仓储配送|生产基地|生产车间|车间实拍|车间.{0,12}(?:分工|生产|制造|效率|流水)|缝纫车间|裁剪车间|质检车间|专注生产|生产效率|生产我们更专业|品质检测|出货实拍|出货流程|线下展厅|公司展厅|厂房面积|完整生产线|生产线|流水线|日产量|月产量|年产量|仓储量|仓库实景|研发团队|企业实力|公司简介|关于我们|荣誉资质|营业执照|增值税专票|可开专票|生产经验|定制生产|加工生产|来样加工|来电洽谈|欢迎.{0,8}洽谈|OEM\s*[/／]?\s*ODM|贴牌定制|品牌贴牌|来图定制|来样定制|来图来样|私模定制|开模定制|全流程代工|全流程定制|定制流程|合作流程|采购流程|下单流程|咨询客服.*确定需求|确定需求.*提供报价|提供报价.*支付款项|支付款项.*加工生产|factory\s*(?:area|building|tour|strength|profile)|production\s*line|manufacturing\s*(?:base|workshop)|warehouse\s*capacity|custom\s*process|company\s*profile)/i;
     const JUNK_OCR_TEXT_RE = /(?:淘宝|天猫|抖音|拼多多|快手|小红书|京东|微信号|扫码加|加微信|二维码|铺货|铺贷|代发|店管家|一键下单|一键铺|采源宝|微店|超级店长|店小秘|马帮|买家.{0,6}须知|购买须知|购物须知|拍前.{0,12}(?:咨询|联系)|发货说明|物流说明|退换货说明|售后说明|诚招.{0,12}代理(?:商)?|招募.{0,10}代理(?:商)?|渠道代理商|关注店铺|收藏店铺|店铺首页|联系客服|掌柜推荐|跨店满减|直播间专享)/i;
+    const BRAND_OCR_RE = /(?:品牌故事|品牌介绍|品牌实力|品牌历程|品牌文化|品牌荣誉|品牌授权|品牌直营|品牌直供|品牌官网|品牌旗舰|官方旗舰店|旗舰店|专卖店|专营店|官方正品|正品保障|防伪查询|注册商标|商标证书|专利证书|外观专利|版权所有|盗图必究|违者必究|严禁盗图|实拍盗图|品质溯源|授权书|质检报告|检测报告|brand\s*(?:story|profile|intro|history|official)|official\s*(?:store|flagship)|authorized\s*dealer|trademark|copyright|all\s*rights\s*reserved)/i;
+    const rawPageBrand = String(data?.attrs?.["品牌"] || data?.attrs?.["brand"] || "").trim();
+    const cleanPageBrand = (rawPageBrand.length >= 2 && !/^(?:其他|其它|无|无品牌|中性|自有品牌|定制|OEM|ODM|other|none|generic|unbranded|null)$/i.test(rawPageBrand)) ? rawPageBrand : "";
+    const rawShopShort = String(data?.shopName || data?.attrs?.["公司名称"] || "").replace(/(?:有限公司|有限责任公司|旗舰店|专营店|专卖店|工厂|厂家|商行|贸易|科技|制品|实业|日用品|家居|工艺品).*$/i, "").trim();
+    const cleanShopShort = (rawShopShort.length >= 2 && rawShopShort.length <= 16) ? rawShopShort : "";
     const SPEC_OCR_GUARD_RE = /(?:箱规|装箱数|外箱尺寸|毛重|净重|产品尺寸|外形尺寸|规格参数)\s*[:：]?\s*\d/i;
-    const isJunkOcrText = rawText => {
+    const isJunkOcrText = (rawText, isCornerBanner = false) => {
       const t = String(rawText || "");
       const compact = t.replace(/[\s·•.\-_|:：]+/g, "");
       if (FACTORY_OCR_RE.test(t) || FACTORY_OCR_RE.test(compact)) return true;
+      if (BRAND_OCR_RE.test(t) || BRAND_OCR_RE.test(compact)) return !SPEC_OCR_GUARD_RE.test(t);
+      if (isCornerBanner) {
+        if (cleanPageBrand && (t.toLowerCase().includes(cleanPageBrand.toLowerCase()) || compact.toLowerCase().includes(cleanPageBrand.toLowerCase().replace(/\s+/g, "")))) return true;
+        if (cleanShopShort && compact.includes(cleanShopShort.replace(/\s+/g, ""))) return true;
+      }
       return (JUNK_OCR_TEXT_RE.test(t) || JUNK_OCR_TEXT_RE.test(compact)) && !SPEC_OCR_GUARD_RE.test(t);
     };
     if (!(isNonEcom && !doParams && !doAi)) {
@@ -9325,8 +9335,10 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
           const tailBannerSet = new Set(detailAssets.slice(-4));
           const tailDetailSet = new Set(detailAssets.slice(-8));
           const headDetailSet = new Set(detailAssets.slice(0, 4));
+          const headMainSet = new Set(mainAssets.slice(0, 5));
           const tailMainSet = new Set(mainAssets.slice(-3));
           const prioritized = [
+            ...mainAssets.slice(0, 5),
             ...detailAssets.slice(0, 4),
             ...detailAssets.slice(-6).reverse(),
             ...mainAssets.slice(-3).reverse(),
@@ -9337,12 +9349,14 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
           const seenSuspect = new Set();
           const suspectJunkAssets = [];
           for (const a of prioritized) {
-            if (!a || !a.image || a.__dropJunkByOcr || ocrCheckedAssets.has(a) || seenSuspect.has(a)) continue;
+            const needCornerScan = a && (a.suspectBadge || headMainSet.has(a) || tailMainSet.has(a) || headBannerSet.has(a) || tailBannerSet.has(a));
+            if (!a || !a.image || a.__dropJunkByOcr || seenSuspect.has(a)) continue;
+            if (ocrCheckedAssets.has(a) && !needCornerScan) continue;
             seenSuspect.add(a);
             const w = a.origW || a.image.w || 0, h = a.origH || a.image.h || 0;
             const isSmallOrMedium = w > 0 && h > 0 && Math.max(w, h) <= 640;
             const isWideBanner = w > 0 && h > 0 && (w / h) >= 1.8 && h <= 450;
-            const inTailOrHead = tailDetailSet.has(a) || headDetailSet.has(a) || tailMainSet.has(a) || skuAssets.includes(a);
+            const inTailOrHead = tailDetailSet.has(a) || headDetailSet.has(a) || headMainSet.has(a) || tailMainSet.has(a) || skuAssets.includes(a);
             const isDetailAsset = detailAssets.includes(a);
             if (a.suspectBadge || isSmallOrMedium || isWideBanner || inTailOrHead || (!isLargeBatch && isDetailAsset)) {
               suspectJunkAssets.push(a);
@@ -9353,19 +9367,21 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
             await mapPool(suspectJunkAssets, OCR_POOL_SIZE, async (asset) => {
               await checkTaskControl(taskCtx);
               if (stopRequested) return;
-              const t = await ocrImg(asset.image);
-              if (t && isJunkOcrText(t)) {
-                asset.__dropJunkByOcr = true;
-                aiFilteredCount++;
-                return;
+              if (!ocrCheckedAssets.has(asset)) {
+                const t = await ocrImg(asset.image);
+                if (t && isJunkOcrText(t, false)) {
+                  asset.__dropJunkByOcr = true;
+                  aiFilteredCount++;
+                  return;
+                }
               }
-              if (asset.suspectBadge || headBannerSet.has(asset) || tailBannerSet.has(asset) || tailMainSet.has(asset)) {
+              if (asset.suspectBadge || headMainSet.has(asset) || headBannerSet.has(asset) || tailBannerSet.has(asset) || tailMainSet.has(asset)) {
                 const bannerImgs = await _makeBannerOcrImages(asset.image);
                 for (const bannerIm of bannerImgs) {
                   await checkTaskControl(taskCtx);
                   if (stopRequested) break;
                   const t2 = await ocrImg(bannerIm);
-                  if (t2 && isJunkOcrText(t2)) {
+                  if (t2 && isJunkOcrText(t2, true)) {
                     asset.__dropJunkByOcr = true;
                     aiFilteredCount++;
                     break;
