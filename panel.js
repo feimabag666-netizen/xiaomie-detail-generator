@@ -4449,6 +4449,76 @@ function isPhysicallyPlausibleUnitWeight(weightStr, title = "", dimStr = "") {
   return true;
 }
 
+// ==================== 全参数物理合理性与交叉复查引擎（防 10g 假重量 / 40件仅1.5kg 假箱重 / 尺寸立方错乱） ====================
+function auditAndReconcileCartonAndSpecs(spec = {}, title = "") {
+  const out = { ...spec };
+  const t = String(title || (typeof window !== "undefined" && window.__currentProductTitle) || "");
+  if (out.weight && !isPhysicallyPlausibleUnitWeight(out.weight, t, out.size || "")) {
+    out.weight = "";
+  }
+  const unitG = out.weight ? parseWeightToGrams(out.weight) : NaN;
+  const qtyM = String(out.cartonQty || "").match(/(\d+)/);
+  const qty = qtyM ? parseInt(qtyM[1], 10) : 0;
+
+  if (out.cartonWeight) {
+    const cwStr = String(out.cartonWeight);
+    const gwM = cwStr.match(/(?:毛重|G\.?W\.?)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(kg|g|千克|公斤|克)?/i);
+    const nwM = cwStr.match(/(?:净重|N\.?W\.?)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(kg|g|千克|公斤|克)?/i);
+    const toKg = (m) => {
+      if (!m) return NaN;
+      const n = parseFloat(m[1]);
+      return /^g|克$/i.test(m[2] || "kg") ? n / 1000 : n;
+    };
+    let gwKg = toKg(gwM), nwKg = toKg(nwM);
+    // 规则 A：毛重必须 >= 净重
+    if (Number.isFinite(gwKg) && Number.isFinite(nwKg) && gwKg < nwKg) {
+      const tmp = gwKg; gwKg = nwKg; nwKg = tmp;
+    }
+    // 规则 B：用「净重 ÷ 装箱数」反推单件重量，校验物理合理性（拦截如 40件真皮包仅净重 1.5kg = 37.5g/件）
+    const refNw = Number.isFinite(nwKg) ? nwKg : (Number.isFinite(gwKg) ? Math.max(0.1, gwKg - 0.8) : NaN);
+    let badCartonWt = false;
+    if (qty >= 2 && Number.isFinite(refNw)) {
+      const impliedUnitG = (refNw * 1000) / qty;
+      if (!isPhysicallyPlausibleUnitWeight(`${impliedUnitG.toFixed(1)}g`, t, out.size || "")) {
+        badCartonWt = true;
+      }
+      // 规则 C：若已有可靠单件重量，箱子净重偏离「单重×装箱数」超过 2.2 倍则判定原箱重错乱
+      if (!badCartonWt && Number.isFinite(unitG) && unitG > 0) {
+        const expectedNwKg = (unitG * qty) / 1000;
+        if (refNw < expectedNwKg * 0.45 || refNw > expectedNwKg * 2.2) badCartonWt = true;
+      }
+    }
+    if (badCartonWt) {
+      if (Number.isFinite(unitG) && unitG > 0 && qty >= 2) {
+        const fixedNw = Number(((unitG * qty) / 1000).toFixed(2));
+        const tare = Math.max(0.6, Math.min(2.0, Number((fixedNw * 0.08).toFixed(2))));
+        const fixedGw = Number((fixedNw + tare).toFixed(2));
+        out.cartonWeight = `毛重 ${fixedGw}kg / 净重 ${fixedNw}kg`;
+      } else {
+        out.cartonWeight = "";
+      }
+    } else if (Number.isFinite(gwKg) && Number.isFinite(nwKg)) {
+      // 规则 D：纸箱皮重不合理（超过净重 65% 且超 3.5kg）时自动修正毛重
+      if ((gwKg - nwKg) > Math.max(3.5, nwKg * 0.65)) {
+        gwKg = Number((nwKg + Math.max(0.6, Math.min(2.0, nwKg * 0.1))).toFixed(2));
+      }
+      out.cartonWeight = `毛重 ${Number(gwKg.toFixed(2))}kg / 净重 ${Number(nwKg.toFixed(2))}kg`;
+    }
+  }
+  // 规则 E：箱子尺寸与箱子立方数数学强对齐
+  if (out.cartonSize && typeof _calcCbmFromDim === "function") {
+    const calcCbm = _calcCbmFromDim(out.cartonSize);
+    if (calcCbm) {
+      const calcNum = parseFloat(calcCbm);
+      const curNum = parseFloat(String(out.cartonCbm || ""));
+      if (!Number.isFinite(curNum) || Math.abs(curNum - calcNum) / Math.max(0.0001, calcNum) > 0.15) {
+        out.cartonCbm = calcCbm;
+      }
+    }
+  }
+  return out;
+}
+
 // 规范单件重量：确保一定带上明确单位（g / kg 等），并做物理合理性兜底（拦截 1688 常见“10g 假占位重量”）
 function normalizeUnitWeight(rawVal, attrs = {}, titleOverride = "") {
   const s = String(rawVal ?? "").trim();
@@ -8959,6 +9029,10 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
                 specFieldsCovered.add("产品尺寸");
                 await pushFieldLine(formatFieldDisplayName("产品尺寸"), translateCommonValue(sp.size || "", outLang), builtCommonOut, "", "产品尺寸", checkedNameSet.has("产品尺寸"));
               }
+              const auditedSp = auditAndReconcileCartonAndSpecs(sp, data.title || title || "");
+              sp.weight = auditedSp.weight;
+              sp.cartonWeight = auditedSp.cartonWeight;
+              sp.cartonCbm = auditedSp.cartonCbm;
               if (checkedNameSet.has("单件重量") || sp.weight) {
                 specFieldsCovered.add("单件重量");
                 await pushFieldLine(formatFieldDisplayName("单件重量"), translateCommonValue(sp.weight || "", outLang), builtCommonOut, "", "单件重量", checkedNameSet.has("单件重量"));
@@ -9064,6 +9138,18 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
             }
           }
           if (isCarton) {
+            if (f.n === "箱子毛净重" && v) {
+              const qtyRow = builtCommonOut.find(x => x[0] === formatFieldDisplayName("每箱多少个"));
+              const wtRow = builtCommonOut.find(x => x[0] === formatFieldDisplayName("单件重量"));
+              const szRow = builtCommonOut.find(x => x[0] === formatFieldDisplayName("产品尺寸"));
+              const auditedCtn = auditAndReconcileCartonAndSpecs({
+                cartonWeight: v,
+                cartonQty: qtyRow ? qtyRow[1] : "",
+                weight: wtRow ? wtRow[1] : "",
+                size: szRow ? szRow[1] : "",
+              }, data.title || title || "");
+              v = auditedCtn.cartonWeight;
+            }
             // 箱子立方数若未直接提取到，自动按已提取的箱子尺寸换算
             if (f.n === "箱子立方数" && !v) {
               const dimRow = builtCommonOut.find(x => x[0] === formatFieldDisplayName("箱子尺寸"));
