@@ -5106,10 +5106,37 @@ function stripBracketsAndBoxes(s) {
 }
 
 function cleanStoryOutput(val) {
-  return stripBracketsAndBoxes(toSingleLineText(val))
+  const base = stripBracketsAndBoxes(String(val ?? "").replace(/\r\n/g, "\n"))
     .replace(/(?:货号|型号|款号)\s*[:：]?\s*[A-Za-z0-9_-]{2,}/g, "")
-    .replace(/\s{2,}/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
     .trim();
+  if (!base) return "";
+  // 左对齐自然分行（方便记事本阅读）：优先按句末标点断行，超长单句再按逗号/空格折行（每行中文约 36 字 / 英文约 80 字符）
+  const isCjk = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(base);
+  const maxLen = isCjk ? 36 : 82;
+  const rawSents = base
+    .split(/\n+/)
+    .flatMap(p => p.split(/(?<=[。！？!?]|\.(?=\s|$))/))
+    .map(s => s.trim())
+    .filter(Boolean);
+  const lines = [];
+  for (const sent of rawSents) {
+    if (sent.length <= maxLen) {
+      lines.push(sent);
+      continue;
+    }
+    const clauses = isCjk
+      ? sent.split(/(?<=[，、；：,;:])/).map(x => x.trim()).filter(Boolean)
+      : sent.split(/\s+/).filter(Boolean);
+    let cur = "";
+    for (const part of clauses) {
+      const cand = cur ? (isCjk ? cur + part : cur + " " + part) : part;
+      if (cand.length <= maxLen || !cur) cur = cand;
+      else { lines.push(cur.trim()); cur = part; }
+    }
+    if (cur.trim()) lines.push(cur.trim());
+  }
+  return lines.join("\n").trim();
 }
 
 function formatSellingPointsLines(rawVal, langCode = "zh") {
@@ -5811,12 +5838,12 @@ async function aiGenOnce(provider, field, req, ctx, group) {
         `3. 自然映衬我方核心优势（绝不自卖自夸）：通过具体动作（主动拍细节视频核验、帮客户提前拦截瑕疵、透明拆解成本或交期、快速改样解决痛点）让客户感受到我们的靠谱与专业，从而增强成交信任。`,
         `4. 只写商品名称「${profile.shortName}」，严禁写入任何货号、型号、款号或SKU编码！`,
         `5. ${/消费者|种草|真实买家/.test(ctx.style || "") ? "B2C 消费者目标：还原真实生活场景里的纠结、上手那一刻的惊喜与长期耐用体验，让买家产生强烈代入感与下单冲动。" : "B2B 采购商目标：还原国外采购商从谨慎试探到彻底放心长期返单的心理转折，让B端买家觉得合作省心可控。"}`,
-        `6. 彻底去AI味与符号禁忌：严禁AI套话与AI连接词（赋能、致力于、品质卓越、深受好评、远销海外、匠心打造、不二之选、完美契合、闭环、抓手、天花板、闭眼入、YYDS、神器、总而言之、不仅如此、值得一提的是、携手共赢、一站式解决方案、令人惊喜的是、毋庸置疑、0.02毫米、D65标准光源箱、铁打招牌、供不应求）；严禁使用任何括号或特殊符号（禁止 ()、（）、【】、[]、「」、<>、**、•），直接合并为单行一段话输出，不加标题或字段名前缀。`,
+        `6. 彻底去AI味与符号禁忌：严禁AI套话与AI连接词（赋能、致力于、品质卓越、深受好评、远销海外、匠心打造、不二之选、完美契合、闭环、抓手、天花板、闭眼入、YYDS、神器、总而言之、不仅如此、值得一提的是、携手共赢、一站式解决方案、令人惊喜的是、毋庸置疑、0.02毫米、D65标准光源箱、铁打招牌、供不应求）；严禁使用任何括号或特殊符号（禁止 ()、（）、【】、[]、「」、<>、**、•），按自然句意分成 3~5 行左对齐短行输出（每行不超过 36 字，无首行缩进），方便记事本直接阅读，不加标题或字段名前缀。`,
       ].join("\n");
 
   const userTask = group === "point"
     ? `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n请依据商品页面真实内容，深挖这款「${profile.shortName}」对比市面上普通同款的差异化优势作为「${field}」${req ? `（特别要求：${req}）` : ""}，并讲透为什么让客户感觉物有所值。\n【严格要求】：\n1. 不规定固定条数（1~4 点均可），有几个真正独特、互不重叠的差异优势就列几点；\n2. 一点只说一个独立卖点，必须同时点出「比普通同款强在哪」和「带给客户的真实划算感/省心价值」；\n3. 绝不写普通基础材质或空泛套话，格式为：1. 独特卖点词：差异优势与物有所值的具体说明（精炼有力、零AI味）；\n4. 左右结构，只保留序号后的点号和冒号，严禁使用【】、[]、「」、()、（）、①②③④、**、•、；等多余符号，严格使用${langPack.label}直接输出。`
-    : `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n本次唯一故事主题（必须紧扣此主题展开有画面感的情节转折）：${ctx.angles || "服务细节故事"}\n精神内核（化为我方替客户解决难题的具体动作，严禁喊口号）：${ctx.soul || "用心服务"}\n请基于当前商品真实特点，用真人聊天复盘的口吻写出一段生动、带 2~3 个接地气真实数据、能自然映衬我方优势并增强客户信任的「${field}」${req ? `（特别要求：${req}）` : ""}，180~280字，严格使用${langPack.label}；写清国外客户的国家城市、渠道身份与真实顾虑，严禁抄写1688揽收率/代发数/箱规/装柜数，严禁浮夸吹牛与任何AI连接词（不仅如此/值得一提的是/总而言之/携手共赢），只写商品名「${profile.shortName}」，严禁任何括号或多余符号，合并为单行输出。`;
+    : `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n本次唯一故事主题（必须紧扣此主题展开有画面感的情节转折）：${ctx.angles || "服务细节故事"}\n精神内核（化为我方替客户解决难题的具体动作，严禁喊口号）：${ctx.soul || "用心服务"}\n请基于当前商品真实特点，用真人聊天复盘的口吻写出一段生动、带 2~3 个接地气真实数据、能自然映衬我方优势并增强客户信任的「${field}」${req ? `（特别要求：${req}）` : ""}，180~280字，严格使用${langPack.label}；写清国外客户的国家城市、渠道身份与真实顾虑，严禁抄写1688揽收率/代发数/箱规/装柜数，严禁浮夸吹牛与任何AI连接词（不仅如此/值得一提的是/总而言之/携手共赢），只写商品名「${profile.shortName}」，严禁任何括号或多余符号，按自然句意左对齐分成多行（每行约25~36字，无缩进）输出，方便记事本阅读。`;
 
   const messages = [
     { role: "system", content: sysPrompt },
@@ -9268,7 +9295,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
             return { f, isPointGroup, cleanAiVal };
           }));
           for (const item of aiResults) {
-            await pushFieldLine(formatFieldDisplayName(item.f.n), item.cleanAiVal, builtAiOut, builtStoryAngle, item.f.n, false, item.isPointGroup);
+            await pushFieldLine(formatFieldDisplayName(item.f.n), item.cleanAiVal, builtAiOut, builtStoryAngle, item.f.n, false, true);
           }
         }
       }
