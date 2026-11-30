@@ -3111,15 +3111,20 @@ const ocrWaitQueue = [];
 
 async function _spawnOcrWorker() {
   const absUrl = p => new URL(chrome.runtime?.getURL ? chrome.runtime.getURL(p) : p, location.href).href.replace(/\/+$/, "");
-  return Promise.race([
-    Tesseract.createWorker(["chi_sim"], Tesseract.OEM.LSTM_ONLY, {
-      workerPath: absUrl("ocr/worker.min.js"),
-      corePath: absUrl("ocr"),
-      langPath: absUrl("ocr"),
-      gzip: true, cacheMethod: "none", workerBlobURL: false,
-    }),
-    sleep(15000).then(() => null),
-  ]);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const w = await Promise.race([
+      Tesseract.createWorker(["chi_sim"], Tesseract.OEM.LSTM_ONLY, {
+        workerPath: absUrl("ocr/worker.min.js"),
+        corePath: absUrl("ocr"),
+        langPath: absUrl("ocr"),
+        gzip: true, cacheMethod: "write", workerBlobURL: false,
+      }).catch(() => null),
+      sleep(15000).then(() => null),
+    ]);
+    if (w) return w;
+    if (attempt === 0) await sleep(400);
+  }
+  return null;
 }
 
 async function resetOcrWorker(targetSlot = null) {
@@ -3167,14 +3172,14 @@ async function acquireOcrSlot() {
         const idx = ocrWaitQueue.indexOf(waiter);
         if (idx >= 0) ocrWaitQueue.splice(idx, 1);
         resolve(null);
-      }, 25000);
+      }, 60000);
       ocrWaitQueue.push(waiter);
     });
     if (!idle) return null;
     idle.busy = true;
   }
   try {
-    if (idle.worker && idle.uses >= 24) {
+    if (idle.worker && idle.uses >= 80) {
       await resetOcrWorker(idle);
     }
     if (!idle.worker) {
@@ -3261,7 +3266,7 @@ async function ocrImg(imgAsset) {
         slot.uses++;
         const recRes = await Promise.race([
           worker.recognize(cv),
-          sleep(6000).then(() => ({ __timedOut: true })),
+          sleep(9000).then(() => ({ __timedOut: true })),
         ]);
         if (recRes?.__timedOut) {
           // 一旦单次切片识别超时，立即重置当前卡住的 WASM Worker 槽位，不影响另一条 OCR 线程
@@ -4445,11 +4450,19 @@ function isValidFieldValue(name, val) {
   if (name === "产品尺寸") {
     if (v.length > 48) return false;
     if (/(?:人好评|人评价|人付款|销量|成交|ICP|网安备|备案|许可证|版权|营业执照|张大妈|worthbuy|http|[¥￥$€£])/i.test(v)) return false;
+    // 严格隔离容量单位：纯容量值（如 500ml / 1.2L / 16oz / 500毫升 / 2000mAh）绝不能落入「产品尺寸」
+    const hasCapUnit = /\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|升|毫升|加仑|mah|ah|wh)\b|\d+(?:\.\d+)?\s*(?:毫升|升|加仑)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])/i.test(v);
+    const hasDimUnit = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|dm|inch|in|毫米|厘米|公分|英寸|寸)(?![a-zA-Z])/i.test(v);
+    if (hasCapUnit && !hasDimUnit) return false;
     return /\d/.test(v) || /^(?:XS|S|M|L|XL|XXL|XXXL|2XL|3XL|4XL|均码)$/i.test(v);
   }
   if (name === "容量") {
     if (/(?:\d+\+?\s*(?:人好评|人评价|人付款|人想买|人收藏|人关注|人看过|条评价|笔成交|件可售|件起批|小时发货|天无理由|天退货)|好评率|回头率|复购率|揽收率|[¥￥$€£]|折\b|包邮|运费|成交|销量|可售|库存)/.test(v)) return false;
-    return /(?:\d+(?:\.\d+)?\s*(?:ml|mL|l|L|cl|oz|gal|cc|升|毫升|加仑|立方|mah|ah|wh|gb|tb|寸|英寸|本|瓶|杯|个|只|件|pcs)|(?:大容量|小容量|中容量|\d+\s*L(?:以下|以上)?|A[345](?:书本|杂志|文件|文件夹|纸)?|(?:可放|可装|容纳)[^，。;；\n]{1,20}(?:电脑|笔记本|平板|ipad|书|A4|衣物)))/i.test(v);
+    // 严格隔离尺寸值：含长×宽×高或 mm/cm 且不含明确容量单位的值绝不能落入「容量」
+    const hasExplicitCap = /(?:\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|mah|ah|wh|gb|tb)\b|\d+(?:\.\d+)?\s*(?:升|毫升|加仑|立方)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])|(?:大容量|小容量|中容量|\d+\s*L(?:以下|以上)?|A[345](?:书本|杂志|文件|文件夹|纸)?|(?:可放|可装|容纳)[^，。;；\n]{1,20}(?:电脑|笔记本|平板|ipad|书|A4|衣物)))/i.test(v);
+    const looksLikeDim = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|毫米|厘米|公分)(?![a-zA-Z])/i.test(v);
+    if (looksLikeDim && !hasExplicitCap) return false;
+    return hasExplicitCap;
   }
   if (name === "单件重量") {
     if (v.length > 32) return false;
@@ -4543,8 +4556,16 @@ function matchField(name, attrs, text) {
         if (name === "产品尺寸" && /(?:外箱|纸箱|箱子|整箱|大箱|包装|箱规|箱)\s*$/i.test(prefixCtx)) continue;
         if (name === "单件重量" && /(?:外箱|纸箱|箱子|整箱|大箱|包装|毛净?|箱)\s*$/i.test(prefixCtx)) continue;
         if (name === "单位" && /(?:尺寸|重量|容量|货币|金额|价格|计量长度|长度)\s*$/i.test(prefixCtx)) continue;
-        const rawMatched = m && m[1] ? m[1].trim() : "";
+        const rawMatched0 = m && m[1] ? m[1].trim() : "";
+        // 截断同行相邻标签（如 OCR 同行识别出「容量: 500ml  尺寸: 7.5×22cm」时绝不互相吞并）
+        const rawMatched = rawMatched0.split(/\s+(?:产品尺寸|外形尺寸|单品尺寸|尺寸|容量|容积|材质|材料|单件重量|产品重量|净重|毛重|重量|颜色|口径|直径|高度|规格|型号|品牌|产地|包装|箱规|装箱数|外箱尺寸|size|dimensions?|capacity|weight|material|color)\s*[:：]?/i)[0].trim();
         let v = norm(rawMatched);
+        if (name === "容量") {
+          const capTok = String(v).match(/(\d+(?:\.\d+)?(?:\s*[-~—/／、,，]\s*\d+(?:\.\d+)?)*\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|升|毫升|加仑|mah|ah|wh|L(?![a-zA-Z])))/i);
+          if (capTok) v = capTok[1].replace(/\s+/g, "");
+        } else if (name === "产品尺寸") {
+          v = String(v).replace(/\b\d+(?:\.\d+)?\s*(?:ml|mL|oz|毫升|升)\b/gi, "").trim();
+        }
         if (name === "单件重量") {
           const wm = String(v).match(/(\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:kg|g|mg|lb|lbs|oz|克|千克|公斤|斤|两))/i);
           if (!wm) continue;
