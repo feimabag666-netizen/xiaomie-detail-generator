@@ -4410,19 +4410,60 @@ function normalizeYesNoFieldValue(rawVal) {
   return "";
 }
 
-// 规范单件重量：确保一定带上明确单位（g / kg 等），纯数字按页面键名或数值量级自动补全单位，拒绝把网页长句/备案号乱拼“g”
-function normalizeUnitWeight(rawVal, attrs = {}) {
+function parseWeightToGrams(rawVal) {
+  const s = String(rawVal ?? "").trim();
+  const m = s.match(/(\d+(?:\.\d+)?)\s*(kg|g|mg|lb|lbs|oz|克|千克|公斤|斤|两)/i);
+  if (!m) return NaN;
+  const n = parseFloat(m[1]);
+  if (!Number.isFinite(n) || n <= 0) return NaN;
+  const u = m[2].toLowerCase();
+  if (u === "kg" || u === "千克" || u === "公斤") return n * 1000;
+  if (u === "g" || u === "克") return n;
+  if (u === "mg") return n * 0.001;
+  if (u === "oz") return n * 28.3495;
+  if (u === "lb" || u === "lbs") return n * 453.592;
+  if (u === "斤") return n * 500;
+  if (u === "两") return n * 50;
+  return NaN;
+}
+
+function isPhysicallyPlausibleUnitWeight(weightStr, title = "", dimStr = "") {
+  const grams = parseWeightToGrams(weightStr);
+  if (!Number.isFinite(grams) || grams <= 0 || grams > 500000) return false;
+  const t = String(title || (typeof window !== "undefined" && window.__currentProductTitle) || "");
+  const isUltraLight = /(?:塑料袋|包装袋|垃圾袋|密封袋|收纳袋|茶包|香包|纸杯|一次性|海绵|泡沫|气球|纸巾|棉花|羽毛|贴纸|卡片|明信片|耳钉|戒指|发圈|皮筋|数据线)/i.test(t);
+  if (!isUltraLight) {
+    if (/(?:女包|男包|斜挎包|单肩包|腋下包|手提包|双肩包|背包|托特包|水桶包|马鞍包|链条包|真皮.*包|牛皮.*包|箱包|handbag|backpack|tote|shoulder\s*bag|crossbody)/i.test(t) && grams < 80) return false;
+    if (/(?:钱包|卡包|零钱包|wallet|card\s*holder)/i.test(t) && grams < 20) return false;
+    if (/(?:保温杯|水杯|马克杯|陶瓷杯|玻璃杯|咖啡杯|水壶|tumbler|thermos|mug|water\s*bottle)/i.test(t) && grams < 60) return false;
+    if (/(?:运动鞋|皮鞋|板鞋|拖鞋|凉鞋|靴子|高跟鞋|鞋|shoe|boot|sneaker|slipper)/i.test(t) && grams < 100) return false;
+    if (/(?:外套|夹克|卫衣|毛衣|牛仔裤|羽绒服|大衣|连衣裙|jacket|hoodie|jeans|coat|dress)/i.test(t) && grams < 80) return false;
+    if (/(?:电水壶|吹风机|加湿器|台灯|电风扇|蓝牙音箱|充电宝|blender|kettle|dryer|lamp|speaker|power\s*bank)/i.test(t) && grams < 60) return false;
+    const dm = String(dimStr || "").match(/(\d+(?:\.\d+)?)\s*[×xX*＊]\s*(\d+(?:\.\d+)?)\s*[×xX*＊]\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)?/i);
+    if (dm) {
+      const div = /mm|毫米/i.test(dm[4] || "") ? 10 : 1;
+      const volCm3 = (parseFloat(dm[1]) / div) * (parseFloat(dm[2]) / div) * (parseFloat(dm[3]) / div);
+      if (volCm3 >= 800 && grams <= 25) return false;
+    }
+  }
+  return true;
+}
+
+// 规范单件重量：确保一定带上明确单位（g / kg 等），并做物理合理性兜底（拦截 1688 常见“10g 假占位重量”）
+function normalizeUnitWeight(rawVal, attrs = {}, titleOverride = "") {
   const s = String(rawVal ?? "").trim();
   if (!s) return "";
-  if (typeof isValidFieldValue === "function" && !isValidFieldValue("单件重量", s)) return "";
+  const titleCtx = titleOverride || attrs["商品标题"] || attrs["产品名称"] || (typeof window !== "undefined" && window.__currentProductTitle) || "";
+  const dimCtx = attrs["产品尺寸"] || attrs["外形尺寸"] || attrs["尺寸"] || "";
   const explicitM = s.match(/(\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:kg|g|mg|lb|lbs|oz|克|千克|公斤|斤|两))/i);
   if (explicitM) {
-    return s.length <= 24 ? s : explicitM[1].replace(/\s+/g, "");
+    if (typeof isValidFieldValue === "function" && !isValidFieldValue("单件重量", s)) return "";
+    const out = s.length <= 24 ? s : explicitM[1].replace(/\s+/g, "");
+    return isPhysicallyPlausibleUnitWeight(out, titleCtx, dimCtx) ? out : "";
   }
   const cleanNumOnly = s.match(/^(?:约\s*)?(\d+(?:\.\d+)?)(?:\s*[-~—]\s*(\d+(?:\.\d+)?))?\s*(?:左右)?$/);
   if (!cleanNumOnly) return "";
   const numMatch = cleanNumOnly;
-  // 先看网页属性表里对应的键名是否标明了单位（如 重量(kg) / 单位重量(g)）
   let hintedUnit = "";
   for (const k of Object.keys(attrs || {})) {
     if (/(?:重量|单重|净重|克重|weight)/i.test(k)) {
@@ -4430,12 +4471,9 @@ function normalizeUnitWeight(rawVal, attrs = {}) {
       if (/(?:g|克)/i.test(k) && !/kg/i.test(k)) { hintedUnit = "g"; break; }
     }
   }
-  if (!hintedUnit) {
-    const num = parseFloat(numMatch[1]);
-    // 1688/B2B 常见规律：小于 10 的小数（如 0.35 / 1.2）通常为 kg，>= 10 通常为 g（如 280 / 450）
-    hintedUnit = (num > 0 && num < 10 && (s.includes(".") || num <= 5)) ? "kg" : "g";
-  }
-  return `${s}${hintedUnit}`;
+  if (!hintedUnit) return "";
+  const out = `${s}${hintedUnit}`;
+  return isPhysicallyPlausibleUnitWeight(out, titleCtx, dimCtx) ? out : "";
 }
 
 // 清洗网页属性表：剔除“材质: 预览”等UI噪音词、剔除1688表格倒序重复项（如“否: 是否一次性”、“成人: 适用人群”、“清洁: 功能”）以及 SKU 库存行（如“紫+蓝2支装: 37”）
@@ -4488,11 +4526,12 @@ function isValidFieldValue(name, val) {
   if (/(?:\d+\+?\s*(?:人好评|人评价|人付款|人想买|人收藏|人关注|人看过|条评价|条评论|笔成交|件可售|件起批)|好评率|回头率|复购率|揽收率|物流体验|买家保障|先采后付|退货包运费|加入进货单|立即购买|加入购物车)/i.test(v)) return false;
   if (name === "产品尺寸") {
     if (v.length > 48) return false;
-    if (/(?:人好评|人评价|人付款|销量|成交|ICP|网安备|备案|许可证|版权|营业执照|张大妈|worthbuy|http|[¥￥$€£])/i.test(v)) return false;
-    // 严格隔离容量单位：纯容量值（如 500ml / 1.2L / 16oz / 500毫升 / 2000mAh）绝不能落入「产品尺寸」
-    const hasCapUnit = /\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|升|毫升|加仑|mah|ah|wh)\b|\d+(?:\.\d+)?\s*(?:毫升|升|加仑)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])/i.test(v);
+    if (/(?:人好评|人评价|人付款|销量|成交|ICP|网安备|备案|许可证|版权|营业执照|张大妈|worthbuy|http|[¥￥$€£]|件\/箱|个\/箱)/i.test(v)) return false;
+    if (/^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(v)) return false;
+    // 严格隔离容量与重量单位：纯容量或纯重量绝不能落入「产品尺寸」
+    const hasCapOrWtUnit = /\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|升|毫升|加仑|mah|ah|wh|kg|g|mg|lb|lbs|克|千克|公斤|斤|两)\b|\d+(?:\.\d+)?\s*(?:毫升|升|加仑|克|千克|公斤)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])/i.test(v);
     const hasDimUnit = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|dm|inch|in|毫米|厘米|公分|英寸|寸)(?![a-zA-Z])/i.test(v);
-    if (hasCapUnit && !hasDimUnit) return false;
+    if (hasCapOrWtUnit && !hasDimUnit) return false;
     return /\d/.test(v) || /^(?:XS|S|M|L|XL|XXL|XXXL|2XL|3XL|4XL|均码)$/i.test(v);
   }
   if (name === "容量") {
@@ -4505,10 +4544,10 @@ function isValidFieldValue(name, val) {
   }
   if (name === "单件重量") {
     if (v.length > 32) return false;
-    if (/(?:ICP|网安备|备案|许可证|版权|营业执照|排行榜|百科|张大妈|值得买|热搜|购物车|立即购买|人|好评|评价|付款|成交|销量|http|¥|￥|\$)/i.test(v)) return false;
+    if (/(?:ICP|网安备|备案|许可证|版权|营业执照|排行榜|百科|张大妈|值得买|热搜|购物车|立即购买|人|好评|评价|付款|成交|销量|http|¥|￥|\$|ml|mL|毫升|mm|cm|毫米|厘米|×|x|\*)/i.test(v)) return false;
     const hasWeightUnit = /\d+(?:\.\d+)?\s*(?:kg|g|mg|lb|lbs|oz|克|千克|公斤|斤|两)\b/i.test(v) || /\d+(?:\.\d+)?\s*(?:克|千克|公斤|斤|两)/.test(v);
-    const isCleanNum = /^(?:约\s*)?\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:左右)?$/i.test(v);
-    return hasWeightUnit || isCleanNum;
+    if (!hasWeightUnit) return false;
+    return isPhysicallyPlausibleUnitWeight(v);
   }
   if (name === "电压" || name === "功率") {
     return /\d/.test(v);
@@ -8621,6 +8660,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
     const doAi = isNonEcom ? false : true;
     const doSku = isNonEcom ? false : !!opts.sku;
     const doCopy = isNonEcom ? isNonEcomCoreChecked("正文文案提取") : !!opts.copy;
+    window.__currentProductTitle = data.title || title || "";
     const imgFilterMode = opts.imgFilterMode || getImgFilterMode();
     let { lang: outLang, pack: langPack, isAuto: isLangAuto, isSourceLang, country: ipCountry } = getEffectiveOutputLang(data, url, opts.outputLang || "");
 
