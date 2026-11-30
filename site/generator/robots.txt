@@ -13,4 +13,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://xiaomie.tools/collector/sitemap.xml
+Sitemap: https://xiaomie.tools/generator/sitemap.xml
