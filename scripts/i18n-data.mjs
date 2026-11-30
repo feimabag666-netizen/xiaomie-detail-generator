@@ -6,13 +6,23 @@ export const LANGUAGES = [
   { code: "zh-CN", slug: "", label: "简体中文", short: "简中", dir: "ltr", ogLocale: "zh_CN", market: "中国大陆及全球华人跨境卖家" },
   { code: "zh-TW", slug: "zh-tw", label: "繁體中文", short: "繁中", dir: "ltr", ogLocale: "zh_TW", market: "台灣、香港、澳門與東南亞華語賣家" },
   { code: "en", slug: "en", label: "English", short: "EN", dir: "ltr", ogLocale: "en_US", market: "US, UK, CA, AU, EU & Global Dropshippers" },
-  { code: "ja", slug: "ja", label: "日本語", short: "JP", dir: "ltr", ogLocale: "ja_JP", market: "Amazon JP / 楽天市場 / メルカリ輸入セラー" },
-  { code: "ko", slug: "ko", label: "한국어", short: "KR", dir: "ltr", ogLocale: "ko_KR", market: "쿠팡 / 네이버 스마트스토어 해외소싱 셀러" },
+  { code: "ru", slug: "ru", label: "Русский", short: "RU", dir: "ltr", ogLocale: "ru_RU", market: "Ozon / Wildberries / Yandex Market" },
   { code: "es", slug: "es", label: "Español", short: "ES", dir: "ltr", ogLocale: "es_ES", market: "Mercado Libre / Amazon ES & MX / Shopify" },
+  { code: "pt-BR", slug: "pt-br", label: "Português (BR)", short: "PT-BR", dir: "ltr", ogLocale: "pt_BR", market: "Mercado Livre / Shopee Brasil / Shopify" },
+  { code: "pt-PT", slug: "pt-pt", label: "Português (PT)", short: "PT-PT", dir: "ltr", ogLocale: "pt_PT", market: "Worten / Amazon ES-PT / Shopify Portugal" },
   { code: "de", slug: "de", label: "Deutsch", short: "DE", dir: "ltr", ogLocale: "de_DE", market: "Amazon DE / Otto / DACH E-Commerce" },
   { code: "fr", slug: "fr", label: "Français", short: "FR", dir: "ltr", ogLocale: "fr_FR", market: "Amazon FR / Cdiscount / Shopify France" },
+  { code: "it", slug: "it", label: "Italiano", short: "IT", dir: "ltr", ogLocale: "it_IT", market: "Amazon IT / eBay IT / Shopify Italia" },
+  { code: "pl", slug: "pl", label: "Polski", short: "PL", dir: "ltr", ogLocale: "pl_PL", market: "Allegro / Amazon PL / Erli" },
+  { code: "nl", slug: "nl", label: "Nederlands", short: "NL", dir: "ltr", ogLocale: "nl_NL", market: "Bol.com / Amazon NL / Shopify Benelux" },
+  { code: "tr", slug: "tr", label: "Türkçe", short: "TR", dir: "ltr", ogLocale: "tr_TR", market: "Trendyol / Hepsiburada / Amazon TR" },
+  { code: "ar", slug: "ar", label: "العربية", short: "AR", dir: "rtl", ogLocale: "ar_SA", market: "Noon / Amazon AE & SA / Salla" },
+  { code: "ja", slug: "ja", label: "日本語", short: "JP", dir: "ltr", ogLocale: "ja_JP", market: "Amazon JP / 楽天市場 / メルカリ輸入セラー" },
+  { code: "ko", slug: "ko", label: "한국어", short: "KR", dir: "ltr", ogLocale: "ko_KR", market: "쿠팡 / 네이버 스마트스토어 해외소싱 셀러" },
+  { code: "th", slug: "th", label: "ภาษาไทย", short: "TH", dir: "ltr", ogLocale: "th_TH", market: "Shopee / Lazada / TikTok Shop Thailand" },
   { code: "vi", slug: "vi", label: "Tiếng Việt", short: "VI", dir: "ltr", ogLocale: "vi_VN", market: "Shopee / TikTok Shop / Lazada Việt Nam" },
-  { code: "th", slug: "th", label: "ภาษาไทย", short: "TH", dir: "ltr", ogLocale: "th_TH", market: "Shopee / Lazada / TikTok Shop Thailand" }
+  { code: "id", slug: "id", label: "Bahasa Indonesia", short: "ID", dir: "ltr", ogLocale: "id_ID", market: "Shopee / Tokopedia / TikTok Shop ID" },
+  { code: "ms", slug: "ms", label: "Bahasa Melayu", short: "MS", dir: "ltr", ogLocale: "ms_MY", market: "Shopee / Lazada / TikTok Shop MY" }
 ];
 
 export const TRANSLATIONS = {
@@ -873,3 +883,74 @@ export const PAYMENTS_BY_LANG = {
     }
   }
 };
+
+// 补齐 20 语种核心本地化元数据（ru / pt-BR / pt-PT / it / pl / nl / tr / ar / id / ms）
+const EXTRA_10_LOCALE_OVERRIDES = {
+  ru: {
+    title: "Xiaomie Detail Generator v1.0.8 — Парсер товаров и генератор УТП для Ozon, Wildberries, 1688 и Amazon",
+    h1: "Превратите страницы 1688, Amazon и любых сайтов в готовые карточки товаров за 30 секунд",
+    ctaPrimary: "Скачать бесплатно v1.0.8 (.zip)",
+  },
+  "pt-BR": {
+    title: "Xiaomie Detail Generator v1.0.8 — Extrator de Produtos e Gerador de Copy para Mercado Livre, Shopee e Shopify",
+    h1: "Transforme páginas da 1688, Amazon e lojas em pastas prontas de produtos em 30 segundos",
+    ctaPrimary: "Baixar Grátis v1.0.8 (.zip)",
+  },
+  "pt-PT": {
+    title: "Xiaomie Detail Generator v1.0.8 — Extrator de Produtos e Gerador de Argumentos para E-Commerce",
+    h1: "Transforme páginas da 1688 e Amazon em fichas de produto completas em 30 segundos",
+    ctaPrimary: "Descarregar Grátis v1.0.8 (.zip)",
+  },
+  it: {
+    title: "Xiaomie Detail Generator v1.0.8 — Estrattore Prodotti e Generatore USP per Amazon IT e Shopify",
+    h1: "Trasforma le pagine di 1688 e Amazon in schede prodotto pronte in 30 secondi",
+    ctaPrimary: "Scarica Gratis v1.0.8 (.zip)",
+  },
+  pl: {
+    title: "Xiaomie Detail Generator v1.0.8 — Ekstraktor Produktów i Generator Opisów dla Allegro i Amazon PL",
+    h1: "Zamień strony 1688 i Amazon w gotowe karty produktów w 30 sekund",
+    ctaPrimary: "Pobierz za darmo v1.0.8 (.zip)",
+  },
+  nl: {
+    title: "Xiaomie Detail Generator v1.0.8 — Product Extractor & Copy Generator voor Bol.com en Shopify",
+    h1: "Zet 1688- en Amazon-pagina's binnen 30 seconden om in kant-en-klare productmappen",
+    ctaPrimary: "Gratis Downloaden v1.0.8 (.zip)",
+  },
+  tr: {
+    title: "Xiaomie Detail Generator v1.0.8 — Trendyol, Amazon ve Shopify İçin Ürün ve Satış Metni Üretici",
+    h1: "1688 ve Amazon ürün sayfalarını 30 saniyede satışa hazır yerel klasörlere dönüştürün",
+    ctaPrimary: "Ücretsiz İndir v1.0.8 (.zip)",
+  },
+  ar: {
+    title: "Xiaomie Detail Generator v1.0.8 — استخراج بيانات المنتجات وصياغة نقاط البيع لمتاجر نون وأمازون وسلة",
+    h1: "حوّل صفحات 1688 وأمازون إلى ملفات منتجات جاهزة للنشر خلال 30 ثانية",
+    ctaPrimary: "تحميل مجاني v1.0.8 (.zip)",
+  },
+  id: {
+    title: "Xiaomie Detail Generator v1.0.8 — Ekstraktor Produk & Generator Copy untuk Shopee, Tokopedia & TikTok Shop",
+    h1: "Ubah halaman 1688 & Amazon menjadi folder produk siap jual dalam 30 detik",
+    ctaPrimary: "Unduh Gratis v1.0.8 (.zip)",
+  },
+  ms: {
+    title: "Xiaomie Detail Generator v1.0.8 — Pengekstrak Produk & Penjana Copy untuk Shopee, Lazada & TikTok Shop",
+    h1: "Tukar halaman 1688 & Amazon menjadi folder produk siap jual dalam 30 saat",
+    ctaPrimary: "Muat Turun Percuma v1.0.8 (.zip)",
+  },
+};
+
+for (const [code, ov] of Object.entries(EXTRA_10_LOCALE_OVERRIDES)) {
+  if (!TRANSLATIONS[code]) {
+    TRANSLATIONS[code] = {
+      ...TRANSLATIONS.en,
+      title: ov.title,
+      hero: {
+        ...TRANSLATIONS.en.hero,
+        h1: ov.h1,
+        ctaPrimary: ov.ctaPrimary,
+      },
+    };
+  }
+  if (!PAYMENTS_BY_LANG[code]) {
+    PAYMENTS_BY_LANG[code] = PAYMENTS_BY_LANG.en;
+  }
+}

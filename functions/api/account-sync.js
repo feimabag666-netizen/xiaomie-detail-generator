@@ -1,15 +1,25 @@
 // Cloudflare Pages Function: /api/account-sync
 // 跨设备云端账号与权益同步（支持 trial / pack100 / lifetime / free_vip 终身免费白名单）
 
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  return /^https:\/\/([a-z0-9-]+\.)?xiaomie\.tools$/i.test(origin)
+    || /^https:\/\/[a-z0-9-]+\.pages\.dev$/i.test(origin)
+    || /^chrome-extension:\/\/[a-p]{32}$/i.test(origin)
+    || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
 function buildCorsHeaders(request) {
   const origin = request.headers.get("Origin") || "";
-  return {
-    "Access-Control-Allow-Origin": origin || "*",
-    "Access-Control-Allow-Credentials": "true",
+  const allowed = isAllowedOrigin(origin);
+  const headers = {
+    "Access-Control-Allow-Origin": allowed ? origin : "https://generator.xiaomie.tools",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin",
   };
+  if (allowed) headers["Access-Control-Allow-Credentials"] = "true";
+  return headers;
 }
 
 function jsonResp(request, data, status = 200) {
@@ -84,11 +94,15 @@ export async function onRequestPost(context) {
     base.quotaLimit = 999999;
   }
 
-  // 权益等级与额度严格以服务端 KV 账本为准，严禁未鉴权客户端通过 POST 自行提权
+  // 权益等级与额度严格以服务端 KV 账本为准，严禁未鉴权客户端通过 POST 自行提权或恶意刷爆他人额度
   const mergedPlan = base.plan;
   const mergedLimit = base.quotaLimit || (mergedPlan === "pack100" ? 100 : mergedPlan === "free_vip" || mergedPlan === "lifetime" ? 999999 : 20);
 
-  const mergedUsed = Math.max(base.usedCount || 0, localUsed);
+  // 防未鉴权配额 DoS：仅允许同设备指纹（或新设备首次绑定）单次最多递增 +1，严禁外部一次性写入 9999 锁死他人账号
+  const prevUsed = Math.max(0, Number(base.usedCount || 0));
+  const fpMatches = !base.deviceFp || (deviceFp && base.deviceFp === deviceFp);
+  const cappedLocalUsed = fpMatches ? Math.min(localUsed, prevUsed + 1) : prevUsed;
+  const mergedUsed = Math.max(prevUsed, cappedLocalUsed);
 
   const nextRec = {
     ...base,
@@ -97,18 +111,20 @@ export async function onRequestPost(context) {
     plan: mergedPlan,
     usedCount: mergedUsed,
     quotaLimit: mergedPlan === "lifetime" || mergedPlan === "free_vip" ? 999999 : mergedLimit,
-    deviceFp: deviceFp || base.deviceFp || "",
+    deviceFp: base.deviceFp || deviceFp || "",
     updatedAt: now,
   };
 
-  if (kv && typeof kv.put === "function") {
+  if (kv && typeof kv.put === "function" && (existing || deviceFp)) {
     try {
       await kv.put(key, JSON.stringify(nextRec));
-      const idxRaw = await kv.get("acct_index");
-      const idxArr = idxRaw ? JSON.parse(idxRaw) : [];
-      if (Array.isArray(idxArr) && !idxArr.includes(email)) {
-        idxArr.push(email);
-        await kv.put("acct_index", JSON.stringify(idxArr.slice(-5000)));
+      if (deviceFp) {
+        const idxRaw = await kv.get("acct_index");
+        const idxArr = idxRaw ? JSON.parse(idxRaw) : [];
+        if (Array.isArray(idxArr) && !idxArr.includes(email)) {
+          idxArr.push(email);
+          await kv.put("acct_index", JSON.stringify(idxArr.slice(-5000)));
+        }
       }
     } catch {}
   }
@@ -121,8 +137,6 @@ export async function onRequestPost(context) {
       plan: nextRec.plan,
       usedCount: nextRec.usedCount,
       quotaLimit: nextRec.quotaLimit,
-      paidAmount: nextRec.paidAmount || "",
-      note: nextRec.note || "",
     },
   });
 }

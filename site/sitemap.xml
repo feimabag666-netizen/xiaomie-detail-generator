@@ -9,13 +9,23 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
@@ -26,13 +36,23 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
@@ -43,47 +63,50 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
-    <loc>https://xiaomie.tools/generator/ja/</loc>
+    <loc>https://xiaomie.tools/generator/ru/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
-    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
-  </url>
-  <url>
-    <loc>https://xiaomie.tools/generator/ko/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
@@ -94,13 +117,77 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/pt-br/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/pt-pt/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
@@ -111,13 +198,23 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
@@ -128,30 +225,212 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
-    <loc>https://xiaomie.tools/generator/vi/</loc>
+    <loc>https://xiaomie.tools/generator/it/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/pl/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/nl/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/tr/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/ar/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/ja/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/ko/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
   <url>
@@ -162,13 +441,104 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
-    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/vi/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/id/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
+  </url>
+  <url>
+    <loc>https://xiaomie.tools/generator/ms/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://xiaomie.tools/generator/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://xiaomie.tools/generator/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xiaomie.tools/generator/en/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xiaomie.tools/generator/ru/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://xiaomie.tools/generator/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://xiaomie.tools/generator/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://xiaomie.tools/generator/pt-pt/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://xiaomie.tools/generator/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://xiaomie.tools/generator/fr/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://xiaomie.tools/generator/it/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://xiaomie.tools/generator/pl/" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://xiaomie.tools/generator/nl/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://xiaomie.tools/generator/tr/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://xiaomie.tools/generator/ar/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xiaomie.tools/generator/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xiaomie.tools/generator/ko/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xiaomie.tools/generator/th/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xiaomie.tools/generator/vi/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://xiaomie.tools/generator/id/" />
+    <xhtml:link rel="alternate" hreflang="ms" href="https://xiaomie.tools/generator/ms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xiaomie.tools/generator/en/" />
   </url>
 </urlset>

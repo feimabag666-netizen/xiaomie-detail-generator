@@ -991,16 +991,24 @@
     });
   }
 
+  const SUPPORTED_20_LANGS = new Set([
+    "zh", "zh-CN", "zh-TW", "en", "ru", "es", "pt-BR", "pt-PT",
+    "de", "fr", "it", "pl", "nl", "tr", "ar", "ja", "ko", "th", "vi", "id", "ms",
+  ]);
+
   function setLang(next, persist) {
-    next = next === "en" ? "en" : "zh";
+    const raw = String(next || "zh").trim();
+    const isZh = raw === "zh" || raw === "zh-CN";
+    next = SUPPORTED_20_LANGS.has(raw) ? raw : (raw.startsWith("en") ? "en" : "zh");
     const changed = next !== lang;
     lang = next;
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     const sel = document.getElementById("outputLang");
-    if (sel && sel.value !== lang) sel.value = lang;
+    if (sel && sel.value !== lang && [...sel.options].some(o => o.value === lang)) sel.value = lang;
     paintToggle();
     if (persist) { try { chrome.storage.local.set({ outputLang: lang }).catch(() => {}); } catch (e) {} }
-    if (lang === "en") { if (!origTitle) origTitle = document.title; applyAll(); startObserver(); }
+    if (!isZh) { if (!origTitle) origTitle = document.title; applyAll(); startObserver(); }
     else if (changed) restoreAll();
     if (typeof window.updateLangBadgesUI === "function") { try { window.updateLangBadgesUI(); } catch (e) {} }
     if (typeof window.onXmLangChange === "function") { try { window.onXmLangChange(lang); } catch (e) {} }

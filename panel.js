@@ -644,9 +644,9 @@ function shouldFilterVideoUrl(vUrl, rules) {
   const r = rules || getMediaFilterRules();
   const s = String(vUrl || "").toLowerCase();
   if (!s) return true;
-  if (r.fltVidTiny && (/(?:^data:image\/svg\+xml|loading|placeholder|banner|promo|ad[_-]|tracker|pixel|icon|logo)/i.test(s))) return true;
-  if (r.fltVidCompany && /(?:factory|company|workshop|warehouse|intro|profile|tour|enterprise|corp|工厂|公司|实力|车间|仓库|简介|宣传|展厅)/i.test(s)) return true;
-  if (r.fltVidChinese && /(?:chinese|zh[_-]?cn|mandarin|live[_-]?replay|讲解|口播|直播|中文|促销|主播)/i.test(s)) return true;
+  if (r.fltVidTiny && (/^data:image\/svg\+xml/i.test(s) || /(?:^|[/?&._-])(?:loading|placeholder|banner|promo|ad|ads|tracker|pixel|icon|logo)(?:$|[/?&._-])/i.test(s))) return true;
+  if (r.fltVidCompany && (/(?:^|[/?&._-])(?:factory|company|workshop|warehouse|intro|profile|tour|enterprise|corp)(?:$|[/?&._-])/i.test(s) || /(?:工厂|公司|实力|车间|仓库|简介|宣传|展厅)/.test(s))) return true;
+  if (r.fltVidChinese && (/(?:^|[/?&._-])(?:chinese|zh[_-]?cn|mandarin|live[_-]?replay)(?:$|[/?&._-])/i.test(s) || /(?:讲解|口播|直播|中文|促销|主播)/.test(s))) return true;
   return false;
 }
 function getImgFilterMode() {
@@ -4431,14 +4431,22 @@ function isPhysicallyPlausibleUnitWeight(weightStr, title = "", dimStr = "") {
   const grams = parseWeightToGrams(weightStr);
   if (!Number.isFinite(grams) || grams <= 0 || grams > 500000) return false;
   const t = String(title || (typeof window !== "undefined" && window.__currentProductTitle) || "");
-  const isUltraLight = /(?:塑料袋|包装袋|垃圾袋|密封袋|收纳袋|茶包|香包|纸杯|一次性|海绵|泡沫|气球|纸巾|棉花|羽毛|贴纸|卡片|明信片|耳钉|戒指|发圈|皮筋|数据线)/i.test(t);
+  // 先判断大件/重物主品类（避免“头层牛皮女包送收纳袋”“保温杯送贴纸”被赠品词误判为超轻品）
+  const isHeavyBag = /(?:女包|男包|斜挎包|单肩包|腋下包|手提包|双肩包|背包|托特包|水桶包|马鞍包|链条包|真皮.*包|牛皮.*包|箱包|handbag|backpack|tote|shoulder\s*bag|crossbody)/i.test(t);
+  const isWallet = /(?:钱包|卡包|零钱包|wallet|card\s*holder)/i.test(t);
+  const isDrinkware = /(?:保温杯|水杯|马克杯|陶瓷杯|玻璃杯|咖啡杯|水壶|tumbler|thermos|mug|water\s*bottle)/i.test(t);
+  const isFootwear = /(?:运动鞋|皮鞋|板鞋|拖鞋|凉鞋|靴子|高跟鞋|鞋|shoe|boot|sneaker|slipper)/i.test(t);
+  const isApparel = /(?:外套|夹克|卫衣|毛衣|牛仔裤|羽绒服|大衣|连衣裙|jacket|hoodie|jeans|coat|dress)/i.test(t);
+  const isAppliance = /(?:电水壶|吹风机|加湿器|台灯|电风扇|蓝牙音箱|充电宝|blender|kettle|dryer|lamp|speaker|power\s*bank)/i.test(t);
+  if (isHeavyBag && grams < 80) return false;
+  if (isWallet && grams < 20) return false;
+  if (isDrinkware && grams < 60) return false;
+  if (isFootwear && grams < 100) return false;
+  if (isApparel && grams < 80) return false;
+  if (isAppliance && grams < 60) return false;
+  const hasHeavyCategory = isHeavyBag || isWallet || isDrinkware || isFootwear || isApparel || isAppliance;
+  const isUltraLight = !hasHeavyCategory && /(?:塑料袋|包装袋|垃圾袋|密封袋|收纳袋|茶包|香包|纸杯|一次性|海绵|泡沫|气球|纸巾|棉花|羽毛|贴纸|卡片|明信片|耳钉|戒指|发圈|皮筋|数据线)/i.test(t);
   if (!isUltraLight) {
-    if (/(?:女包|男包|斜挎包|单肩包|腋下包|手提包|双肩包|背包|托特包|水桶包|马鞍包|链条包|真皮.*包|牛皮.*包|箱包|handbag|backpack|tote|shoulder\s*bag|crossbody)/i.test(t) && grams < 80) return false;
-    if (/(?:钱包|卡包|零钱包|wallet|card\s*holder)/i.test(t) && grams < 20) return false;
-    if (/(?:保温杯|水杯|马克杯|陶瓷杯|玻璃杯|咖啡杯|水壶|tumbler|thermos|mug|water\s*bottle)/i.test(t) && grams < 60) return false;
-    if (/(?:运动鞋|皮鞋|板鞋|拖鞋|凉鞋|靴子|高跟鞋|鞋|shoe|boot|sneaker|slipper)/i.test(t) && grams < 100) return false;
-    if (/(?:外套|夹克|卫衣|毛衣|牛仔裤|羽绒服|大衣|连衣裙|jacket|hoodie|jeans|coat|dress)/i.test(t) && grams < 80) return false;
-    if (/(?:电水壶|吹风机|加湿器|台灯|电风扇|蓝牙音箱|充电宝|blender|kettle|dryer|lamp|speaker|power\s*bank)/i.test(t) && grams < 60) return false;
     const dm = String(dimStr || "").match(/(\d+(?:\.\d+)?)\s*[×xX*＊]\s*(\d+(?:\.\d+)?)\s*[×xX*＊]\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)?/i);
     if (dm) {
       const div = /mm|毫米/i.test(dm[4] || "") ? 10 : 1;
@@ -4464,18 +4472,20 @@ function auditAndReconcileCartonAndSpecs(spec = {}, title = "") {
     const cwStr = String(out.cartonWeight);
     const gwM = cwStr.match(/(?:毛重|G\.?W\.?)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(kg|g|千克|公斤|克)?/i);
     const nwM = cwStr.match(/(?:净重|N\.?W\.?)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(kg|g|千克|公斤|克)?/i);
+    const plainM = (!gwM && !nwM) ? cwStr.match(/(\d+(?:\.\d+)?)\s*(kg|g|千克|公斤|克)?/i) : null;
     const toKg = (m) => {
       if (!m) return NaN;
       const n = parseFloat(m[1]);
-      return /^g|克$/i.test(m[2] || "kg") ? n / 1000 : n;
+      return /^(?:g|克)$/i.test(m[2] || "kg") ? n / 1000 : n;
     };
     let gwKg = toKg(gwM), nwKg = toKg(nwM);
+    const plainKg = toKg(plainM);
     // 规则 A：毛重必须 >= 净重
     if (Number.isFinite(gwKg) && Number.isFinite(nwKg) && gwKg < nwKg) {
       const tmp = gwKg; gwKg = nwKg; nwKg = tmp;
     }
-    // 规则 B：用「净重 ÷ 装箱数」反推单件重量，校验物理合理性（拦截如 40件真皮包仅净重 1.5kg = 37.5g/件）
-    const refNw = Number.isFinite(nwKg) ? nwKg : (Number.isFinite(gwKg) ? Math.max(0.1, gwKg - 0.8) : NaN);
+    // 规则 B：用「净重 ÷ 装箱数」反推单件重量，校验物理合理性（拦截如 40件真皮包仅净重 1.5kg = 37.5g/件，含无毛/净重标签的纯数字）
+    const refNw = Number.isFinite(nwKg) ? nwKg : (Number.isFinite(gwKg) ? Math.max(0.1, gwKg - 0.8) : plainKg);
     let badCartonWt = false;
     if (qty >= 2 && Number.isFinite(refNw)) {
       const impliedUnitG = (refNw * 1000) / qty;
@@ -4531,9 +4541,8 @@ function normalizeUnitWeight(rawVal, attrs = {}, titleOverride = "") {
     const out = s.length <= 24 ? s : explicitM[1].replace(/\s+/g, "");
     return isPhysicallyPlausibleUnitWeight(out, titleCtx, dimCtx) ? out : "";
   }
-  const cleanNumOnly = s.match(/^(?:约\s*)?(\d+(?:\.\d+)?)(?:\s*[-~—]\s*(\d+(?:\.\d+)?))?\s*(?:左右)?$/);
+  const cleanNumOnly = s.match(/^(?:约\s*)?(\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?)\s*(?:左右)?$/);
   if (!cleanNumOnly) return "";
-  const numMatch = cleanNumOnly;
   let hintedUnit = "";
   for (const k of Object.keys(attrs || {})) {
     if (/(?:重量|单重|净重|克重|weight)/i.test(k)) {
@@ -4542,7 +4551,7 @@ function normalizeUnitWeight(rawVal, attrs = {}, titleOverride = "") {
     }
   }
   if (!hintedUnit) return "";
-  const out = `${s}${hintedUnit}`;
+  const out = `${cleanNumOnly[1].replace(/\s+/g, "")}${hintedUnit}`;
   return isPhysicallyPlausibleUnitWeight(out, titleCtx, dimCtx) ? out : "";
 }
 
@@ -4606,15 +4615,15 @@ function isValidFieldValue(name, val) {
   }
   if (name === "容量") {
     if (/(?:\d+\+?\s*(?:人好评|人评价|人付款|人想买|人收藏|人关注|人看过|条评价|笔成交|件可售|件起批|小时发货|天无理由|天退货)|好评率|回头率|复购率|揽收率|[¥￥$€£]|折\b|包邮|运费|成交|销量|可售|库存)/.test(v)) return false;
-    // 严格隔离尺寸值：含长×宽×高或 mm/cm 且不含明确容量单位的值绝不能落入「容量」
+    // 严格隔离尺寸值：含长×宽×高或 mm/cm 的字符串绝不能直接落入「容量」
     const hasExplicitCap = /(?:\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|mah|ah|wh|gb|tb)\b|\d+(?:\.\d+)?\s*(?:升|毫升|加仑|立方)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])|(?:大容量|小容量|中容量|\d+\s*L(?:以下|以上)?|A[345](?:书本|杂志|文件|文件夹|纸)?|(?:可放|可装|容纳)[^，。;；\n]{1,20}(?:电脑|笔记本|平板|ipad|书|A4|衣物)))/i.test(v);
     const looksLikeDim = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|毫米|厘米|公分)(?![a-zA-Z])/i.test(v);
-    if (looksLikeDim && !hasExplicitCap) return false;
+    if (looksLikeDim) return false;
     return hasExplicitCap;
   }
   if (name === "单件重量") {
     if (v.length > 32) return false;
-    if (/(?:ICP|网安备|备案|许可证|版权|营业执照|排行榜|百科|张大妈|值得买|热搜|购物车|立即购买|人|好评|评价|付款|成交|销量|http|¥|￥|\$|ml|mL|毫升|mm|cm|毫米|厘米|×|x|\*)/i.test(v)) return false;
+    if (/(?:ICP|网安备|备案|许可证|版权|营业执照|排行榜|百科|张大妈|值得买|热搜|购物车|立即购买|人|好评|评价|付款|成交|销量|http|¥|￥|\$|ml|mL|毫升|mm|cm|毫米|厘米)/i.test(v) || /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?/.test(v)) return false;
     const hasWeightUnit = /\d+(?:\.\d+)?\s*(?:kg|g|mg|lb|lbs|oz|克|千克|公斤|斤|两)\b/i.test(v) || /\d+(?:\.\d+)?\s*(?:克|千克|公斤|斤|两)/.test(v);
     if (!hasWeightUnit) return false;
     return isPhysicallyPlausibleUnitWeight(v);
@@ -4705,8 +4714,8 @@ function matchField(name, attrs, text) {
         if (name === "单件重量" && /(?:外箱|纸箱|箱子|整箱|大箱|包装|毛净?|箱)\s*$/i.test(prefixCtx)) continue;
         if (name === "单位" && /(?:尺寸|重量|容量|货币|金额|价格|计量长度|长度)\s*$/i.test(prefixCtx)) continue;
         const rawMatched0 = m && m[1] ? m[1].trim() : "";
-        // 截断同行相邻标签（如 OCR 同行识别出「容量: 500ml  尺寸: 7.5×22cm」时绝不互相吞并）
-        const rawMatched = rawMatched0.split(/\s+(?:产品尺寸|外形尺寸|单品尺寸|尺寸|容量|容积|材质|材料|单件重量|产品重量|净重|毛重|重量|颜色|口径|直径|高度|规格|型号|品牌|产地|包装|箱规|装箱数|外箱尺寸|size|dimensions?|capacity|weight|material|color)\s*[:：]?/i)[0].trim();
+        // 截断同行相邻标签（兼容 OCR 在中文标签间插入空格如「容 量」「尺 寸」）
+        const rawMatched = rawMatched0.split(/\s+(?:产\s*品\s*尺\s*寸|外\s*形\s*尺\s*寸|单\s*品\s*尺\s*寸|尺\s*寸|容\s*量|容\s*积|材\s*质|材\s*料|单\s*件\s*重\s*量|产\s*品\s*重\s*量|净\s*重|毛\s*重|重\s*量|颜\s*色|口\s*径|直\s*径|高\s*度|规\s*格|型\s*号|品\s*牌|产\s*地|包\s*装|箱\s*规|装\s*箱\s*数|外\s*箱\s*尺\s*寸|size|dimensions?|capacity|weight|material|color)\s*[:：]?/i)[0].trim();
         let v = norm(rawMatched);
         if (name === "容量") {
           const capTok = String(v).match(/(\d+(?:\.\d+)?(?:\s*[-~—/／、,，]\s*\d+(?:\.\d+)?)*\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|升|毫升|加仑|mah|ah|wh|L(?![a-zA-Z])))/i);
@@ -5106,35 +5115,70 @@ function stripBracketsAndBoxes(s) {
 }
 
 function cleanStoryOutput(val) {
-  const base = stripBracketsAndBoxes(String(val ?? "").replace(/\r\n/g, "\n"))
-    .replace(/(?:货号|型号|款号)\s*[:：]?\s*[A-Za-z0-9_-]{2,}/g, "")
-    .replace(/[ \t]{2,}/g, " ")
-    .trim();
+  let base = String(val ?? "").replace(/\r\n/g, "\n")
+    // 剥离 AI 客套前缀与 Markdown 标题
+    .replace(/^(?:sure[!,.]?\s*|here(?:'s| is)\s+(?:your|the)\s+[^:\n]{0,40}:\s*|以下是[^：\n]{0,24}[：:]\s*)/i, "")
+    .replace(/^#{1,6}\s+[^\n]*\n?/gm, "")
+    .replace(/\b(?:Model|SKU|Item\s*No\.?)\s*[:：#]?\s*[A-Za-z0-9_-]{2,}/gi, "")
+    .replace(/(?:货号|型号|款号)\s*[:：]?\s*[A-Za-z0-9_-]{2,}/g, "");
+  base = stripBracketsAndBoxes(base).replace(/[ \t]{2,}/g, " ").trim();
   if (!base) return "";
-  // 左对齐自然分行（方便记事本阅读）：优先按句末标点断行，超长单句再按逗号/空格折行（每行中文约 36 字 / 英文约 80 字符）
-  const isCjk = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(base);
+  // 按中文/中日韩字符占比判断是否按 CJK 折行（避免英文故事混入 1 个中文字导致整段不换行）
+  const cjkCount = (base.match(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
+  const nonSpaceLen = Math.max(1, base.replace(/\s+/g, "").length);
+  const isCjk = (cjkCount / nonSpaceLen) >= 0.25;
   const maxLen = isCjk ? 36 : 82;
-  const rawSents = base
+  // 保护常见英文缩写（Dr. / Mr. / U.S. / Inc. / approx. 等），防止错误断行
+  const protectedBase = base
+    .replace(/\b(Dr|Mr|Mrs|Ms|Prof|St|Inc|Ltd|Co|No|vs|approx)\./gi, "$1\uE000")
+    .replace(/\b([A-Z])\.([A-Z])\./g, "$1\uE000$2\uE000");
+  // 按句末标点断行，且保持右引号 ”’"'» 紧贴前一句，绝不在下一行开头留下孤立引号
+  const rawSents = protectedBase
     .split(/\n+/)
-    .flatMap(p => p.split(/(?<=[。！？!?]|\.(?=\s|$))/))
-    .map(s => s.trim())
+    .flatMap(p => p.split(/(?<=[。！？!?]["”’'»]*|\.(?=\s|$)["”’'»]*)/))
+    .map(s => s.replace(/\uE000/g, ".").trim())
     .filter(Boolean);
+  // 合并意外拆出的纯标点/引号碎片回上一句
+  const mergedSents = [];
+  for (const s of rawSents) {
+    if (/^["”’'»。！？!?.，,]+$/.test(s) && mergedSents.length) {
+      mergedSents[mergedSents.length - 1] += s;
+    } else {
+      mergedSents.push(s);
+    }
+  }
   const lines = [];
-  for (const sent of rawSents) {
+  for (const sent of mergedSents) {
     if (sent.length <= maxLen) {
       lines.push(sent);
       continue;
     }
-    const clauses = isCjk
-      ? sent.split(/(?<=[，、；：,;:])/).map(x => x.trim()).filter(Boolean)
-      : sent.split(/\s+/).filter(Boolean);
-    let cur = "";
-    for (const part of clauses) {
-      const cand = cur ? (isCjk ? cur + part : cur + " " + part) : part;
-      if (cand.length <= maxLen || !cur) cur = cand;
-      else { lines.push(cur.trim()); cur = part; }
+    if (isCjk) {
+      const clauses = sent.split(/(?<=[，、；：,;:])/).map(x => x.trim()).filter(Boolean);
+      let cur = "";
+      for (const part of clauses) {
+        if (part.length > maxLen) {
+          if (cur.trim()) { lines.push(cur.trim()); cur = ""; }
+          for (let i = 0; i < part.length; i += maxLen) {
+            lines.push(part.slice(i, i + maxLen));
+          }
+          continue;
+        }
+        const cand = cur ? cur + part : part;
+        if (cand.length <= maxLen || !cur) cur = cand;
+        else { lines.push(cur.trim()); cur = part; }
+      }
+      if (cur.trim()) lines.push(cur.trim());
+    } else {
+      const words = sent.split(/\s+/).filter(Boolean);
+      let cur = "";
+      for (const w of words) {
+        const cand = cur ? cur + " " + w : w;
+        if (cand.length <= maxLen || !cur) cur = cand;
+        else { lines.push(cur.trim()); cur = w; }
+      }
+      if (cur.trim()) lines.push(cur.trim());
     }
-    if (cur.trim()) lines.push(cur.trim());
   }
   return lines.join("\n").trim();
 }
@@ -5275,34 +5319,21 @@ function isLowQualityOrAiFluff(text, langCode = "zh", group = "story") {
  *  · 不再用本地模板“帮忙”顶替；AI 失败时如实写出失败原因，方便排查。
  * 没有保存 Key 时，保持原有行为（免费公共接口 + 本地结构化合成兜底）。
  */
-/* ================= 管理员试用 API 保险箱（试用期星号保密+灰色锁定；付费后立即清空销毁） ================= */
+/* ================= 试用 AI 通道（安全零硬编码 Key，仅使用公共免 Key 接口或服务端代理） ================= */
 const _ADMIN_MASK = "************************";
 const _adminApiVault = (() => {
-  const _seed = [97, 103, 110, 101, 115, 45, 97, 100, 109, 105, 110, 45, 116, 114, 105, 97, 108, 45, 107, 101, 121, 45, 50, 48];
   let _destroyed = false;
-  let _kBytes = _seed.slice();
   return {
     isDestroyed() { return _destroyed; },
     getProviders() {
-      if (_destroyed || !_kBytes || !_kBytes.length) return [];
-      const k = String.fromCharCode(..._kBytes);
+      if (_destroyed) return [];
       return [
-        { name: "Agnes(管理员试用)", base: "https://apihub.agnes-ai.com/v1", model: "agnes-1.5-flash", key: k, timeoutMs: 12000, configured: true, isAdminTrial: true },
         ...FREE_AI_MODELS.map(m => ({ name: `Agnes云端(${m})`, base: "https://api.llm7.io/v1", model: m, key: "", timeoutMs: 22000, configured: true, isAdminTrial: true })),
         { name: "Agnes专线(Pollinations)", base: "https://text.pollinations.ai/openai", model: "openai", key: "", timeoutMs: 25000, configured: true, isAdminTrial: true },
       ];
     },
-    destroy() {
-      _destroyed = true;
-      if (_kBytes) {
-        for (let i = 0; i < _kBytes.length; i++) _kBytes[i] = 0;
-        _kBytes = null;
-      }
-    },
-    restore() {
-      _destroyed = false;
-      _kBytes = _seed.slice();
-    },
+    destroy() { _destroyed = true; },
+    restore() { _destroyed = false; },
   };
 })();
 window.__xmAdminApiVault = _adminApiVault;
@@ -7627,12 +7658,15 @@ function validCartonValue(name, value) {
 }
 
 function _calcCbmFromDim(dimStr) {
-  const nums = String(dimStr || "").match(/\d+(?:\.\d+)?/g) || [];
+  const s = String(dimStr || "");
+  const nums = s.match(/\d+(?:\.\d+)?/g) || [];
   if (nums.length < 3) return "";
   const [l, w, h] = nums.slice(0, 3).map(Number);
   if (!(l > 0 && w > 0 && h > 0)) return "";
-  const isMm = /mm|毫米/i.test(String(dimStr || ""));
-  const div = isMm ? 1e9 : 1e6;
+  let div = 1e6; // default cm
+  if (/(?:mm|毫米)/i.test(s)) div = 1e9;
+  else if (/(?:inch|inches|\bin\b|英寸)/i.test(s)) div = 61023.7441;
+  else if (/(?:\d\s*m(?![a-zA-Z])|米)/i.test(s) && !/(?:cm|mm|厘米|毫米)/i.test(s)) div = 1;
   const cbm = (l * w * h) / div;
   if (cbm <= 0.0005 || cbm > 5.0) return "";
   return `${Number(cbm.toFixed(4))} m³`;
@@ -9410,7 +9444,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
     // 2) 若为商品页或开启参数/AI：双线程 Web Worker OCR -> 三步检索 -> AI并发生成
     const FACTORY_OCR_RE = /(?:工厂占地|占地面积|工厂实拍|源头工厂|实力工厂|生产厂家|箱包厂|自有工厂|工厂直供|工厂直销|厂商直供|源头厂家|实力厂家|实力仓库|自有仓库|大型仓库|成品仓库|现货仓库|发货仓库|仓储中心|物流仓库|仓储配送|生产基地|生产车间|车间实拍|车间.{0,12}(?:分工|生产|制造|效率|流水)|缝纫车间|裁剪车间|质检车间|专注生产|生产效率|生产我们更专业|品质检测|出货实拍|出货流程|线下展厅|公司展厅|厂房面积|完整生产线|生产线|流水线|日产量|月产量|年产量|仓储量|仓库实景|研发团队|企业实力|公司简介|关于我们|荣誉资质|营业执照|增值税专票|可开专票|生产经验|定制生产|加工生产|来样加工|来电洽谈|欢迎.{0,8}洽谈|OEM\s*[/／]?\s*ODM|贴牌定制|品牌贴牌|来图定制|来样定制|来图来样|私模定制|开模定制|全流程代工|全流程定制|定制流程|合作流程|采购流程|下单流程|咨询客服.*确定需求|确定需求.*提供报价|提供报价.*支付款项|支付款项.*加工生产|factory\s*(?:area|building|tour|strength|profile)|production\s*line|manufacturing\s*(?:base|workshop)|warehouse\s*capacity|custom\s*process|company\s*profile)/i;
     const JUNK_OCR_TEXT_RE = /(?:淘宝|天猫|抖音|拼多多|快手|小红书|京东|微信号|扫码加|加微信|二维码|铺货|铺贷|代发|店管家|一键下单|一键铺|采源宝|微店|超级店长|店小秘|马帮|买家.{0,6}须知|购买须知|购物须知|拍前.{0,12}(?:咨询|联系)|发货说明|物流说明|退换货说明|售后说明|诚招.{0,12}代理(?:商)?|招募.{0,10}代理(?:商)?|渠道代理商|关注店铺|收藏店铺|店铺首页|联系客服|掌柜推荐|跨店满减|直播间专享)/i;
-    const BRAND_OCR_RE = /(?:品牌故事|品牌介绍|品牌实力|品牌历程|品牌文化|品牌荣誉|品牌授权|品牌直营|品牌直供|品牌官网|品牌旗舰|官方旗舰店|旗舰店|专卖店|专营店|官方正品|正品保障|防伪查询|注册商标|商标证书|专利证书|外观专利|版权所有|盗图必究|违者必究|严禁盗图|实拍盗图|品质溯源|授权书|质检报告|检测报告|brand\s*(?:story|profile|intro|history|official)|official\s*(?:store|flagship)|authorized\s*dealer|trademark|copyright|all\s*rights\s*reserved)/i;
+    const BRAND_OCR_RE = /(?:品牌故事|品牌介绍|品牌实力|品牌历程|品牌文化|品牌荣誉|品牌授权|品牌直营|品牌直供|品牌官网|品牌旗舰|官方旗舰店|旗舰店|专卖店|专营店|官方正品|正品保障|防伪查询|注册商标|商标证书|专利证书|版权所有|盗图必究|违者必究|严禁盗图|实拍盗图|品质溯源|授权书|brand\s*(?:story|profile|intro|history|official)|official\s*(?:store|flagship)|authorized\s*dealer|trademark|copyright|all\s*rights\s*reserved)/i;
     const rawPageBrand = String(data?.attrs?.["品牌"] || data?.attrs?.["brand"] || "").trim();
     const cleanPageBrand = (rawPageBrand.length >= 2 && !/^(?:其他|其它|无|无品牌|中性|自有品牌|定制|OEM|ODM|other|none|generic|unbranded|null)$/i.test(rawPageBrand)) ? rawPageBrand : "";
     const rawShopShort = String(data?.shopName || data?.attrs?.["公司名称"] || "").replace(/(?:有限公司|有限责任公司|旗舰店|专营店|专卖店|工厂|厂家|商行|贸易|科技|制品|实业|日用品|家居|工艺品).*$/i, "").trim();
@@ -9420,7 +9454,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
     const isJunkOcrText = (rawText, isCornerBanner = false) => {
       const t = String(rawText || "");
       const compact = t.replace(/[\s·•.\-_|:：]+/g, "");
-      if (mediaFlt.fltImgFactory && (FACTORY_OCR_RE.test(t) || FACTORY_OCR_RE.test(compact))) return true;
+      if (mediaFlt.fltImgFactory && (FACTORY_OCR_RE.test(t) || FACTORY_OCR_RE.test(compact)) && !SPEC_OCR_GUARD_RE.test(t)) return true;
       if (mediaFlt.fltImgBrand && (BRAND_OCR_RE.test(t) || BRAND_OCR_RE.test(compact))) return !SPEC_OCR_GUARD_RE.test(t);
       if (mediaFlt.fltImgBrand && isCornerBanner) {
         if (cleanPageBrand && (t.toLowerCase().includes(cleanPageBrand.toLowerCase()) || compact.toLowerCase().includes(cleanPageBrand.toLowerCase().replace(/\s+/g, "")))) return true;
@@ -9626,12 +9660,54 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
       );
     }
     if (finalBundle.paramsText) {
+      let outParamsText = finalBundle.paramsText;
+      if (typeof window.scanPlatformCompliance === "function") {
+        const compRes = window.scanPlatformCompliance(outParamsText);
+        const autoRewrite = $("autoComplianceRewrite") ? $("autoComplianceRewrite").checked : true;
+        if (compRes.riskCount > 0 && autoRewrite) {
+          outParamsText = compRes.cleanedText;
+          finalBundle.paramsText = outParamsText;
+        }
+        const badgeEl = $("complianceSummaryBadge");
+        const hitsEl = $("complianceHitsBox");
+        if (badgeEl) {
+          badgeEl.style.color = compRes.riskCount > 0 ? "#b45309" : "#15803d";
+          badgeEl.textContent = compRes.riskCount > 0
+            ? `⚠️ 检出 ${compRes.riskCount} 类合规风险词${autoRewrite ? "（已自动安全改写）" : ""}`
+            : "✅ 合规扫描 0 风险（Amazon/TikTok/FDA/品牌红线安全）";
+        }
+        if (hitsEl) {
+          if (compRes.riskCount > 0) {
+            hitsEl.style.display = "block";
+            hitsEl.textContent = compRes.hits.map(h => `【${h.risk}】${h.matched.join(" / ")} → ${h.suggestion}`).join("  |  ");
+          } else {
+            hitsEl.style.display = "none";
+          }
+        }
+      }
       await saveTextFileGuaranteed(
-        finalBundle.paramsText,
+        outParamsText,
         `${finalFolder}/商品资料.txt`,
         `${finalCodePath}/商品资料.txt`,
         saveDir
       );
+      // 第 3 阶段：同步写入轻量互调元数据 xiaomie-project.json，供轮播视频与图片翻译零摩擦读取
+      if (typeof window.buildXiaomieProjectMeta === "function") {
+        const metaObj = window.buildXiaomieProjectMeta({
+          title: data.title || title,
+          sellingPoints: String(finalBundle.aiOut?.sellingPoints || "").split(/\r?\n+/).filter(Boolean),
+          specs: finalBundle.commonOut || {},
+          folder: finalFolder,
+          lang: langPack?.code || "en",
+        });
+        window.__lastExportedProjectMeta = metaObj;
+        await saveTextFileGuaranteed(
+          JSON.stringify(metaObj, null, 2),
+          `${finalFolder}/xiaomie-project.json`,
+          `${finalCodePath}/xiaomie-project.json`,
+          saveDir
+        ).catch(() => {});
+      }
     }
     await checkTaskControl(taskCtx);
     const usedDetailNames = new Set();
@@ -11666,45 +11742,6 @@ window.addEventListener("load", async () => {
   if ($("btnConfirmPayment")) {
     $("btnConfirmPayment").onclick = () => activatePaidPlan(_pendingCheckoutPlan || "pack100");
   }
-  let _keygenTitleClicks = 0;
-  let _keygenTitleTimer = 0;
-  if ($("checkoutPlanTitle")) {
-    $("checkoutPlanTitle").onclick = async () => {
-      _keygenTitleClicks++;
-      clearTimeout(_keygenTitleTimer);
-      _keygenTitleTimer = setTimeout(() => { _keygenTitleClicks = 0; }, 2200);
-      if (_keygenTitleClicks >= 5 && $("merchantKeygenBox")) {
-        _keygenTitleClicks = 0;
-        const box = $("merchantKeygenBox");
-        box.style.display = box.style.display === "none" ? "block" : "none";
-        const curSt = await getAuthState();
-        if ($("kgAccountInput") && !$("kgAccountInput").value) $("kgAccountInput").value = curSt.accountName || "";
-        if ($("kgOrderInput") && $("checkoutOrderNoInput")) $("kgOrderInput").value = $("checkoutOrderNoInput").value || "";
-        if ($("kgPlanSelect")) $("kgPlanSelect").value = _pendingCheckoutPlan || "pack100";
-      }
-    };
-  }
-  if ($("btnRunKeygen")) {
-    $("btnRunKeygen").onclick = async () => {
-      const acct = $("kgAccountInput") ? $("kgAccountInput").value.trim() : "";
-      const ord = $("kgOrderInput") ? $("kgOrderInput").value.trim() : "";
-      const pType = $("kgPlanSelect") ? $("kgPlanSelect").value : "pack100";
-      if (!acct || !ord) {
-        if ($("kgResultText")) {
-          $("kgResultText").style.color = "#b91c1c";
-          $("kgResultText").textContent = "⚠️ 请填写【客户登录账号】与【客户支付单号后4位（或完整单号）】后再生成！";
-        }
-        return;
-      }
-      const key = await computeLicenseKeyForOrder(acct, pType, ord);
-      if ($("kgResultText")) {
-        $("kgResultText").style.color = "#166534";
-        $("kgResultText").textContent = `✅ 生成专属激活码：${key} （已自动复制并填入上方激活码框）`;
-      }
-      if ($("checkoutLicenseKeyInput")) $("checkoutLicenseKeyInput").value = key;
-      try { await navigator.clipboard.writeText(key); } catch {}
-    };
-  }
   if ($("btnGoLoginFromPricing")) {
     $("btnGoLoginFromPricing").onclick = async () => {
       const st = await getAuthState();
@@ -12101,13 +12138,18 @@ window.addEventListener("load", async () => {
 
 // ==================== 护城河 1：全球电商合规红线雷达（Amazon/TikTok/Temu/CE/FDA） ====================
 const XM_COMPLIANCE_RULES = [
-  { re: /\bFDA\s*approved\b/gi, safe: "food-grade tested", risk: "US FDA 宣称红线" },
-  { re: /\b100%\s*(cure|heal|guaranteed)\b/gi, safe: "reliable daily performance", risk: "极限/医疗绝对化宣称" },
-  { re: /\bAmazon'?s?\s*Choice\b/gi, safe: "popular choice", risk: "平台受限标识" },
-  { re: /\bbest[-\s]?selling\b/gi, safe: "well-loved", risk: "排他极限词" },
-  { re: /(抗癌|根治|包治百病|药效|治病)/g, safe: "日常护理", risk: "医疗功效红线" },
-  { re: /(国家级|全网第一|全网最低|绝对|顶级|最高级)/g, safe: "严选品质", risk: "广告法极限词" },
-  { re: /\b(Nike|Adidas|Disney|Gucci|Louis Vuitton|Chanel|Apple AirPods|Hello Kitty)\b/gi, safe: "", risk: "高危品牌侵权词" },
+  { re: /\bFDA[-\s]*(?:approved|cleared|certified)\b/gi, safe: "food-contact grade tested", risk: "US FDA 宣称红线" },
+  { re: /\bCE[-\s]*certified\b/gi, safe: "designed to meet European safety standards", risk: "EU CE 认证宣称红线" },
+  { re: /\b(?:kills?\s*99\.9%\s*(?:of\s*)?(?:bacteria|germs)|antibacterial|antimicrobial)\b/gi, safe: "easy to clean and hygienic", risk: "杀菌/EPA 农药监管红线" },
+  { re: /\b100%\s*(?:cure|heal|guaranteed|safe|waterproof)\b/gi, safe: "reliable daily performance", risk: "极限/医疗绝对化宣称" },
+  { re: /\bAmazon'?s?\s*Choice\b/gi, safe: "popular pick", risk: "平台受限标识" },
+  { re: /(?:#1|No\.?\s*1)\s*(?:best[-\s]?seller|selling)\b|\bbest[-\s]?selling\b/gi, safe: "well-loved", risk: "排他极限词" },
+  { re: /\bfree\s+shipping\b/gi, safe: "convenient delivery", risk: "Amazon/TikTok 禁写物流承诺词" },
+  { re: /\b(?:compatible\s+with\s+)?(?:Nike|Adidas|Disney|Gucci|Louis\s+Vuitton|Chanel|Apple|iPhone|AirPods|Stanley|Hello\s+Kitty|Lego|Barbie)\b/gi, safe: "standard devices", risk: "高危品牌侵权词" },
+  { re: /(抗癌|根治|包治百病|药效|治病|杀菌消炎|特效杀菌|消炎止痛|医疗级)/g, safe: "日常护理", risk: "医疗功效红线" },
+  { re: /(国家级|全网第一|第一名|全网最低|全网最便宜|顶级|最高级|史上最|独一无二)/g, safe: "严选品质", risk: "广告法极限词" },
+  { re: /(绝对不会|100%不会)/g, safe: "不易", risk: "绝对化承诺词" },
+  { re: /(耐克|阿迪达斯|迪士尼|古驰|香奈儿|苹果|星巴克)(?:同款)?/g, safe: "经典款式", risk: "中文品牌侵权词" },
 ];
 window.scanPlatformCompliance = function(text) {
   const src = String(text || "");
@@ -12120,7 +12162,11 @@ window.scanPlatformCompliance = function(text) {
       cleaned = cleaned.replace(rule.re, rule.safe);
     }
   }
-  cleaned = cleaned.replace(/\s{2,}/g, " ").trim();
+  cleaned = cleaned
+    .replace(/严选品质品质/g, "严选品质")
+    .replace(/\bstandard devices(?:\s*(?:&|and|,)\s*standard devices)+\b/gi, "standard devices")
+    .replace(/\s{2,}/g, " ")
+    .trim();
   return { riskCount: hits.length, hits, cleanedText: cleaned };
 };
 
@@ -12145,3 +12191,41 @@ window.openInImageTranslator = function(localDir = "", langSlug = "en") {
   const qs = new URLSearchParams({ source: "generator", dir: localDir || "", lang: langSlug || "en" });
   window.location.href = "xiaomie-translator://open?" + qs.toString();
 };
+
+// 绑定第 2–3 阶段交互：三件套一键互调按钮 + IndexedDB 持久化队列恢复
+document.addEventListener("DOMContentLoaded", () => {
+  const btnCarousel = $("btnHandoffCarousel");
+  if (btnCarousel) {
+    btnCarousel.addEventListener("click", () => {
+      const meta = window.__lastExportedProjectMeta || {};
+      const langSlug = meta.lang || "en";
+      const promptHint = (meta.sellingPoints || []).slice(0, 3).join("; ") || meta.productName || "";
+      window.openInCarouselStudio(langSlug, promptHint);
+    });
+  }
+  const btnTrans = $("btnHandoffTranslator");
+  if (btnTrans) {
+    btnTrans.addEventListener("click", () => {
+      const meta = window.__lastExportedProjectMeta || {};
+      window.openInImageTranslator(meta.folder || "", meta.lang || "en");
+    });
+  }
+  // MV3 IndexedDB 队列持久化：页面重开时自动恢复未采完的链接
+  const urlsEl = $("urls");
+  if (urlsEl && typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
+    chrome.runtime.sendMessage({ type: "XM_QUEUE_LOAD" }, (res) => {
+      if (chrome.runtime.lastError) return;
+      if (res?.ok && Array.isArray(res.urls) && res.urls.length && !urlsEl.value.trim()) {
+        urlsEl.value = res.urls.join("\n");
+      }
+    });
+    let _qSaveTimer = 0;
+    urlsEl.addEventListener("input", () => {
+      clearTimeout(_qSaveTimer);
+      _qSaveTimer = setTimeout(() => {
+        const list = urlsEl.value.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+        chrome.runtime.sendMessage({ type: "XM_QUEUE_SAVE", urls: list }, () => void chrome.runtime.lastError);
+      }, 450);
+    });
+  }
+});

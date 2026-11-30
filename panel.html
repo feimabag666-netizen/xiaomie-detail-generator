@@ -847,35 +847,6 @@
           </div>
         </div>
         <div id="checkoutVerifyMsg" style="display:none;font-size:12px;font-weight:700;padding:6px 10px;border-radius:7px;margin-bottom:8px;line-height:1.45"></div>
-        <!-- 商家专属算码与批量发卡库存生成器（隐藏面板：连点收银台标题 5 次或在激活码框输入 #ADMIN888 呼出） -->
-        <div id="merchantKeygenBox" style="display:none;padding:12px 14px;margin-bottom:8px;border-radius:8px;background:#fefce8;border:1px dashed #eab308;font-size:12px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <div style="font-weight:800;color:#854d0e">🔑 商家专属：自动发卡库存与一客一码防伪生成器</div>
-            <span style="font-size:11px;color:#a16207">（仅店主可见 · 绝密）</span>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-            <button type="button" id="btnGenBatchPack100" style="padding:6px 12px;font-size:11.5px;font-weight:700;background:#4338ca;color:#fff;border:none;border-radius:6px;cursor:pointer">⭐ 批量生成 20 个 VIP 用户卡密 (¥500 / $69)</button>
-            <button type="button" id="btnGenBatchLifetime" style="padding:6px 12px;font-size:11.5px;font-weight:700;background:#7e22ce;color:#fff;border:none;border-radius:6px;cursor:pointer">👑 批量生成 20 个 SVIP 至尊卡密 (¥999 / $139)</button>
-          </div>
-          <textarea id="batchKeysOutput" rows="4" placeholder="点击上方按钮批量生成的卡密将展示在此处，可一键复制并导入爱发电/面包多/Lemon Squeezy等自动发卡平台作为无人值守库存…" style="width:100%;padding:6px 8px;font-size:11px;font-family:monospace;border:1px solid #fde047;border-radius:6px;margin-bottom:6px;resize:vertical"></textarea>
-          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
-            <button type="button" id="btnCopyBatchKeys" style="padding:5px 12px;font-size:11.5px;font-weight:700;background:#854d0e;color:#fff;border:none;border-radius:6px;cursor:pointer">📋 一键复制全部卡密库存</button>
-            <span id="batchCopyStatus" style="font-size:11.5px;color:#166534;font-weight:700"></span>
-          </div>
-          <div style="border-top:1px dashed #fde047;padding-top:8px">
-            <div style="font-weight:700;color:#854d0e;margin-bottom:5px">单独为指定客户生成一客一码：</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-              <input type="text" id="kgAccountInput" placeholder="客户登录账号（手机号或邮箱）" style="flex:1;min-width:140px;padding:5px 8px;font-size:11.5px" />
-              <input type="text" id="kgOrderInput" placeholder="客户支付单号后4位" style="flex:1;min-width:120px;padding:5px 8px;font-size:11.5px" />
-              <select id="kgPlanSelect" style="padding:5px 8px;font-size:11.5px">
-                <option value="pack100">⭐ ¥500 / $69 VIP 用户（百品包）</option>
-                <option value="lifetime">👑 ¥999 / $139 SVIP 终身至尊用户</option>
-              </select>
-              <button type="button" id="btnRunKeygen" style="padding:5px 10px;font-size:11.5px;font-weight:700;background:#ca8a04;color:#fff;border:none;border-radius:6px;cursor:pointer">生成单码</button>
-            </div>
-            <div id="kgResultText" style="font-family:monospace;font-weight:800;color:#166534;font-size:12px"></div>
-          </div>
-        </div>
         <button type="button" id="btnConfirmPayment" style="width:100%;padding:9px 14px;font-size:13px;font-weight:700;background:#1677ff;color:#fff;border:none;border-radius:8px;cursor:pointer">✅ 立即自动核验激活码，开通授权</button>
       </div>
     </div>
@@ -1374,6 +1345,22 @@
     <button type="button" id="aiTest">测试 AI 连接与联网搜索</button>
     <button type="button" id="ocrCheck">检查 OCR 是否已安装</button>
     <div id="aiTestOut" role="status" style="flex-basis:100%;font-size:12.5px;color:var(--ink-soft);white-space:pre-wrap"></div>
+  </div>
+</fieldset>
+
+<fieldset id="ecosystemFieldset" style="border-color:#d8c9ef;background:linear-gradient(120deg,#fff 0%,#f8f5ff 100%)">
+  <legend>🛡️ 全球合规雷达 & 三件套无缝联动（第 1–3 阶段）</legend>
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+    <label style="margin:0;font-weight:700;font-size:12.5px;color:#4a3563">
+      <input type="checkbox" id="autoComplianceRewrite" checked> 导出前自动扫描 Amazon / TikTok / Temu / FDA / 品牌红线词并安全改写
+    </label>
+    <span id="complianceSummaryBadge" style="font-size:12px;font-weight:700;color:#15803d">🛡️ 合规雷达已就绪</span>
+  </div>
+  <div id="complianceHitsBox" style="display:none;padding:8px 10px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;font-size:12px;color:#9a3412;margin-bottom:8px;line-height:1.5"></div>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <button type="button" id="btnHandoffCarousel" style="background:#5b21b6;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer">🎬 一键用本品生成 20 国带货轮播短片</button>
+    <button type="button" id="btnHandoffTranslator" style="background:#0f766e;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer">🖼️ 一键唤起小咩图片翻译（本地零上传）</button>
+    <span id="crossAppDiscountHint" style="font-size:11.5px;color:#6b21a8;font-weight:600">💎 已购任一软件，加购其余两款自动享 8 折（服务端核验）</span>
   </div>
 </fieldset>
 
