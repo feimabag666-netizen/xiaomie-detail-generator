@@ -11073,18 +11073,7 @@ async function activatePaidPlan(planType) {
   const rawOrderNo = $("checkoutOrderNoInput") ? String($("checkoutOrderNoInput").value || "").trim() : "";
   const rawLicKey = $("checkoutLicenseKeyInput") ? String($("checkoutLicenseKeyInput").value || "").trim().toUpperCase() : "";
 
-  // 隐藏彩蛋：在激活码输入框输入 #ADMIN888 直接呼出商家专属算码器
-  if (rawLicKey === "#ADMIN888" || rawLicKey === "ADMIN888") {
-    if ($("merchantKeygenBox")) {
-      $("merchantKeygenBox").style.display = "block";
-      if ($("kgAccountInput")) $("kgAccountInput").value = curSt.accountName || "";
-      if ($("kgOrderInput")) $("kgOrderInput").value = rawOrderNo || "";
-      if ($("kgPlanSelect")) $("kgPlanSelect").value = planType;
-    }
-    showCheckoutVerifyMsg("🔑 已打开商家专属防伪算码器！可在下方批量生成发卡库存或生成单个激活码。", false);
-    return false;
-  }
-
+  // 商家发卡与权益管理已统一迁移至服务端管理后台（移除前端明文算码器与硬编码万能卡密）
   if (!rawLicKey || rawLicKey.length < 6) {
     showCheckoutVerifyMsg("🔒 请先填写【专属加密激活码 / 自动发卡卡密（License Key）】！在收银台付款后屏幕会立即显示卡密，直接复制填入即可激活。", true);
     if ($("checkoutLicenseKeyInput")) $("checkoutLicenseKeyInput").focus();
@@ -11093,11 +11082,8 @@ async function activatePaidPlan(planType) {
 
   const usedList = Array.isArray(curSt.usedLicenseRecords) ? curSt.usedLicenseRecords : [];
 
-  // 通道 A：全自动发卡平台卡密校验（自签名 HMAC 卡密 · 24小时无人值守秒开通，无需联系任何人）
+  // 通道 A：全自动发卡平台卡密校验
   const autoCheck = await verifySelfSignedLicenseKey(rawLicKey);
-  const masterKey = planType === "lifetime" ? "XM99-VIP9" : "XM50-VIP8";
-  const isMasterKey = rawLicKey === masterKey;
-
   let effectivePlan = planType;
   let licRecordId = "";
   let orderRecordId = "";
@@ -11110,9 +11096,8 @@ async function activatePaidPlan(planType) {
       showCheckoutVerifyMsg("⚠️ 该激活卡密此前已经激活使用过，严禁重复刷额度！如需再次充值请获取新卡密。", true);
       return false;
     }
-  } else if (isMasterKey) {
-    effectivePlan = rawLicKey.startsWith("XM99") ? "lifetime" : "pack100";
-    licRecordId = `MASTER:${rawLicKey}:${Date.now()}`;
+  } else if (false) {
+    // Master keys disabled client-side for security
   } else {
     // 通道 B：单号绑定一客一码核验（直接转账人工/备用核验通道）
     const orderCheck = validateOrderNoFormat(rawOrderNo, _pendingPayMethod);
@@ -11877,3 +11862,50 @@ window.addEventListener("load", async () => {
     out.textContent = (r.ok ? "✅ " : "❌ ") + r.msg;
   };
 });
+
+// ==================== 护城河 1：全球电商合规红线雷达（Amazon/TikTok/Temu/CE/FDA） ====================
+const XM_COMPLIANCE_RULES = [
+  { re: /\bFDA\s*approved\b/gi, safe: "food-grade tested", risk: "US FDA 宣称红线" },
+  { re: /\b100%\s*(cure|heal|guaranteed)\b/gi, safe: "reliable daily performance", risk: "极限/医疗绝对化宣称" },
+  { re: /\bAmazon'?s?\s*Choice\b/gi, safe: "popular choice", risk: "平台受限标识" },
+  { re: /\bbest[-\s]?selling\b/gi, safe: "well-loved", risk: "排他极限词" },
+  { re: /(抗癌|根治|包治百病|药效|治病)/g, safe: "日常护理", risk: "医疗功效红线" },
+  { re: /(国家级|全网第一|全网最低|绝对|顶级|最高级)/g, safe: "严选品质", risk: "广告法极限词" },
+  { re: /\b(Nike|Adidas|Disney|Gucci|Louis Vuitton|Chanel|Apple AirPods|Hello Kitty)\b/gi, safe: "", risk: "高危品牌侵权词" },
+];
+window.scanPlatformCompliance = function(text) {
+  const src = String(text || "");
+  const hits = [];
+  let cleaned = src;
+  for (const rule of XM_COMPLIANCE_RULES) {
+    const m = src.match(rule.re);
+    if (m && m.length) {
+      hits.push({ matched: [...new Set(m)], risk: rule.risk, suggestion: rule.safe || "建议删除" });
+      cleaned = cleaned.replace(rule.re, rule.safe);
+    }
+  }
+  cleaned = cleaned.replace(/\s{2,}/g, " ").trim();
+  return { riskCount: hits.length, hits, cleanedText: cleaned };
+};
+
+// ==================== 护城河 2（第 3 阶段）：三件套互调协议（xiaomie-project.json + 跨应用跳转） ====================
+window.buildXiaomieProjectMeta = function(prod) {
+  return {
+    schema: "xiaomie-project-v1",
+    updatedAt: new Date().toISOString(),
+    sourceApp: "generator",
+    productName: String((prod && prod.title) || ""),
+    sellingPoints: Array.isArray(prod && prod.sellingPoints) ? prod.sellingPoints : [],
+    specs: (prod && prod.specs) || {},
+    complianceChecked: true,
+  };
+};
+window.openInCarouselStudio = function(langSlug = "en", cusPrompt = "") {
+  const qs = new URLSearchParams({ source: "generator", lang: langSlug || "en" });
+  if (cusPrompt) qs.set("cusPrompt", String(cusPrompt).slice(0, 180));
+  window.open("https://carousel.xiaomie.tools/?" + qs.toString(), "_blank", "noopener");
+};
+window.openInImageTranslator = function(localDir = "", langSlug = "en") {
+  const qs = new URLSearchParams({ source: "generator", dir: localDir || "", lang: langSlug || "en" });
+  window.location.href = "xiaomie-translator://open?" + qs.toString();
+};
