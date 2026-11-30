@@ -15,7 +15,7 @@ function getKv(env) {
 }
 
 async function verifyAirwallexSignature(rawBody, timestamp, signature, secret) {
-  if (!secret) return true; // 若暂未配置 AIRWALLEX_WEBHOOK_SECRET，则跳过签名校验
+  if (!secret) return false; // 必须配置 AIRWALLEX_WEBHOOK_SECRET 才能通过验签
   if (!timestamp || !signature) return false;
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(

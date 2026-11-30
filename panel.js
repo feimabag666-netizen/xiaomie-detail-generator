@@ -515,10 +515,10 @@ function _hasForeignScript(s, lang) {
 async function _machineTranslate(text, lang) {
   const key = lang + "|" + text;
   if (_mtCache.has(key)) return _mtCache.get(key);
-  const res = String(await window.XM_I18N.mt(text, lang === "en" ? "en" : "zh") || "").trim();
+  const res = String(await window.XM_I18N.mt(text, lang || "en") || "").trim();
   if (!res) throw new Error("empty translation");
   // 只缓存有效翻译结果（中文允许保留品牌名等专有拉丁词，只要已译出中文即缓存，避免重复请求触发限流）
-  const okCache = lang === "en" ? !_hasForeignScript(res, "en") : (!_hasForeignScript(res, "zh") || _CJK_RE.test(res));
+  const okCache = lang === "zh" ? (!_hasForeignScript(res, "zh") || _CJK_RE.test(res)) : !_hasForeignScript(res, lang);
   if (okCache) { _mtCache.set(key, res); _saveMtCache(); }
   return res;
 }
@@ -538,11 +538,11 @@ async function prefetchTranslate(list, lang) {
   }
   if (!todo.length) return;
   try {
-    const outs = await window.XM_I18N.mtLines(todo, lang === "en" ? "en" : "zh");
+    const outs = await window.XM_I18N.mtLines(todo, lang || "en");
     let added = false;
     todo.forEach((s, i) => {
       const out = outs[i];
-      const okCache = out && (lang === "en" ? !_hasForeignScript(out, "en") : (!_hasForeignScript(out, "zh") || _CJK_RE.test(out)));
+      const okCache = out && (lang === "zh" ? (!_hasForeignScript(out, "zh") || _CJK_RE.test(out)) : !_hasForeignScript(out, lang));
       if (okCache) { _mtCache.set(lang + "|" + s, out); added = true; }
     });
     if (added) _saveMtCache();

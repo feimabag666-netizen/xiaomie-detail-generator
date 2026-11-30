@@ -84,22 +84,9 @@ export async function onRequestPost(context) {
     base.quotaLimit = 999999;
   }
 
-  // 若管理员在后台明确指定了该账号为 free_vip / lifetime / pack100，以服务端更高权益为准
-  const serverRank = PLAN_RANK[base.plan] || 1;
-  const localRank = PLAN_RANK[localPlan] || 1;
-  let mergedPlan = base.plan;
-  let mergedLimit = base.quotaLimit || 20;
-
-  if (base.adminLocked) {
-    mergedPlan = base.plan;
-    mergedLimit = base.quotaLimit || (mergedPlan === "pack100" ? 100 : 20);
-  } else if (localRank > serverRank) {
-    mergedPlan = localPlan;
-    mergedLimit = Math.max(base.quotaLimit || 20, localLimit);
-  } else if (serverRank >= localRank) {
-    mergedPlan = base.plan;
-    mergedLimit = Math.max(base.quotaLimit || 20, mergedPlan === "pack100" ? 100 : 20);
-  }
+  // 权益等级与额度严格以服务端 KV 账本为准，严禁未鉴权客户端通过 POST 自行提权
+  const mergedPlan = base.plan;
+  const mergedLimit = base.quotaLimit || (mergedPlan === "pack100" ? 100 : mergedPlan === "free_vip" || mergedPlan === "lifetime" ? 999999 : 20);
 
   const mergedUsed = Math.max(base.usedCount || 0, localUsed);
 

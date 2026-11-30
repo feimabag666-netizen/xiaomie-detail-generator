@@ -43,7 +43,7 @@ export async function onRequestPost(context) {
     }
 
     const [payload, sig] = token.split(".");
-    const otpSecret = context.env.OTP_SECRET || context.env.PURELYMAIL_PASSWORD || "xiaomie-default-otp-secret-2026";
+    const otpSecret = context.env.OTP_SECRET || context.env.PURELYMAIL_NOREPLY_PASSWORD || context.env.PURELYMAIL_PASSWORD || "xiaomie-default-otp-secret-2026";
     const expectedSig = await hmacSign(otpSecret, payload);
     if (sig !== expectedSig) {
       return json({ ok: false, error: "Invalid verification token signature" }, 401);
