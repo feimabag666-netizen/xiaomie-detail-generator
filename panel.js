@@ -628,6 +628,27 @@ window.addEventListener("load", () => {
     } finally { btn.disabled = false; }
   });
 });
+const MEDIA_FILTER_IDS = [
+  "fltImgFactory", "fltImgBrand", "fltImgPlatform", "fltImgNoise", "fltImgBanner", "fltImgWatermark",
+  "fltVidCompany", "fltVidChinese", "fltVidTiny",
+];
+function getMediaFilterRules() {
+  const rules = {};
+  for (const id of MEDIA_FILTER_IDS) {
+    const el = $(id);
+    rules[id] = el ? Boolean(el.checked) : true;
+  }
+  return rules;
+}
+function shouldFilterVideoUrl(vUrl, rules) {
+  const r = rules || getMediaFilterRules();
+  const s = String(vUrl || "").toLowerCase();
+  if (!s) return true;
+  if (r.fltVidTiny && (/(?:^data:image\/svg\+xml|loading|placeholder|banner|promo|ad[_-]|tracker|pixel|icon|logo)/i.test(s))) return true;
+  if (r.fltVidCompany && /(?:factory|company|workshop|warehouse|intro|profile|tour|enterprise|corp|工厂|公司|实力|车间|仓库|简介|宣传|展厅)/i.test(s)) return true;
+  if (r.fltVidChinese && /(?:chinese|zh[_-]?cn|mandarin|live[_-]?replay|讲解|口播|直播|中文|促销|主播)/i.test(s)) return true;
+  return false;
+}
 function getImgFilterMode() {
   return document.querySelector('input[name="imgFilterMode"]:checked')?.value || "ai";
 }
@@ -774,7 +795,7 @@ function syncMediaNameModelFromTop(force = false) {
 }
 
 async function loadSettings() {
-  const s = await chrome.storage.local.get(SET_IDS.concat(["nextNo", "imgFilterMode", "userSetStartNo", "skipDoneDefaultV2", "skipDoneDefaultV3", "skipDoneUserSet"]));
+  const s = await chrome.storage.local.get(SET_IDS.concat(["nextNo", "imgFilterMode", "mediaFilterRules", "userSetStartNo", "skipDoneDefaultV2", "skipDoneDefaultV3", "skipDoneUserSet"]));
   for (const id of SET_IDS) {
     if (id === "startNo" && !s.userSetStartNo) continue;
     if (id === "skipDone") {
@@ -811,6 +832,12 @@ async function loadSettings() {
   if (s.imgFilterMode) {
     const r = document.querySelector(`input[name="imgFilterMode"][value="${s.imgFilterMode}"]`);
     if (r) r.checked = true;
+  }
+  if (s.mediaFilterRules && typeof s.mediaFilterRules === "object") {
+    for (const id of MEDIA_FILTER_IDS) {
+      const el = $(id);
+      if (el && typeof s.mediaFilterRules[id] === "boolean") el.checked = s.mediaFilterRules[id];
+    }
   }
   if (s.userSetStartNo && s.nextNo !== undefined && String(s.nextNo).trim()) {
     $("startNo").value = String(s.nextNo).trim();
@@ -880,6 +907,18 @@ window.addEventListener("load", () => {
       updateLangBadgesUI();
       chrome.storage.local.set({ imgFilterMode: getImgFilterMode() }).catch(() => {});
     });
+  });
+  const saveMediaFilterRules = () => chrome.storage.local.set({ mediaFilterRules: getMediaFilterRules() }).catch(() => {});
+  document.querySelectorAll(".xm-flt-rule").forEach(cb => cb.addEventListener("change", saveMediaFilterRules));
+  if ($("fltAllBtn")) $("fltAllBtn").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.querySelectorAll(".xm-flt-rule").forEach(cb => { cb.checked = true; });
+    saveMediaFilterRules();
+  });
+  if ($("fltNoneBtn")) $("fltNoneBtn").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.querySelectorAll(".xm-flt-rule").forEach(cb => { cb.checked = false; });
+    saveMediaFilterRules();
   });
   // 当用户手动修改起始编号输入框时，同步更新 nextNo，避免下次读取被旧缓存覆盖
   $("startNo")?.addEventListener("change", () => {
@@ -9153,7 +9192,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
         await checkTaskControl(taskCtx);
         const origW = im?.w || data.imageDims?.[u]?.w || 0;
         const origH = im?.h || data.imageDims?.[u]?.h || 0;
-        const visualCheck = (im && imgFilterMode !== "all") ? await inspectImageVisualNoise(im, label) : { isJunk: false };
+        const visualCheck = (im && imgFilterMode !== "all" && getMediaFilterRules().fltImgNoise) ? await inspectImageVisualNoise(im, label) : { isJunk: false };
         // 先拦截低清小角标/UI按钮（如 24~120px 平台三角形/店管家图标），绝不放大伪造 SKU 图！
         const isTinySkuIcon = isSkuBatch && im && ((origW > 0 && Math.max(origW, origH) < 160) || (origW > 0 && origH > 0 && Math.min(origW, origH) < 120) || (im.blob?.size || 0) < 2800);
         if (isSkuBatch && im && !visualCheck.isJunk && !isTinySkuIcon) {
@@ -9169,7 +9208,8 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
         }
         const w = item.origW || item.image?.w || item.domDims?.w || 0;
         const h = item.origH || item.image?.h || item.domDims?.h || 0;
-        const decision = classifyImageForFilterMode(item.url, label, w, h, item.meta, imgFilterMode, isNonEcom);
+        const effectiveClassMode = (imgFilterMode !== "all" && !getMediaFilterRules().fltImgBanner) ? "all" : imgFilterMode;
+        const decision = classifyImageForFilterMode(item.url, label, w, h, item.meta, effectiveClassMode, isNonEcom);
         if (decision.keepOcr && item.image) {
           ocrCandidatePool.push({ ...item.image, assetRef: item, isSpecChart: decision.category === "spec_chart" || label !== "主图" });
         }
@@ -9222,16 +9262,18 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
     const rawShopShort = String(data?.shopName || data?.attrs?.["公司名称"] || "").replace(/(?:有限公司|有限责任公司|旗舰店|专营店|专卖店|工厂|厂家|商行|贸易|科技|制品|实业|日用品|家居|工艺品).*$/i, "").trim();
     const cleanShopShort = (rawShopShort.length >= 2 && rawShopShort.length <= 16) ? rawShopShort : "";
     const SPEC_OCR_GUARD_RE = /(?:箱规|装箱数|外箱尺寸|毛重|净重|产品尺寸|外形尺寸|规格参数)\s*[:：]?\s*\d/i;
+    const mediaFlt = opts.mediaFilterRules || getMediaFilterRules();
     const isJunkOcrText = (rawText, isCornerBanner = false) => {
       const t = String(rawText || "");
       const compact = t.replace(/[\s·•.\-_|:：]+/g, "");
-      if (FACTORY_OCR_RE.test(t) || FACTORY_OCR_RE.test(compact)) return true;
-      if (BRAND_OCR_RE.test(t) || BRAND_OCR_RE.test(compact)) return !SPEC_OCR_GUARD_RE.test(t);
-      if (isCornerBanner) {
+      if (mediaFlt.fltImgFactory && (FACTORY_OCR_RE.test(t) || FACTORY_OCR_RE.test(compact))) return true;
+      if (mediaFlt.fltImgBrand && (BRAND_OCR_RE.test(t) || BRAND_OCR_RE.test(compact))) return !SPEC_OCR_GUARD_RE.test(t);
+      if (mediaFlt.fltImgBrand && isCornerBanner) {
         if (cleanPageBrand && (t.toLowerCase().includes(cleanPageBrand.toLowerCase()) || compact.toLowerCase().includes(cleanPageBrand.toLowerCase().replace(/\s+/g, "")))) return true;
         if (cleanShopShort && compact.includes(cleanShopShort.replace(/\s+/g, ""))) return true;
       }
-      return (JUNK_OCR_TEXT_RE.test(t) || JUNK_OCR_TEXT_RE.test(compact)) && !SPEC_OCR_GUARD_RE.test(t);
+      if (mediaFlt.fltImgPlatform && (JUNK_OCR_TEXT_RE.test(t) || JUNK_OCR_TEXT_RE.test(compact)) && !SPEC_OCR_GUARD_RE.test(t)) return true;
+      return false;
     };
     if (!(isNonEcom && !doParams && !doAi)) {
       try {
@@ -9375,7 +9417,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
                   return;
                 }
               }
-              if (asset.suspectBadge || headMainSet.has(asset) || headBannerSet.has(asset) || tailBannerSet.has(asset) || tailMainSet.has(asset)) {
+              if (mediaFlt.fltImgWatermark && (asset.suspectBadge || headMainSet.has(asset) || headBannerSet.has(asset) || tailBannerSet.has(asset) || tailMainSet.has(asset))) {
                 const bannerImgs = await _makeBannerOcrImages(asset.image);
                 for (const bannerIm of bannerImgs) {
                   await checkTaskControl(taskCtx);
@@ -9490,12 +9532,15 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
       ocrCandidatePool.length = 0;
     }
     if (opts.video) {
-      for (let i = 0; i < data.videos.length; i++) {
+      const vidFltRules = opts.mediaFilterRules || getMediaFilterRules();
+      const filteredVideos = data.videos.filter(vUrl => !shouldFilterVideoUrl(vUrl, vidFltRules));
+      aiFilteredCount += Math.max(0, data.videos.length - filteredVideos.length);
+      for (let i = 0; i < filteredVideos.length; i++) {
         await checkTaskControl(taskCtx);
-        const vUrl = data.videos[i];
-        $("status").innerText = `保存视频/动画 (${i + 1}/${data.videos.length})…`;
+        const vUrl = filteredVideos[i];
+        $("status").innerText = `保存视频/动画 (${i + 1}/${filteredVideos.length})…`;
         const ext = mediaExtFromUrl(vUrl, "mp4");
-        const targetPath = mediaPath("视频", mediaFilename(mediaBase, "video", i, data.videos.length, ext, vUrl, namingCfg, sharedFlatNames || usedVideoNames));
+        const targetPath = mediaPath("视频", mediaFilename(mediaBase, "video", i, filteredVideos.length, ext, vUrl, namingCfg, sharedFlatNames || usedVideoNames));
         if (/^data:image\/svg\+xml/i.test(vUrl)) {
           const commaIdx = vUrl.indexOf(",");
           const rawSvg = commaIdx >= 0 ? decodeURIComponent(vUrl.slice(commaIdx + 1)) : "";

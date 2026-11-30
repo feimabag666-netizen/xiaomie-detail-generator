@@ -1080,6 +1080,26 @@
           </div>
         </label>
       </div>
+      <div id="mediaFilterRulesBox" style="margin-top:10px;padding:10px 12px;border:1px solid var(--border,#e2e8f0);border-radius:10px;background:rgba(248,250,252,.7)">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+          <span>🛡️ 图片与视频单项过滤（默认全选，可取消个别项）</span>
+          <span style="display:flex;gap:8px;font-weight:500">
+            <a href="#" id="fltAllBtn" style="font-size:11px;color:#0284c7;text-decoration:none">全选</a>
+            <a href="#" id="fltNoneBtn" style="font-size:11px;color:#64748b;text-decoration:none">全不选</a>
+          </span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:6px 10px;font-size:12px">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltImgFactory" checked><span>过滤工厂/仓库/车间宣传图</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltImgBrand" checked><span>过滤品牌图/顶部与角标品牌</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltImgPlatform" checked><span>过滤平台水印/微信/须知图</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltImgNoise" checked><span>过滤空白/线框/低清小图标</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltImgBanner" checked><span>过滤横幅/广告条/无关杂图</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltImgWatermark" checked><span>强化扫描头图与角标彩条</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltVidCompany" checked><span>过滤公司/工厂介绍视频</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltVidChinese" checked><span>过滤中文讲解/直播营销视频</span></label>
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" class="xm-flt-rule" id="fltVidTiny" checked><span>过滤装饰动图/广告占位视频</span></label>
+        </div>
+      </div>
     </div>
 
     <div class="setting-block">
