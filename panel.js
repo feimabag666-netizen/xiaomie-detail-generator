@@ -3320,6 +3320,40 @@ async function ocrImg(imgAsset) {
             linesOut.push(clean);
           }
         }
+        // 针对箱包尺寸标注图（底部横排「宽22cm / 厚6cm」，右侧竖排旋转 90°「高14cm」）：
+        // 仅当横排已扫出 宽/厚/长 + cm/mm 但缺「高」时，对左右边距条做一次旋转补扫，精准抓出竖排「高14cm」
+        if (sliceOffsets.length === 1 && /(?:宽|厚|长|底宽|底厚)\s*[:：]?\s*\d+(?:\.\d+)?\s*(?:cm|mm|厘米|毫米)/i.test(rawText) && !/高\s*[:：]?\s*\d+(?:\.\d+)?\s*(?:cm|mm|厘米|毫米)/i.test(rawText)) {
+          const sideStrips = [
+            { sx: Math.round(bw * 0.68), sw: Math.max(40, bw - Math.round(bw * 0.68)), rot: -Math.PI / 2 },
+            { sx: 0, sw: Math.max(40, Math.round(bw * 0.28)), rot: Math.PI / 2 },
+          ];
+          for (const st of sideStrips) {
+            try {
+              const rcv = document.createElement("canvas");
+              const rScale = Math.min(1.8, 900 / Math.max(1, bh));
+              const rW = Math.max(1, Math.round(bh * rScale));
+              const rH = Math.max(1, Math.round(st.sw * rScale));
+              rcv.width = rW; rcv.height = rH;
+              const rctx = rcv.getContext("2d");
+              rctx.fillStyle = "#ffffff"; rctx.fillRect(0, 0, rW, rH);
+              rctx.translate(rW / 2, rH / 2);
+              rctx.rotate(st.rot);
+              rctx.drawImage(bm, st.sx, 0, st.sw, bh, -rH / 2, -rW / 2, rH, rW);
+              slot.uses++;
+              const rRes = await Promise.race([
+                worker.recognize(rcv),
+                sleep(4500).then(() => ({ __timedOut: true })),
+              ]);
+              const rTxt = rRes?.data?.text || "";
+              for (const rLn of rTxt.split(/\n+/)) {
+                const rc = rLn.trim();
+                if (rc.length >= 2 && !seenLine.has(rc)) { seenLine.add(rc); linesOut.push(rc); }
+              }
+              rcv.width = 0; rcv.height = 0;
+              if (/高\s*[:：]?\s*\d+(?:\.\d+)?\s*(?:cm|mm|厘米|毫米)/i.test(rTxt)) break;
+            } catch {}
+          }
+        }
       } finally {
         cv.width = 0;
         cv.height = 0;
@@ -3399,7 +3433,7 @@ const DEF_SECONDARY = [
   { n: "包装方式", group: "basic", b2b: true, b2c: true, rec: true, c: true, aliases: ["包装方式", "包装", "包装类型", "package", "packaging"] },
   { n: "产品尺寸", group: "basic", b2b: true, b2c: true, rec: true, c: true, aliases: ["产品尺寸", "尺寸", "单品尺寸", "外形尺寸", "规格尺寸", "size", "dimensions", "product dimensions", "item dimensions"] },
   { n: "单件重量", group: "basic", b2b: true, b2c: true, rec: true, c: true, aliases: ["单件重量", "重量", "产品重量", "单品重量", "克重", "单重", "weight", "unit weight", "item weight"] },
-  { n: "容量", group: "basic", b2b: true, b2c: true, rec: true, c: true, aliases: ["容量", "容积", "capacity", "volume"] },
+  { n: "容量", group: "basic", b2b: true, b2c: true, rec: true, c: true, aliases: ["容量", "容积", "容纳电脑尺寸", "可容纳电脑尺寸", "电脑尺寸", "适用电脑尺寸", "capacity", "volume"] },
   { n: "功能", group: "basic", b2b: true, b2c: true, rec: true, c: true, aliases: ["功能", "产品功能", "特点", "function", "feature", "special feature"] },
   { n: "适用人群", group: "basic", b2b: false, b2c: true, rec: true, c: false, aliases: ["适用人群", "人群", "适用对象", "target audience"] },
   { n: "单位", group: "basic", b2b: true, b2c: false, rec: true, c: true, aliases: ["单位", "计价单位", "计量单位", "unit"] },
@@ -4607,16 +4641,19 @@ function isValidFieldValue(name, val) {
     if (v.length > 48) return false;
     if (/(?:人好评|人评价|人付款|销量|成交|ICP|网安备|备案|许可证|版权|营业执照|张大妈|worthbuy|http|[¥￥$€£]|件\/箱|个\/箱)/i.test(v)) return false;
     if (/^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(v)) return false;
+    // 严格拦截“可放14英寸电脑 / 容纳15.6寸笔记本 / 14英寸”等箱包容纳规格：这些属于【容量】而非【产品尺寸】！
+    if (/(?:容纳|可放|可装|适配|适用).{0,10}(?:电脑|笔记本|平板|ipad|手机|书本|A4|英寸|寸)/i.test(v)) return false;
+    if (!/\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?/.test(v) && /^(?:约|支持|最大|适用)?\s*\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:英寸|寸|inch(?:es)?)(?:\s*(?:以下|以上|电脑|笔记本|平板))?$/i.test(v)) return false;
     // 严格隔离容量与重量单位：纯容量或纯重量绝不能落入「产品尺寸」
     const hasCapOrWtUnit = /\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|升|毫升|加仑|mah|ah|wh|kg|g|mg|lb|lbs|克|千克|公斤|斤|两)\b|\d+(?:\.\d+)?\s*(?:毫升|升|加仑|克|千克|公斤)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])/i.test(v);
-    const hasDimUnit = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|dm|inch|in|毫米|厘米|公分|英寸|寸)(?![a-zA-Z])/i.test(v);
+    const hasDimUnit = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|dm|inch|in|毫米|厘米|公分)(?![a-zA-Z])/i.test(v);
     if (hasCapOrWtUnit && !hasDimUnit) return false;
     return /\d/.test(v) || /^(?:XS|S|M|L|XL|XXL|XXXL|2XL|3XL|4XL|均码)$/i.test(v);
   }
   if (name === "容量") {
     if (/(?:\d+\+?\s*(?:人好评|人评价|人付款|人想买|人收藏|人关注|人看过|条评价|笔成交|件可售|件起批|小时发货|天无理由|天退货)|好评率|回头率|复购率|揽收率|[¥￥$€£]|折\b|包邮|运费|成交|销量|可售|库存)/.test(v)) return false;
-    // 严格隔离尺寸值：含长×宽×高或 mm/cm 的字符串绝不能直接落入「容量」
-    const hasExplicitCap = /(?:\d+(?:\.\d+)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|mah|ah|wh|gb|tb)\b|\d+(?:\.\d+)?\s*(?:升|毫升|加仑|立方)|\d+(?:\.\d+)?\s*L(?![a-zA-Z])|(?:大容量|小容量|中容量|\d+\s*L(?:以下|以上)?|A[345](?:书本|杂志|文件|文件夹|纸)?|(?:可放|可装|容纳)[^，。;；\n]{1,20}(?:电脑|笔记本|平板|ipad|书|A4|衣物)))/i.test(v);
+    // 严格隔离尺寸值：含长×宽×高或 mm/cm 的字符串绝不能直接落入「容量」；但支持升/ml/区间(20-35L)及箱包容纳多少英寸物品(如 14英寸 / 可放15.6寸电脑)
+    const hasExplicitCap = /(?:\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:ml|mL|cl|fl\.?\s*oz|oz|gal|cc|mah|ah|wh|gb|tb)\b|\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:升|毫升|加仑|立方)|\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*L(?![a-zA-Z])|(?:大容量|小容量|中容量|\d+(?:\.\d+)?\s*(?:L|升)(?:以下|以上)?|A[345](?:书本|杂志|文件|文件夹|纸)?|(?:可放|可装|容纳)?\s*\d+(?:\.\d+)?(?:\s*[-~—]\s*\d+(?:\.\d+)?)?\s*(?:英寸|寸|inch(?:es)?)(?:[^，。;；\n]{0,12}(?:电脑|笔记本|平板|ipad|物品))?|(?:可放|可装|容纳)[^，。;；\n]{1,20}(?:电脑|笔记本|平板|ipad|书|A4|衣物|手机)))/i.test(v);
     const looksLikeDim = /\d+(?:\.\d+)?\s*[×xX*＊]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:mm|cm|毫米|厘米|公分)(?![a-zA-Z])/i.test(v);
     if (looksLikeDim) return false;
     return hasExplicitCap;
@@ -4657,7 +4694,7 @@ function matchField(name, attrs, text) {
     const isAsciiCand = /^[a-z0-9\s._/-]+$/i.test(cLow);
     for (const k of keys) {
       const kLow = k.toLowerCase();
-      if (name === "产品尺寸" && /(?:外箱|纸箱|箱子|整箱|大箱|箱规|carton|ctn)/i.test(kLow)) continue;
+      if (name === "产品尺寸" && /(?:外箱|纸箱|箱子|整箱|大箱|箱规|容纳电脑|电脑尺寸|适用电脑|可放|carton|ctn)/i.test(kLow)) continue;
       if (name === "单件重量" && /(?:外箱|纸箱|箱子|整箱|大箱|装箱|毛净|箱|carton|ctn)/i.test(kLow)) continue;
       if (name === "单件重量" && (kLow === "净重" || kLow === "net weight")) {
         const valStr = String(attrs[k] || "").trim();
@@ -4694,12 +4731,14 @@ function matchField(name, attrs, text) {
     const normDimOut = val => String(val || "").replace(/\s*([×xX*＊])\s*/g, "×").replace(/\s+(mm|cm|m|毫米|厘米)$/i, "$1").trim();
     const extractLabeledLwh = txt => {
       const cleanedTxt = String(txt || "").replace(/(?:外箱|纸箱|箱规|整箱|箱子尺寸|装箱|毛重|净重|carton|ctn|meas)[^\n。；;]{0,80}/gi, " ");
-      const mL = cleanedTxt.match(/长\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
-      const mW = cleanedTxt.match(/(?:宽|厚|深)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
-      const mH = cleanedTxt.match(/高\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
-      const found = [mL, mW, mH].filter(Boolean);
+      // 四轴独立提取：兼容「长×宽×高」与箱包图常见的「宽22cm + 厚6cm + 高14cm」（绝不把宽与厚合并丢失）
+      const mL = cleanedTxt.match(/(?:包|袋|总)?长\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
+      const mW = cleanedTxt.match(/(?:底|下|上|包|袋)?宽\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
+      const mD = cleanedTxt.match(/(?:底|侧|包|袋)?(?:厚|深)\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
+      const mH = cleanedTxt.match(/(?:包|袋|总)?高\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)/i);
+      const found = (mL && mW && mH) ? [mL, mW, mH] : [mL, mW, mD, mH].filter(Boolean).slice(0, 3);
       if (found.length >= 2) {
-        const unit = found[0][2];
+        const unit = /mm|毫米/i.test(found[0][2]) ? "mm" : "cm";
         return `${found.map(x => x[1]).join("×")}${unit}`;
       }
       return "";
@@ -8195,6 +8234,25 @@ async function findSpecsByFourStageCascade(data, sourceUrl, ocrItems, field = "�
     const aiSingle3 = await aiExtractSingleFieldFromEvidence("step3", field, data, sourceUrl, mergedSnippets, `${mergedOcrText}\n${s4Ocr}`.trim(), true, cascadeCache);
     if (aiSingle3) {
       return { value: aiSingle3, source: "全网AI定向", stage: 4 };
+    }
+  }
+
+  // 4.5) 物理换算兜底：若页面与全网均未直接标明「容量」，且本品为箱包/收纳类并已采到三维产品尺寸（如 22×6×14cm），按实用容积系数换算约多少升
+  if (field === "容量") {
+    const titleStr = String(data?.title || "");
+    const isContainer = /(?:包|袋|箱|盒|桶|篮|bag|backpack|tote|pouch|case|box|organizer)/i.test(titleStr);
+    if (isContainer) {
+      const dimFound = matchField("产品尺寸", data?.attrs || {}, `${data?.pageText || ""}\n${mergedOcrText}`);
+      const dm = String(dimFound || "").match(/(\d+(?:\.\d+)?)\s*[×xX*＊]\s*(\d+(?:\.\d+)?)\s*[×xX*＊]\s*(\d+(?:\.\d+)?)\s*(mm|cm|毫米|厘米)?/i);
+      if (dm) {
+        const div = /mm|毫米/i.test(dm[4] || "") ? 10 : 1;
+        const l = parseFloat(dm[1]) / div, w = parseFloat(dm[2]) / div, h = parseFloat(dm[3]) / div;
+        const usableLiters = (l * w * h / 1000) * 0.72;
+        if (usableLiters >= 0.2 && usableLiters <= 180) {
+          const fmtL = usableLiters >= 10 ? Math.round(usableLiters) : Number(usableLiters.toFixed(1));
+          return { value: `约${fmtL}L`, source: "尺寸换算", stage: 4 };
+        }
+      }
     }
   }
 
