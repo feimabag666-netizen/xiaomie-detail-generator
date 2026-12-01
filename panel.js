@@ -12258,13 +12258,22 @@ window.buildXiaomieProjectMeta = function(prod) {
   };
 };
 window.openInCarouselStudio = function(langSlug = "en", cusPrompt = "") {
-  const qs = new URLSearchParams({ source: "generator", lang: langSlug || "en" });
+  const qs = new URLSearchParams({ lang: langSlug || "en" });
   if (cusPrompt) qs.set("cusPrompt", String(cusPrompt).slice(0, 180));
   window.open("https://carousel.xiaomie.tools/?" + qs.toString(), "_blank", "noopener");
 };
 window.openInImageTranslator = function(localDir = "", langSlug = "en") {
-  const qs = new URLSearchParams({ source: "generator", dir: localDir || "", lang: langSlug || "en" });
-  window.location.href = "xiaomie-translator://open?" + qs.toString();
+  const qs = new URLSearchParams({ dir: localDir || "", lang: langSlug || "en" });
+  let blurred = false;
+  const onBlur = () => { blurred = true; };
+  window.addEventListener("blur", onBlur, { once: true });
+  try { window.location.href = "xiaomie-translator://open?" + qs.toString(); } catch {}
+  setTimeout(() => {
+    window.removeEventListener("blur", onBlur);
+    if (!blurred && document.hasFocus()) {
+      window.open("https://xiaomie.tools/#translator", "_blank", "noopener");
+    }
+  }, 1200);
 };
 
 // 绑定第 2–3 阶段交互：三件套一键互调按钮 + IndexedDB 持久化队列恢复
