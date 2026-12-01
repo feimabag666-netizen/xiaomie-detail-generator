@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>小咩魔法采集 · 管理员后台</title>
+  <title>小咩商品详情卖点生成器 · 管理员后台</title>
   <style>
     :root { --bg:#f6f5fb; --card:#fff; --ink:#1f1933; --muted:#64748b; --line:#e4dff2; --pri:#5b21b6; --pri2:#7c3aed; }
     * { box-sizing:border-box; }
@@ -41,11 +41,14 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="brand">🐑 小咩魔法采集 · 管理员后台</div>
-      <div class="row" id="adminHeaderInfo" style="display:none">
-        <span id="adminWho" style="font-size:12.5px;color:var(--muted)"></span>
-        <button type="button" class="ghost sm" id="btnRefresh">🔄 刷新列表</button>
-        <button type="button" class="ghost sm" id="btnLogout">退出登录</button>
+      <div class="brand">🐑 小咩商品详情卖点生成器 · 管理员后台</div>
+      <div class="row">
+        <a href="https://xiaomie.tools/admin/" style="font-size:12.5px;font-weight:600;color:var(--pri);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff">统一总控台 ↗</a>
+        <div class="row" id="adminHeaderInfo" style="display:none">
+          <span id="adminWho" style="font-size:12.5px;color:var(--muted)"></span>
+          <button type="button" class="ghost sm" id="btnRefresh">🔄 刷新列表</button>
+          <button type="button" class="ghost sm" id="btnLogout">退出登录</button>
+        </div>
       </div>
     </div>
 
@@ -59,7 +62,7 @@
       </p>
       <div style="display:flex;flex-direction:column;gap:10px">
         <input id="inpAdminEmail" type="email" value="feimabag666@gmail.com" placeholder="管理员邮箱（feimabag666@gmail.com）" />
-        <input id="inpAdminSecret" type="password" placeholder="管理员密钥（默认 XM-ADMIN-2026，可在 Cloudflare 设置 ADMIN_SECRET）" />
+        <input id="inpAdminSecret" type="password" placeholder="请输入管理员密钥" />
         <button type="button" id="btnAdminLogin">进入管理员后台</button>
       </div>
     </div>
