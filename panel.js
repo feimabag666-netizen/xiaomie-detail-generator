@@ -5157,15 +5157,16 @@ function cleanStoryOutput(val) {
       const clauses = sent.split(/(?<=[，、；：,;:])/).map(x => x.trim()).filter(Boolean);
       let cur = "";
       for (const part of clauses) {
-        if (part.length > maxLen) {
+        if (part.length > 48) {
           if (cur.trim()) { lines.push(cur.trim()); cur = ""; }
-          for (let i = 0; i < part.length; i += maxLen) {
-            lines.push(part.slice(i, i + maxLen));
+          const mid = Math.ceil(part.length / Math.ceil(part.length / 40));
+          for (let i = 0; i < part.length; i += mid) {
+            lines.push(part.slice(i, i + mid));
           }
           continue;
         }
         const cand = cur ? cur + part : part;
-        if (cand.length <= maxLen || !cur) cur = cand;
+        if (cand.length <= 42 || !cur) cur = cand;
         else { lines.push(cur.trim()); cur = part; }
       }
       if (cur.trim()) lines.push(cur.trim());
@@ -8961,7 +8962,8 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
         // 单一语言铁律：标签与内容统一净化为所选语言（全中文或全英文），杜绝中英混杂
         const cleanLabel = stripBracketsAndBoxes(toSingleLineText(await purifyToLang(toSingleLineText(label), outLang))).replace(/\s*[:：]+\s*$/, "");
         let cleanVal = "";
-        if (preserveLines) {
+        const lineMode = preserveLines === "story" ? "story" : (preserveLines ? "points" : "single");
+        if (lineMode === "points") {
           const lines = String(rawVal ?? "").split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
           const purified = [];
           for (const ln of lines) {
@@ -8969,6 +8971,17 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
             if (p) purified.push(p);
           }
           cleanVal = formatSellingPointsLines(purified.join("\n"), outLang);
+        } else if (lineMode === "story") {
+          // 独特故事严禁编序号！左对齐纯文本自然分行，方便记事本阅读
+          const lines = String(rawVal ?? "").split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+          const purified = [];
+          for (const ln of lines) {
+            const p = stripBracketsAndBoxes(toSingleLineText(await purifyToLang(ln, outLang)))
+              .replace(/^\s*(?:\d+[.、)）]\s*|[①②③④⑤⑥⑦⑧⑨⑩]\s*)/, "")
+              .trim();
+            if (p) purified.push(p);
+          }
+          cleanVal = cleanStoryOutput(purified.join("\n"));
         } else {
           cleanVal = stripBracketsAndBoxes(toSingleLineText(await purifyToLang(toSingleLineText(rawVal), outLang)));
         }
@@ -8979,7 +8992,11 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
           if (targetArr) targetArr.push([cleanLabel, "", srcStage]);
           return;
         }
-        allLines.push(`${cleanLabel}${outLang === "en" ? ": " : "："}${cleanVal}`);
+        if (lineMode === "story") {
+          allLines.push(`${cleanLabel}${outLang === "en" ? ":" : "："}\n${cleanVal}`);
+        } else {
+          allLines.push(`${cleanLabel}${outLang === "en" ? ": " : "："}${cleanVal}`);
+        }
         profileLines.push(`${rawLabel || cleanLabel}: ${cleanVal}`);
         if (targetArr) targetArr.push([cleanLabel, cleanVal, srcStage]);
       };
@@ -9329,7 +9346,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
             return { f, isPointGroup, cleanAiVal };
           }));
           for (const item of aiResults) {
-            await pushFieldLine(formatFieldDisplayName(item.f.n), item.cleanAiVal, builtAiOut, builtStoryAngle, item.f.n, false, true);
+            await pushFieldLine(formatFieldDisplayName(item.f.n), item.cleanAiVal, builtAiOut, builtStoryAngle, item.f.n, false, item.isPointGroup ? "points" : "story");
           }
         }
       }
