@@ -414,6 +414,12 @@ ${buildJsonLd(lang, t)}
     <div id="awxCheckoutStatus" class="xm-status"></div>
   </dialog>
 
+  <section aria-label="Compliance & Authorized Use Disclaimer" style="max-width:1120px;margin:24px auto 32px;padding:14px 18px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:12px;line-height:1.7;color:#475569">
+    ${lang.code.startsWith("zh")
+      ? `<strong>📜 合规使用与版权免责声明：</strong>小咩商品详情卖点生成器为纯本地浏览器效率工具，专注于协助跨境卖家与外贸团队整理<strong>自有店铺、已获供应商/版权方授权或依法公开</strong>的商品规格并生成原创多语种卖点与品牌故事。本工具不经由中心服务器存储或转售任何第三方数据，不提供绕过登录墙、付费墙或验证码（CAPTCHA）的功能；严禁用于侵犯第三方著作权/商标权、收集个人隐私数据（PII）或违反目标网站服务条款。用户应对其使用行为的合法合规性自行承担全部责任。`
+      : `<strong>📜 Compliance &amp; Authorized-Use Notice:</strong> Xiaomie Detail Generator is a 100% local browser productivity assistant built to help merchants organize <strong>self-owned, supplier-authorized, or lawfully public</strong> product specifications and create original multilingual selling points and brand stories. It does not store or resell third-party catalog data on central servers and does not bypass login walls, paywalls, or CAPTCHAs. Prohibited uses include copyright/trademark infringement, personal data (PII) collection, or violating website Terms of Service. Users bear sole legal responsibility for authorized and compliant use.`}
+  </section>
+
   <script src="/generator/assets/app.js" defer></script>
 </body>
 </html>

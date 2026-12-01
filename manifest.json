@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "小咩魔法采集",
+  "name": "小咩商品详情卖点生成器",
   "version": "1.0.8",
-  "version_name": "1.0.8 微信扫码支付实名集成与双币收银版 20261110-1630",
-  "description": "全网通用商品与图文采集：支持AI图片筛选、IP多语言输出、防卡死长图OCR与四级箱规参数补查",
+  "version_name": "1.0.8 本地商品资料整理与多语种卖点合规版",
+  "description": "面向自有与已授权商品资料的本地整理与多语种原创卖点生成工具：支持本地OCR参数核验、多语种原创文案与合规风险自查",
   "permissions": [
     "activeTab",
     "tabs",
@@ -39,7 +39,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "小咩魔法采集"
+    "default_title": "小咩商品详情卖点生成器"
   },
   "web_accessible_resources": [
     {

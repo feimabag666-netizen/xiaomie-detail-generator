@@ -1360,9 +1360,27 @@
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
     <button type="button" id="btnHandoffCarousel" style="background:#5b21b6;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer">🎬 一键用本品生成 20 国带货轮播短片</button>
     <button type="button" id="btnHandoffTranslator" style="background:#0f766e;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer">🖼️ 一键唤起小咩图片翻译（本地零上传）</button>
+    <button type="button" id="btnOpenComplianceDoc" style="background:#fff;color:#475569;border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer">📜 合规使用与版权免责声明</button>
     <span id="crossAppDiscountHint" style="font-size:11.5px;color:#6b21a8;font-weight:600">💎 已购任一软件，加购其余两款自动享 8 折（服务端核验）</span>
   </div>
 </fieldset>
+
+<dialog id="complianceAgreementModal" style="max-width:560px;width:92vw;border:1px solid #cbd5e1;border-radius:14px;padding:20px 22px;box-shadow:0 20px 50px rgba(15,23,42,.22);font-family:inherit">
+  <h3 style="margin:0 0 10px;font-size:16px;color:#0f172a">📜 合规使用协议与版权免责声明</h3>
+  <div style="font-size:12.5px;line-height:1.7;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px">
+    <p style="margin:0 0 8px"><strong>1. 中性本地效率工具定位：</strong>本插件运行于您本机浏览器，仅对您当前自主浏览的页面进行本地规格整理、长图 OCR 与原创多语种卖点/故事辅助生成；本公司服务器不抓取、不存储、不售卖任何第三方平台商品数据，亦不提供任何绕过登录墙、付费墙或验证码（CAPTCHA）的功能。</p>
+    <p style="margin:0 0 8px"><strong>2. 合法授权使用义务：</strong>您承诺仅将本工具用于整理<strong>自有店铺、已获供应商/版权方合法授权或依法公开</strong>的商品资料，并严格遵守《著作权法》《商标法》《反不正当竞争法》《个人信息保护法》、GDPR/CCPA 及目标网站服务条款（ToS）。</p>
+    <p style="margin:0 0 8px"><strong>3. 严禁用途：</strong>严禁用于盗图侵权、侵犯第三方商标/版权、抓取任何个人隐私信息（手机号/邮箱/买家身份等）或高频恶意请求冲击目标服务器。</p>
+    <p style="margin:0"><strong>4. 责任归属：</strong>因用户未获授权使用、违反法律法规或目标平台规则所引发的一切争议、下架或法律责任，均由用户自行承担。</p>
+  </div>
+  <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:700;color:#1e293b;margin-bottom:14px;cursor:pointer">
+    <input type="checkbox" id="chkAcceptCompliance" style="margin-top:3px" />
+    <span>我已阅读并同意上述《合规使用协议与版权免责声明》，承诺仅在合法授权范围内使用本工具。</span>
+  </label>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button type="button" id="btnConfirmCompliance" disabled style="padding:8px 18px;border-radius:8px;border:none;background:#4f46e5;color:#fff;font-weight:700;font-size:13px;cursor:pointer;opacity:.5">同意并继续使用</button>
+  </div>
+</dialog>
 
 <script src="ocr/tesseract.min.js"></script>
 <script src="i18n.js?v=20261109-1335"></script>

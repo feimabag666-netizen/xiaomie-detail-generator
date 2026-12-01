@@ -27,9 +27,9 @@ export const LANGUAGES = [
 
 export const TRANSLATIONS = {
   "zh-CN": {
-    title: "小咩商品详情卖点生成器 v1.0.8 — 全网商品与图文智能采集 Chrome/Edge 扩展 | 1688/亚马逊/独立站一键采集",
-    description: "全网通用商品与图文素材智能采集插件：AI智能筛图、防卡死本地长图OCR、四级箱规参数补查、B2B/ToC独家卖点与故事生成、纯正单语种输出。支持1688、淘宝、亚马逊、速卖通、Shopify及博客图文，免费试用20款。",
-    keywords: "小咩商品详情卖点生成器,商品采集插件,1688采集工具,亚马逊选品采集,长图OCR插件,箱规参数提取,跨境电商采集,Chrome扩展",
+    title: "小咩商品详情卖点生成器 v1.0.8 — 跨境商品资料整理与多语种原创卖点生成 Chrome/Edge 扩展",
+    description: "专为跨境电商与外贸团队打造的本地商品资料整理与原创卖点/故事生成助手：授权商品规格智能整理、防卡死本地长图OCR、箱规参数核验、全球电商合规扫描与20语种纯正输出，免费试用20款。",
+    keywords: "小咩商品详情卖点生成器,跨境商品资料整理,外贸卖点生成器,长图OCR插件,箱规参数核验,跨境电商合规工具,Chrome扩展",
     nav: { features: "核心卖点", compare: "效果对比", pricing: "授权方案", install: "安装指南", faq: "常见问题", cta: "免费下载 v1.0.8" },
     hero: {
       badge: "v1.0.8 正式版 · Chrome & Edge (Manifest V3) · 免费试用 20 款",

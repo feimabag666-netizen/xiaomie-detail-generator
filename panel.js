@@ -12285,6 +12285,41 @@ document.addEventListener("DOMContentLoaded", () => {
       window.openInImageTranslator(meta.folder || "", meta.lang || "en");
     });
   }
+  // 首次启动合规使用与版权免责声明门禁
+  const compDlg = $("complianceAgreementModal");
+  const compChk = $("chkAcceptCompliance");
+  const compBtn = $("btnConfirmCompliance");
+  const compOpenBtn = $("btnOpenComplianceDoc");
+  const openComplianceGate = (forceRequire = false) => {
+    if (!compDlg) return;
+    if (compChk && compBtn) {
+      if (!forceRequire) { compChk.checked = true; compBtn.disabled = false; compBtn.style.opacity = "1"; }
+      else { compChk.checked = false; compBtn.disabled = true; compBtn.style.opacity = ".5"; }
+    }
+    try { if (!compDlg.open) compDlg.showModal(); } catch {}
+  };
+  if (compChk && compBtn) {
+    compChk.addEventListener("change", () => {
+      compBtn.disabled = !compChk.checked;
+      compBtn.style.opacity = compChk.checked ? "1" : ".5";
+    });
+  }
+  if (compBtn && compDlg) {
+    compBtn.addEventListener("click", async () => {
+      if (compChk && !compChk.checked) return;
+      try { await chrome.storage.local.set({ xmComplianceAcceptedV1: new Date().toISOString() }); } catch {}
+      try { compDlg.close(); } catch {}
+    });
+    compDlg.addEventListener("cancel", (e) => {
+      if (compChk && !compChk.checked) e.preventDefault();
+    });
+  }
+  if (compOpenBtn) compOpenBtn.addEventListener("click", () => openComplianceGate(false));
+  try {
+    chrome.storage.local.get("xmComplianceAcceptedV1").then(s => {
+      if (!s?.xmComplianceAcceptedV1) openComplianceGate(true);
+    }).catch(() => {});
+  } catch {}
   // MV3 IndexedDB 队列持久化：页面重开时自动恢复未采完的链接
   const urlsEl = $("urls");
   if (urlsEl && typeof chrome !== "undefined" && chrome.runtime?.sendMessage) {
