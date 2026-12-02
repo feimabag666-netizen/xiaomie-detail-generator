@@ -12008,6 +12008,10 @@ window.addEventListener("load", async () => {
           if (msgEl) { msgEl.style.color = "#b91c1c"; msgEl.textContent = `❌ 验证失败：${data.error || "验证码错误"}`; }
           return;
         }
+        if (data.ssoToken) {
+          window.__xmSsoToken = data.ssoToken;
+          try { await chrome.storage.local.set({ xmSsoToken: data.ssoToken }); } catch {}
+        }
         const nextSt = await saveAuthState({
           loggedIn: true,
           provider: "email",
@@ -12272,13 +12276,23 @@ window.buildXiaomieProjectMeta = function(prod) {
     complianceChecked: true,
   };
 };
-window.openInCarouselStudio = function(langSlug = "en", cusPrompt = "") {
+window.openInCarouselStudio = async function(langSlug = "en", cusPrompt = "") {
   const qs = new URLSearchParams({ lang: langSlug || "en" });
   if (cusPrompt) qs.set("cusPrompt", String(cusPrompt).slice(0, 180));
-  window.open("https://carousel.xiaomie.tools/?" + qs.toString(), "_blank", "noopener");
+  let sso = window.__xmSsoToken || "";
+  if (!sso) {
+    try { const s = await chrome.storage.local.get("xmSsoToken"); sso = s?.xmSsoToken || ""; } catch {}
+  }
+  const hash = sso ? ("#xm_sso=" + encodeURIComponent(sso)) : "";
+  window.open("https://carousel.xiaomie.tools/?" + qs.toString() + hash, "_blank", "noopener");
 };
-window.openInImageTranslator = function(localDir = "", langSlug = "en") {
+window.openInImageTranslator = async function(localDir = "", langSlug = "en") {
   const qs = new URLSearchParams({ dir: localDir || "", lang: langSlug || "en" });
+  let sso = window.__xmSsoToken || "";
+  if (!sso) {
+    try { const s = await chrome.storage.local.get("xmSsoToken"); sso = s?.xmSsoToken || ""; } catch {}
+  }
+  if (sso) qs.set("sso", sso);
   let blurred = false;
   const onBlur = () => { blurred = true; };
   window.addEventListener("blur", onBlur, { once: true });
@@ -12286,7 +12300,8 @@ window.openInImageTranslator = function(localDir = "", langSlug = "en") {
   setTimeout(() => {
     window.removeEventListener("blur", onBlur);
     if (!blurred && document.hasFocus()) {
-      window.open("https://xiaomie.tools/#translator", "_blank", "noopener");
+      const hash = sso ? ("#xm_sso=" + encodeURIComponent(sso)) : "";
+      window.open("https://xiaomie.tools/#translator" + (hash ? "&" + hash.slice(1) : ""), "_blank", "noopener");
     }
   }, 1200);
 };
