@@ -3482,8 +3482,8 @@ async function loadFields(key, defNames, defChecked) {
     for (const f of arr) {
       if (f.n === "商品标题" && f.v === "自动提取网页商品标题") f.v = "";
       if (f.n === "型号") f.v = "";
-      if (f.n === "独特卖点" && !f.group) f.group = "point";
-      if (f.n === "独特故事" && !f.group) f.group = "story";
+      if (f.n === "独特卖点") f.group = "point";
+      if (f.n === "独特故事" || /故事|story/i.test(f.n || "")) f.group = "story";
     }
     return arr;
   }
@@ -5154,28 +5154,42 @@ function stripBracketsAndBoxes(s) {
 }
 
 function cleanStoryOutput(val) {
+  const stripStoryNumbering = (s) => String(s ?? "")
+    .replace(/^\s*(?:第[一二三四五六七八九十\d]+[步段条点]\s*[:：.]?\s*|[\(（]\s*\d{1,2}\s*[\)）]\s*|\d{1,2}\s*[.、:：)）\]]\s*|[①②③④⑤⑥⑦⑧⑨⑩]\s*|[-–—•▪◆▶★☆]\s+)/, "")
+    .trim();
   let base = String(val ?? "").replace(/\r\n/g, "\n")
     // 剥离 AI 客套前缀与 Markdown 标题
     .replace(/^(?:sure[!,.]?\s*|here(?:'s| is)\s+(?:your|the)\s+[^:\n]{0,40}:\s*|以下是[^：\n]{0,24}[：:]\s*)/i, "")
     .replace(/^#{1,6}\s+[^\n]*\n?/gm, "")
     .replace(/\b(?:Model|SKU|Item\s*No\.?)\s*[:：#]?\s*[A-Za-z0-9_-]{2,}/gi, "")
     .replace(/(?:货号|型号|款号)\s*[:：]?\s*[A-Za-z0-9_-]{2,}/g, "");
-  base = stripBracketsAndBoxes(base).replace(/[ \t]{2,}/g, " ").trim();
+  // 逐行剥离可能混入的 1. 2. 3. / ①②③ 序号，并把意外拆碎的短句先还原为流畅正文
+  base = base
+    .split("\n")
+    .map(ln => stripStoryNumbering(stripBracketsAndBoxes(ln)))
+    .filter(Boolean)
+    .join("\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
   if (!base) return "";
   // 按中文/中日韩字符占比判断是否按 CJK 折行（避免英文故事混入 1 个中文字导致整段不换行）
   const cjkCount = (base.match(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g) || []).length;
   const nonSpaceLen = Math.max(1, base.replace(/\s+/g, "").length);
   const isCjk = (cjkCount / nonSpaceLen) >= 0.25;
-  const maxLen = isCjk ? 36 : 82;
+  // 若文本原本被误按逗号拆成很多带序号短行，先拼回自然段落再按完整句意优雅换行
+  const normalizedBase = isCjk
+    ? base.replace(/([，、；,:])\n+/g, "$1").replace(/([^。！？!?.])\n+(?=[^\n])/g, "$1")
+    : base.replace(/([,;:])\n+/g, "$1 ");
+  const maxLen = isCjk ? 38 : 82;
   // 保护常见英文缩写（Dr. / Mr. / U.S. / Inc. / approx. 等），防止错误断行
-  const protectedBase = base
+  const protectedBase = normalizedBase
     .replace(/\b(Dr|Mr|Mrs|Ms|Prof|St|Inc|Ltd|Co|No|vs|approx)\./gi, "$1\uE000")
     .replace(/\b([A-Z])\.([A-Z])\./g, "$1\uE000$2\uE000");
   // 按句末标点断行，且保持右引号 ”’"'» 紧贴前一句，绝不在下一行开头留下孤立引号
   const rawSents = protectedBase
     .split(/\n+/)
     .flatMap(p => p.split(/(?<=[。！？!?]["”’'»]*|\.(?=\s|$)["”’'»]*)/))
-    .map(s => s.replace(/\uE000/g, ".").trim())
+    .map(s => stripStoryNumbering(s.replace(/\uE000/g, ".")))
     .filter(Boolean);
   // 合并意外拆出的纯标点/引号碎片回上一句
   const mergedSents = [];
@@ -5196,16 +5210,17 @@ function cleanStoryOutput(val) {
       const clauses = sent.split(/(?<=[，、；：,;:])/).map(x => x.trim()).filter(Boolean);
       let cur = "";
       for (const part of clauses) {
-        if (part.length > 48) {
+        if (part.length > 52) {
           if (cur.trim()) { lines.push(cur.trim()); cur = ""; }
-          const mid = Math.ceil(part.length / Math.ceil(part.length / 40));
+          const mid = Math.ceil(part.length / Math.ceil(part.length / 42));
           for (let i = 0; i < part.length; i += mid) {
             lines.push(part.slice(i, i + mid));
           }
           continue;
         }
         const cand = cur ? cur + part : part;
-        if (cand.length <= 42 || !cur) cur = cand;
+        // 避免把“去年夏天，”这类 <12 字的短开头孤立成一行
+        if (!cur || cur.length < 12 || cand.length <= 44) cur = cand;
         else { lines.push(cur.trim()); cur = part; }
       }
       if (cur.trim()) lines.push(cur.trim());
@@ -5220,7 +5235,7 @@ function cleanStoryOutput(val) {
       if (cur.trim()) lines.push(cur.trim());
     }
   }
-  return lines.join("\n").trim();
+  return lines.map(stripStoryNumbering).filter(Boolean).join("\n").trim();
 }
 
 function formatSellingPointsLines(rawVal, langCode = "zh") {
@@ -5281,24 +5296,24 @@ function buildMasterSellingPoints(p, req, isSeed, lang = "zh") {
     return `1. Standout Edge: ${p.coreFeatures}${reqLine}`;
   }
 
-  // 按不同独立维度提取真实差异（造型设计 / 耐磨防泼水工艺 / 独创结构），每点只讲一个独立卖点
+  // 按不同独立维度提取真实差异（造型设计 / 耐磨防泼水工艺 / 独创结构），每点只讲一个独立卖点，带画面感与超值反差
   const pts = [];
   if (/复古|潮|撞色|拼接|立体|极简|原创|几何|廓形|手绘|印花|刺绣|轻奢|创意/i.test(rawBlob)) {
-    pts.push("造型设计新潮：外观轮廓与细节搭配独特，一眼区别于市面千篇一律的普通公模款");
+    pts.push("高辨识度原创廓形：立体剪裁与配色一眼跳出市面同质化公模款，在货架与社媒镜头里自带吸睛溢价感");
   }
   if (/耐磨|抗刮|防刮|加厚|加固|高密|抗撕裂|耐摔|抗压/i.test(rawBlob)) {
-    pts.push("耐磨加固工艺：专门增加耐磨加固处理，比同类普通款更抗造、高频使用不易起毛变形");
+    pts.push("加厚抗刮耐用升级：重点受力位做高密加固，高频通勤摩擦不易起毛塌形，用更久反而比廉价平替更省钱");
   } else if (/防水|防泼水|防渗|防漏|密封/i.test(rawBlob)) {
-    pts.push("防泼水密封工艺：表面或接口增加防水防漏处理，日常溅水渗漏痛点直接解决");
+    pts.push("全天候防泼水守护：表层拒水处理遇雨一擦即干，彻底免去普通款遇水渗湿损坏电脑与贵重物品的焦虑");
   }
   if (/折叠|伸缩|便携|超轻|免打孔|磁吸|静音|快开|一键/i.test(rawBlob)) {
-    pts.push("巧思快用结构：相比常规老款优化了开合与收纳方式，随手拿取省力顺手");
+    pts.push("单手顺手快用巧思：改良开合与收纳动线，出门拿取零卡顿，上手三秒就能感受到比老款省心一大截");
   } else if (/分区|多袋|大容量|多层|加宽|人体工学|减负/i.test(rawBlob)) {
-    pts.push("分区减负结构：内部合理分区与受力优化，比普通单层款装得更多且不凌乱");
+    pts.push("科学分区与减负体验：多层独立收纳让随身物品各归其位不乱晃，久背久用肩手更轻松、远超普通单层通货");
   }
 
   if (!pts.length) {
-    pts.push(`核心差异优势：主打${p.coreFeatures}，直接解决同类普通款最常见的痛点短板`);
+    pts.push(`直击痛点的差异升级：聚焦${p.coreFeatures}做扎实改良，一次解决普通低价款最常被吐槽的耐用与体验短板`);
   }
   if (reqLine) pts[pts.length - 1] += reqLine;
   return pts.map((s, idx) => `${idx + 1}. ${s}`).join("\n");
@@ -5909,12 +5924,12 @@ async function aiGenOnce(provider, field, req, ctx, group) {
         `3. 自然映衬我方核心优势（绝不自卖自夸）：通过具体动作（主动拍细节视频核验、帮客户提前拦截瑕疵、透明拆解成本或交期、快速改样解决痛点）让客户感受到我们的靠谱与专业，从而增强成交信任。`,
         `4. 只写商品名称「${profile.shortName}」，严禁写入任何货号、型号、款号或SKU编码！`,
         `5. ${/消费者|种草|真实买家/.test(ctx.style || "") ? "B2C 消费者目标：还原真实生活场景里的纠结、上手那一刻的惊喜与长期耐用体验，让买家产生强烈代入感与下单冲动。" : "B2B 采购商目标：还原国外采购商从谨慎试探到彻底放心长期返单的心理转折，让B端买家觉得合作省心可控。"}`,
-        `6. 彻底去AI味与符号禁忌：严禁AI套话与AI连接词（赋能、致力于、品质卓越、深受好评、远销海外、匠心打造、不二之选、完美契合、闭环、抓手、天花板、闭眼入、YYDS、神器、总而言之、不仅如此、值得一提的是、携手共赢、一站式解决方案、令人惊喜的是、毋庸置疑、0.02毫米、D65标准光源箱、铁打招牌、供不应求）；严禁使用任何括号或特殊符号（禁止 ()、（）、【】、[]、「」、<>、**、•），按自然句意分成 3~5 行左对齐短行输出（每行不超过 36 字，无首行缩进），方便记事本直接阅读，不加标题或字段名前缀。`,
+        `6. 彻底去AI味与排版禁忌：严禁AI套话与AI连接词（赋能、致力于、品质卓越、深受好评、远销海外、匠心打造、不二之选、完美契合、闭环、抓手、天花板、闭眼入、YYDS、神器、总而言之、不仅如此、值得一提的是、携手共赢、一站式解决方案、令人惊喜的是、毋庸置疑、0.02毫米、D65标准光源箱、铁打招牌、供不应求）；严禁使用任何括号或特殊符号（禁止 ()、（）、【】、[]、「」、<>、**、•）；【绝对严禁在每行开头加 1. 2. 3. 或 ①②③ 等任何数字序号】，必须用电影感画面与真实人情味写成连贯自然段落，按完整句意分成 3~5 行左对齐短行输出（每行约 28~40 字，无首行缩进，不加标题或字段名前缀）。`,
       ].join("\n");
 
   const userTask = group === "point"
-    ? `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n请依据商品页面真实内容，深挖这款「${profile.shortName}」对比市面上普通同款的差异化优势作为「${field}」${req ? `（特别要求：${req}）` : ""}，并讲透为什么让客户感觉物有所值。\n【严格要求】：\n1. 不规定固定条数（1~4 点均可），有几个真正独特、互不重叠的差异优势就列几点；\n2. 一点只说一个独立卖点，必须同时点出「比普通同款强在哪」和「带给客户的真实划算感/省心价值」；\n3. 绝不写普通基础材质或空泛套话，格式为：1. 独特卖点词：差异优势与物有所值的具体说明（精炼有力、零AI味）；\n4. 左右结构，只保留序号后的点号和冒号，严禁使用【】、[]、「」、()、（）、①②③④、**、•、；等多余符号，严格使用${langPack.label}直接输出。`
-    : `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n本次唯一故事主题（必须紧扣此主题展开有画面感的情节转折）：${ctx.angles || "服务细节故事"}\n精神内核（化为我方替客户解决难题的具体动作，严禁喊口号）：${ctx.soul || "用心服务"}\n请基于当前商品真实特点，用真人聊天复盘的口吻写出一段生动、带 2~3 个接地气真实数据、能自然映衬我方优势并增强客户信任的「${field}」${req ? `（特别要求：${req}）` : ""}，180~280字，严格使用${langPack.label}；写清国外客户的国家城市、渠道身份与真实顾虑，严禁抄写1688揽收率/代发数/箱规/装柜数，严禁浮夸吹牛与任何AI连接词（不仅如此/值得一提的是/总而言之/携手共赢），只写商品名「${profile.shortName}」，严禁任何括号或多余符号，按自然句意左对齐分成多行（每行约25~36字，无缩进）输出，方便记事本阅读。`;
+    ? `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n请依据商品页面真实内容，深挖这款「${profile.shortName}」对比市面上普通同款的差异化优势作为「${field}」${req ? `（特别要求：${req}）` : ""}，做到让买家一眼心动、觉得非常值。\n【严格要求】：\n1. 不规定固定条数（1~4 点均可），有几个真正独特、互不重叠的差异优势就列几点；\n2. 一点只说一个独立卖点，必须同时写出「具体工艺/结构画面」+「比普通同款强在哪」+「带给客户的超值划算感或省心体验」；\n3. 绝不写普通基础材质或空泛套话，格式为：1. 吸睛卖点短标题：具体画面与对比普通款的硬核超值说明（精炼有力、零AI味）；\n4. 左右结构，只保留序号后的点号和冒号，严禁使用【】、[]、「」、()、（）、①②③④、**、•、；等多余符号，严格使用${langPack.label}直接输出。`
+    : `输出语言：${langPack.promptLang}\n内容基调：${ctx.style || "实事求是"}\n本次唯一故事主题（必须紧扣此主题展开有画面感、有情绪张力的真实转折）：${ctx.angles || "服务细节故事"}\n精神内核（化为我方替客户解决难题的具体动作，严禁喊口号）：${ctx.soul || "用心服务"}\n请基于当前商品真实特点，用真人聊天复盘的口吻写出一段极其抓人、带 2~3 个接地气真实数据、能自然映衬我方优势并让客户打心底产生信任的「${field}」${req ? `（特别要求：${req}）` : ""}，180~280字，严格使用${langPack.label}；写清国外客户的国家城市、渠道身份与真实顾虑，严禁抄写1688揽收率/代发数/箱规/装柜数，严禁浮夸吹牛与任何AI连接词（不仅如此/值得一提的是/总而言之/携手共赢），只写商品名「${profile.shortName}」，严禁任何括号或多余符号，【严禁任何 1. 2. 3. 或 ①②③ 序号】，纯自然段落按完整句意左对齐分成 3~5 行输出，方便记事本阅读。`;
 
   const messages = [
     { role: "system", content: sysPrompt },
@@ -5966,7 +5981,7 @@ async function aiGen(fieldObj, ctx) {
   }
   try { const cfg = await getAiConfig(); if (cfg.webSearch) await aiWebSearch(`${extractStoryProductProfile(ctx).shortName} 卖点 规格`, 3); } catch (e) {}
   const fallbackOut = synthesizeGroundedAiField(fieldObj, ctx);
-  return group === "point" ? formatSellingPointsLines(fallbackOut, langCode) : toSingleLineText(fallbackOut);
+  return group === "point" ? formatSellingPointsLines(fallbackOut, langCode) : cleanStoryOutput(fallbackOut);
 }
 
 /* ---- 全网跨平台箱规搜索引擎关键词提取与同款核验 ---- */
@@ -9397,7 +9412,7 @@ async function collectOne(url, slotReq, saveDir, opts, minSize, initialData = nu
           };
           $("status").innerText = `AGNES AI 正在并发生成「${onAi.map(x => x.n).join("、")}」（${langPack.label}）…`;
           const aiResults = await Promise.all(onAi.map(async (f) => {
-            const isPointGroup = (f.group || (f.n === "独特卖点" ? "point" : "story")) === "point";
+            const isPointGroup = (f.n === "独特故事" || /故事|story/i.test(f.n || "")) ? false : ((f.group || (f.n === "独特卖点" ? "point" : "story")) === "point");
             const g = allowRemoteAi ? await aiGen(f, ctx) : synthesizeGroundedAiField(f, ctx);
             const rawAiVal = g || synthesizeGroundedAiField(f, ctx);
             const cleanAiVal = isPointGroup ? formatSellingPointsLines(rawAiVal, outLang) : cleanStoryOutput(rawAiVal);
