@@ -12237,7 +12237,7 @@ const XM_COMPLIANCE_RULES = [
   { re: /\b(?:kills?\s*99\.9%\s*(?:of\s*)?(?:bacteria|germs)|antibacterial|antimicrobial)\b/gi, safe: "easy to clean and hygienic", risk: "杀菌/EPA 农药监管红线" },
   { re: /\b100%\s*(?:cure|heal|guaranteed|safe|waterproof)\b/gi, safe: "reliable daily performance", risk: "极限/医疗绝对化宣称" },
   { re: /\bAmazon'?s?\s*Choice\b/gi, safe: "popular pick", risk: "平台受限标识" },
-  { re: /(?:#1|No\.?\s*1)\s*(?:best[-\s]?seller|selling)\b|\bbest[-\s]?selling\b/gi, safe: "well-loved", risk: "排他极限词" },
+  { re: /(?:#1|No\.?\s*1)\s*(?:best[-\s]?sell(?:er|ing)|selling)\b|\bbest[-\s]?selling\b/gi, safe: "well-loved", risk: "排他极限词" },
   { re: /\bfree\s+shipping\b/gi, safe: "convenient delivery", risk: "Amazon/TikTok 禁写物流承诺词" },
   { re: /\b(?:compatible\s+with\s+)?(?:Nike|Adidas|Disney|Gucci|Louis\s+Vuitton|Chanel|Apple|iPhone|AirPods|Stanley|Hello\s+Kitty|Lego|Barbie)\b/gi, safe: "standard devices", risk: "高危品牌侵权词" },
   { re: /(抗癌|根治|包治百病|药效|治病|杀菌消炎|特效杀菌|消炎止痛|医疗级)/g, safe: "日常护理", risk: "医疗功效红线" },
@@ -12257,7 +12257,10 @@ window.scanPlatformCompliance = function(text) {
     }
   }
   cleaned = cleaned
+    .replace(/(?:严选品质){2,}/g, "严选品质")
     .replace(/严选品质品质/g, "严选品质")
+    .replace(/(?:日常护理){2,}/g, "日常护理")
+    .replace(/(?:经典款式){2,}/g, "经典款式")
     .replace(/\bstandard devices(?:\s*(?:&|and|,)\s*standard devices)+\b/gi, "standard devices")
     .replace(/\s{2,}/g, " ")
     .trim();
